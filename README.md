@@ -1,6 +1,17 @@
 # Group 15 Accessible Games Platform
 
+## Running the application:
 
+1. Clone into a new directory (not OneDrive) "_git clone https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform_"
+    a. Run "_git pull_"
+    
+2. Open folder in VSCode (or equivalent)
+
+3. To run the backend Django server for API calls, open a new terminal (Ctrl+Shift+`), run "_python manage.py runserver_"
+    a. Runs my default on _http://127.0.0.1:8000/_
+
+4. To run the frontend React server, open a **NEW** terminal (Ctrl+Shift+`), run "_npm install_", then run "_npm run dev_"
+    a. Runs by default on _http://localhost:5173/_
 
 ## Getting started
 
