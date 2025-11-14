@@ -1,10 +1,15 @@
 import './App.css'
+import Header from './components/Header.jsx'
 
 function App() {
   return (
-    <div className="app">
-      <h1 className="hello-world">Hello World</h1>
-    </div>
+    <>
+      <Header
+      />
+      <div className="app">
+        <h1 className="hello-world">Hello World</h1>
+      </div>
+    </>
   )
 }
 
