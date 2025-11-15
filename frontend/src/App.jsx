@@ -1,6 +1,6 @@
 import './App.css'
 import Header from './components/Header.jsx'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route } from 'react-router'
 
 import BrowseGames from './pages/BrowseGames.jsx'
 import Forums from './pages/Forums.jsx'
