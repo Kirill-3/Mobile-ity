@@ -12,7 +12,7 @@
     
     a. Runs by default on _http://127.0.0.1:8000/_
 
-4. To run the frontend React server, open a **NEW** terminal (Ctrl+Shift+`), run "_cd frontend_", then run "_npm install_", then run "_npm run dev_"
+4. To run the frontend React server, open a **NEW** terminal (Ctrl+Shift+`), run "_cd frontend_", then run "_npm install react@18 react-dom@18_", then run "_npm run dev_"
    
     a. Runs by default on _http://localhost:5173/_
 
