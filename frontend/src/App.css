@@ -13,3 +13,12 @@
   color: #333;
   text-align: center;
 }
+
+.center-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh; 
+  text-align: center;
+  font-size: 2rem;
+}
