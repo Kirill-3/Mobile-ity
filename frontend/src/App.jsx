@@ -2,8 +2,14 @@ import './App.css'
 
 function App() {
   return (
-    <div className="app">
-      <h1 className="hello-world">Hello World</h1>
+    <div className="app top-layout">
+      <section className="welcome-section">
+        <h1>Welcome to Access Play</h1>
+        <p>Access Play is your hub for discovering games designed with accessibility in mind. Whether you're looking for titles that support specific accessibility features or want to read honest reviews from players with real experiences, Access Play makes it easy to find games that suit your needs.
+        Explore, learn, and play - accessibly.</p>
+      </section>
+
+      <hr className="divider" />
     </div>
   )
 }
