@@ -1,4 +1,12 @@
 import './App.css'
+import Header from './components/Header.jsx'
+import { Routes, Route } from 'react-router'
+
+import BrowseGames from './pages/BrowseGames.jsx'
+import Forums from './pages/Forums.jsx'
+import Favourites from './pages/Favourites.jsx'
+import Account from './pages/Account.jsx'
+
 
 function App() {
   return (
