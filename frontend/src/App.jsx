@@ -15,7 +15,19 @@ function App() {
       <Header />
 
       <Routes>
-        <Route path="/" element={<div className="center-page">Hello World</div>} />
+        <Route path="/" element={
+          <>
+            <div className="app top-layout">
+              <section className="welcome-section">
+                <h1>Welcome to Mobile-ity</h1>
+                <p>Mobile-ity is your hub for discovering games designed with accessibility in mind. Whether you're looking for titles that support specific accessibility features or want to read honest reviews from players with real experiences, Mobile-ity makes it easy to find games that suit your needs.
+                Explore, learn, and play - accessibly.</p>
+              </section>
+
+              <hr className="divider" />
+            </div>
+          </>
+        } />
         <Route path="/browse-games" element={<BrowseGames />} />
         <Route path="/forums" element={<Forums />} />
         <Route path="/favourites" element={<Favourites />} />
