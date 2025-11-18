@@ -10,17 +10,15 @@ import Account from './pages/Account.jsx'
 
 function App() {
   return (
-    <>
-      <Header />
+    <div className="app top-layout">
+      <section className="welcome-section">
+        <h1>Welcome to Access Play</h1>
+        <p>Access Play is your hub for discovering games designed with accessibility in mind. Whether you're looking for titles that support specific accessibility features or want to read honest reviews from players with real experiences, Access Play makes it easy to find games that suit your needs.
+        Explore, learn, and play - accessibly.</p>
+      </section>
 
-      <Routes>
-        <Route path="/" element={<div className="center-page">Hello World</div>} />
-        <Route path="/browse-games" element={<BrowseGames />} />
-        <Route path="/forums" element={<Forums />} />
-        <Route path="/favourites" element={<Favourites />} />
-        <Route path="/account" element={<Account />} />
-      </Routes>
-    </>
+      <hr className="divider" />
+    </div>
   )
 }
 

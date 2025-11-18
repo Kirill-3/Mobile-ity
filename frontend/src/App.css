@@ -1,24 +1,32 @@
-.app {
+/* Make the section stay at the top instead of center */
+.top-layout {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: flex-start;
   align-items: center;
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
+  padding-top: 50px;
 }
 
-.hello-world {
+/* Optional: new styling for welcome section */
+.welcome-section h1 {
   font-size: 3rem;
   font-weight: bold;
   color: #333;
   text-align: center;
 }
 
-.center-page {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 80vh; 
+.welcome-section p {
+  font-size: 1.2rem;
+  color: #555;
   text-align: center;
-  font-size: 2rem;
+  margin-top: 1rem;
+}
+
+/* Faint divider line */
+.divider {
+  width: 80%;
+  margin-top: 30px;
+  border: none;
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.1); /* light faint grey */
 }
