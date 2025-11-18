@@ -1,4 +1,5 @@
 import './App.css'
+import React, { useState } from 'react'
 import Header from './components/Header.jsx'
 import { Routes, Route } from 'react-router'
 
@@ -6,9 +7,43 @@ import BrowseGames from './pages/BrowseGames.jsx'
 import Forums from './pages/Forums.jsx'
 import Favourites from './pages/Favourites.jsx'
 import Account from './pages/Account.jsx'
+import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
+
 
 
 function App() {
+  const commands = [
+    {
+      command: ["Open *"],
+      callback: redirectPage => setRedirectUrl(redirectPage),
+    },
+  ];
+
+  const { transcript } = useSpeechRecognition({ commands })
+  const [redirectUrl, setRedirectUrl] = useState("")
+  const pages = ["home", "forums", "favourites", "account", "browse games"]
+  const urls = {
+    home: "/",
+    forums: "/forums",
+    favourites: "/favourites",
+    account: "/account",
+    "browse games": "/browse-games",
+  }
+
+  if (!SpeechRecognition.browserSupportsSpeechRecognition()) {
+    return null
+  }
+
+  let redirect = ""
+
+  if (redirectUrl) {
+    if (pages.includes(redirectUrl)) {
+      redirect = <Redirect to={urls[redirectUrl]} />
+    } else {
+      redirect = <p>Could not find page: {redirectUrl}</p>
+    }
+  }
+
   return (
     <>
       <Header />
@@ -31,9 +66,14 @@ function App() {
         <Route path="/forums" element={<Forums />} />
         <Route path="/favourites" element={<Favourites />} />
         <Route path="/account" element={<Account />} />
+        {redirect}
       </Routes>
 
-      
+      <p id="transcript">Transcript: {transcript}</p>
+      <button onClick={SpeechRecognition.startListening}>Start</button>
+      <button onClick={SpeechRecognition.abortListening}>Abort</button>
+
+
     </>
   )
 }
