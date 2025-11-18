@@ -106,7 +106,7 @@ function Footer() {
 
           <div className="footer-section contact">
             <h3 className="footer-title">Contact Us</h3>
-            <p>Email: contact@accessiblegames.com</p>
+            <p>Email:inquiries@mobile-ity.com</p>
           </div>
         </div>
 
