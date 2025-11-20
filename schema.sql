@@ -1,5 +1,5 @@
-IF EXISTS DROP DATABASE accessible_games_platform;
-IF NOT EXISTS CREATE DATABASE accessible_games_platform;
+DROP DATABASE IF EXISTS accessible_games_platform;
+CREATE DATABASE IF NOT EXISTS accessible_games_platform;
 USE accessible_games_platform;
 
 

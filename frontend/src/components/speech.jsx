@@ -1,100 +1,68 @@
 import { useEffect, useState } from "react";
 import SpeechRecognition, { useSpeechRecognition } from "react-speech-recognition";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
+import stringSimilarity from "string-similarity";
 
 export default function VoiceAssistant() {
   const [isAwake, setIsAwake] = useState(false);
+  const { transcript, resetTranscript } = useSpeechRecognition();
   const navigate = useNavigate();
-  const { transcript, resetTranscript, listening } = useSpeechRecognition();
+
+  const WAKE_WORD = "hey platform";
+  const WAKE_THRESHOLD = 0.7;      
+
+  const COMMAND_THRESHOLD = 0.6;
+  const COMMANDS = {
+    "browse games": "/browse-games",
+    "forums": "/forums",
+    "favourites": "/favourites",
+    "account": "/account",
+    "home": "/"
+  };
 
   useEffect(() => {
-    console.log('[Speech] mounting VoiceAssistant - starting listening');
     SpeechRecognition.startListening({
       continuous: true,
-      language: "en-UK"
+      language: "en-GB",
     });
-    return () => {
-      console.log('[Speech] unmounting VoiceAssistant - aborting listening');
-      SpeechRecognition.abortListening();
-    };
+    return () => SpeechRecognition.abortListening();
   }, []);
 
-  useEffect(() => {
-    console.log('[Speech] listening state:', listening);
-  }, [listening]);
+  const fuzzyFindBestCommand = (text) => {
+    const keys = Object.keys(COMMANDS);
+    const { bestMatch } = stringSimilarity.findBestMatch(text, keys);
+    if (bestMatch.rating >= COMMAND_THRESHOLD) {
+      console.log("[Speech] Fuzzy matched command:", bestMatch.target, "rating:", bestMatch.rating);
+      return bestMatch.target;
+    }
+    return null;
+  };
 
   useEffect(() => {
     if (!transcript) return;
 
     const text = transcript.toLowerCase().trim();
-    console.log('[Speech] transcript received:', text, 'isAwake:', isAwake);
+    console.log("[Speech] transcript:", text, "awake:", isAwake);
 
-    const WAKE = 'hello platform';
-
-    const processCommand = (t) => {
-      if (!t) return false;
-      if (t.includes('browse games')) {
-        console.log('[Speech] Command matched: browse games -> navigating');
-        navigate('/browse-games');
-        return true;
-      }
-      if (t.includes('forums')) {
-        console.log('[Speech] Command matched: forums -> navigating');
-        navigate('/forums');
-        return true;
-      }
-      if (t.includes('favourites')) {
-        console.log('[Speech] Command matched: favourites -> navigating');
-        navigate('/favourites');
-        return true;
-      }
-      if (t.includes('account')) {
-        console.log('[Speech] Command matched: account -> navigating');
-        navigate('/account');
-        return true;
-      }
-      if (t.includes('home')) {
-        console.log('[Speech] Command matched: home -> navigating');
-        navigate('/');
-        return true;
-      }
-      return false;
-    };
-
-    if (text.includes(WAKE)) {
-      console.log('[Speech] Wake word detected in transcript:', text);
+    const wakeRating = stringSimilarity.compareTwoStrings(text, WAKE_WORD);
+    if (wakeRating >= WAKE_THRESHOLD || text.includes(WAKE_WORD)) {
+      console.log("[Speech] Wake word detected:", text, "(rating:", wakeRating, ")");
       setIsAwake(true);
-
-      const parts = text.split(WAKE);
-      const after = parts[1] ? parts[1].trim() : '';
-      if (after) {
-        console.log('[Speech] Found text after wake word:', after);
-        const handled = processCommand(after);
-        if (handled) {
-          console.log('[Speech] Command handled from same transcript after wake word');
-          resetTranscript();
-          setIsAwake(false);
-          return;
-        }
-      }
-
       resetTranscript();
       return;
     }
 
-    if (!isAwake) {
-      console.log('[Speech] Not awake - ignoring transcript:', text);
-      return;
-    }
+    if (!isAwake) return;
 
-    const handled = processCommand(text);
-    if (handled) {
-      console.log('[Speech] Command processed while awake - resetting state');
+    const matched = fuzzyFindBestCommand(text);
+    if (matched) {
+      console.log("[Speech] Navigating to:", COMMANDS[matched]);
+      navigate(COMMANDS[matched]);
+      resetTranscript();
       setIsAwake(false);
-      resetTranscript();
-    } else {
-      console.log('[Speech] No command matched for transcript while awake:', text);
+      return;
     }
+
   }, [transcript, isAwake, navigate, resetTranscript]);
 
   return null;
