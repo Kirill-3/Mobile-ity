@@ -1,36 +1,93 @@
-/* Make the section stay at the top instead of center */
+/* Top layout for homepage */
 .top-layout {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
   padding-top: 50px;
+  padding-left: 20px;  
+  padding-right: 20px;  
+  box-sizing: border-box;
 }
 
-/* Optional: new styling for welcome section */
+/* Welcome Section */
+.welcome-section {
+  max-width: 1000px;
+  width: 100%;
+  text-align: center;
+  margin: 0 auto 20px auto; /* reduced bottom margin */
+  padding: 0 20px;
+}
+
 .welcome-section h1 {
   font-size: 3rem;
   font-weight: bold;
   color: #333;
-  text-align: center;
 }
 
 .welcome-section p {
   font-size: 1.2rem;
   color: #555;
-  text-align: center;
   margin-top: 1rem;
+  line-height: 1.6;
 }
 
 /* Faint divider line */
 .divider {
   width: 80%;
-  margin-top: 30px;
+  margin-top: 10px;   /* moved closer to welcome text */
+  margin-bottom: 20px; /* space between divider and popular games */
   border: none;
   height: 1px;
-  background-color: rgba(0, 0, 0, 0.1); /* light faint grey */
+  background-color: rgba(0, 0, 0, 0.1);
 }
 
+/* Popular Games Section */
+.popular-games {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0;            /* remove extra vertical margin */
+  padding: 0 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.popular-games h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0px; /* removes all space between title and slideshow */
+}
+
+.slideshow-wrapper {
+  width: 60%;
+  max-width: 700px;
+  margin: 0 auto; /* keep it centered */
+}
+
+
+.each-slide {
+  position: relative;
+}
+
+.each-slide img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.caption {
+  position: absolute;
+  bottom: 15px;
+  left: 20px;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 3px black;
+}
+
+/* Center-page class (used for other pages) */
 .center-page {
   display: flex;
   justify-content: center;
