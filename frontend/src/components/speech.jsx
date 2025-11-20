@@ -65,5 +65,19 @@ export default function VoiceAssistant() {
 
   }, [transcript, isAwake, navigate, resetTranscript]);
 
+  useEffect(() => {
+    if (!isAwake) return;
+    console.log('[Speech] Awake timeout started');
+    const timer = setTimeout(() => {
+      console.log('[Speech] Awake timeout fired - setting isAwake=false');
+      setIsAwake(false);
+    }, 15000);
+
+    return () => {
+      clearTimeout(timer);
+      console.log('[Speech] Awake timeout cleared');
+    };
+  }, [isAwake]);
+
   return null;
 }
