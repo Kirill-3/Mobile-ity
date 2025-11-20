@@ -4,7 +4,7 @@ INSERT INTO accessibility_options (accessibility_name) VALUES
 ('Learning Disabilities'),
 ('Blindness, Low Vision and Colour Blindness'),
 ('Speech Disabilities'),
-('Hearing Imparments'),
+('Hearing Impairments'),
 ('Motor Difficulties')
 ;
 
