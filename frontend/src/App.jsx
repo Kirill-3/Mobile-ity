@@ -1,6 +1,7 @@
 import './App.css'
 import Header from './components/Header.jsx'
 import { Routes, Route, useNavigate } from 'react-router'
+import Footer from './components/footer.jsx'
 
 import BrowseGames from './pages/BrowseGames.jsx'
 import Forums from './pages/Forums.jsx'
@@ -35,6 +36,9 @@ function App() {
         <Route path="/favourites" element={<Favourites />} />
         <Route path="/account" element={<Account />} />
       </Routes>
+
+      <Footer />
+
     </>
   )
 }
