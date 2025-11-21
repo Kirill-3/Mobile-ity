@@ -7,9 +7,15 @@ import BrowseGames from './pages/BrowseGames.jsx'
 import Forums from './pages/Forums.jsx'
 import Favourites from './pages/Favourites.jsx'
 import Account from './pages/Account.jsx'
-
+import PopularGamesSlideshow from './components/PopularGamesSlideshow.jsx';
 
 function App() {
+
+  const slideImages = [
+      { url: '/popular-games/minecraft.jpg', caption: 'Minecraft' },
+      { url: '/popular-games/candy-crush.jpg', caption: 'Candy Crush' },
+      { url: '/popular-games/clash-royale.jpg', caption: 'Clash Royale' },
+    ];
   return (
     <>
       <Header />
@@ -26,6 +32,13 @@ function App() {
 
               <hr className="divider" />
             </div>
+            <section className="popular-games">
+              <h1>Popular Games</h1>
+              <PopularGamesSlideshow slides={slideImages} />
+
+            </section>
+
+      
           </>
         } />
         <Route path="/browse-games" element={<BrowseGames />} />

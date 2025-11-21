@@ -1,0 +1,26 @@
+.slideshow-wrapper {
+  width: 60%;        /* narrower than before */
+  max-width: 700px;  /* optional max width */
+  margin: 40px auto; /* centers it horizontally */
+}
+
+.each-slide {
+  position: relative;
+}
+
+.each-slide img {
+  width: 100%;       /* fill the wrapper width */
+  height: 450px;     /* taller slides */
+  object-fit: cover; /* maintain aspect ratio, crop if needed */
+  border-radius: 10px;
+}
+
+.caption {
+  position: absolute;
+  bottom: 15px;
+  left: 20px;
+  color: white;
+  font-size: 3rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 3px black;
+}
