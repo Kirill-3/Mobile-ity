@@ -3,16 +3,6 @@ CREATE DATABASE IF NOT EXISTS accessible_games_platform;
 USE accessible_games_platform;
 
 
-DROP TABLE IF EXISTS users;
-DROP TABLE IF EXISTS genres;
-DROP TABLE IF EXISTS accessibility_options;
-DROP TABLE IF EXISTS games;
-DROP TABLE IF EXISTS favourited_games;
-DROP TABLE IF EXISTS game_accessibility_options;
-DROP TABLE IF EXISTS reviews;
-DROP VIEW IF EXISTS view_game_accessibility_options;
-
-
 CREATE TABLE IF NOT EXISTS users ( -- Stores all user information
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(150) NOT NULL UNIQUE,
@@ -97,9 +87,6 @@ FROM users u
 LEFT JOIN favourited_games fg ON u.id = fg.user_id
 LEFT JOIN games g ON fg.game_id = g.id
 GROUP BY u.id;
-
-SELECT * FROM view_game_details WHERE id = 1;
-SELECT * FROM view_favourite_games WHERE user_id = 3;
 
 
 DELIMITER //
