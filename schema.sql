@@ -1,9 +1,19 @@
-IF EXISTS DROP DATABASE accessible_games_platform;
-IF NOT EXISTS CREATE DATABASE accessible_games_platform;
+DROP DATABASE IF EXISTS accessible_games_platform;
+CREATE DATABASE IF NOT EXISTS accessible_games_platform;
 USE accessible_games_platform;
 
 
-CREATE TABLE users ( -- Stores all user information
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS genres;
+DROP TABLE IF EXISTS accessibility_options;
+DROP TABLE IF EXISTS games;
+DROP TABLE IF EXISTS favourited_games;
+DROP TABLE IF EXISTS game_accessibility_options;
+DROP TABLE IF EXISTS reviews;
+DROP VIEW IF EXISTS view_game_accessibility_options;
+
+
+CREATE TABLE IF NOT EXISTS users ( -- Stores all user information
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(150) NOT NULL UNIQUE,
     email VARCHAR(254) NOT NULL UNIQUE CHECK (email LIKE '%_@_%._%'),
@@ -12,17 +22,17 @@ CREATE TABLE users ( -- Stores all user information
     admin BOOLEAN DEFAULT FALSE
 );
 
-CREATE TABLE genres ( -- Stores all game genres
+CREATE TABLE IF NOT EXISTS genres ( -- Stores all game genres
     genre_id INT AUTO_INCREMENT PRIMARY KEY,
     genre_name VARCHAR(50) NOT NULL UNIQUE
 );
 
-CREATE TABLE accessibility_options ( -- Stores all five accessibility options
+CREATE TABLE IF NOT EXISTS accessibility_options ( -- Stores all five accessibility options
     accessibility_id INT AUTO_INCREMENT PRIMARY KEY,
     accessibility_name VARCHAR(100) NOT NULL UNIQUE
 );
 
-CREATE TABLE games ( -- Stores all game information
+CREATE TABLE IF NOT EXISTS games ( -- Stores all game information
     id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(200) NOT NULL,
     genre_id INT,
@@ -40,7 +50,7 @@ CREATE TABLE games ( -- Stores all game information
     FOREIGN KEY (genre_id) REFERENCES genres(genre_id) ON DELETE SET NULL ON UPDATE CASCADE
 );
 
-CREATE TABLE favourited_games ( -- Joins each user to their favourited games
+CREATE TABLE IF NOT EXISTS favourited_games ( -- Joins each user to their favourited games
     user_id INT,
     game_id INT,
     PRIMARY KEY (user_id, game_id), -- Composite PK
@@ -48,8 +58,7 @@ CREATE TABLE favourited_games ( -- Joins each user to their favourited games
     FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE
 );
 
-
-CREATE TABLE game_accessibility_options ( -- Joins each game to its accessibility features
+CREATE TABLE IF NOT EXISTS game_accessibility_options ( -- Joins each game to its accessibility features
     game_id INT,
     accessibility_id INT,
     PRIMARY KEY (game_id, accessibility_id), -- Composite PK
@@ -57,8 +66,7 @@ CREATE TABLE game_accessibility_options ( -- Joins each game to its accessibilit
     FOREIGN KEY (accessibility_id) REFERENCES accessibility_options(accessibility_id) ON DELETE CASCADE ON UPDATE CASCADE
 );
 
-
-CREATE TABLE reviews ( -- Stores all reviews for games
+CREATE TABLE IF NOT EXISTS reviews ( -- Stores all reviews for games
     review_id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT,
     game_id INT,
@@ -70,43 +78,33 @@ CREATE TABLE reviews ( -- Stores all reviews for games
 );
 
 
--- CREATE VIEW view_game_details AS
--- SELECT 
---     g.id,
---     g.title,
---     gen.genre_name as genre,
---     g.description,
---     g.icon_url,
---     g.trailer_url,
---     g.release_date,
---     g.developer,
---     g.price,
---     g.age_rating,
---     g.general_rating,
---     g.review_count,
---     g.accessibility_rating,
---     g.game_url,
--- -- GROUP_CONCAT(opt.accessibility_name SEPARATOR ', ') AS accessibility_features
---     IF EXISTS opt.accessibility_name[1] AS accessibility_feature1,
---     IF EXISTS opt.accessibility_name[2] AS accessibility_feature2,
---     IF EXISTS opt.accessibility_name[3] AS accessibility_feature3,
---     IF EXISTS opt.accessibility_name[4] AS accessibility_feature4,
---     IF EXISTS opt.accessibility_name[5] AS accessibility_feature5,
 
--- FROM games g
--- LEFT JOIN genres gen ON g.genre_id = gen.genre_id
--- LEFT JOIN game_accessibility_options link ON g.id = link.game_id
--- LEFT JOIN accessibility_options opt ON link.accessibility_id = opt.accessibility_id
--- GROUP BY g.id;
+CREATE VIEW view_game_accessibility_option AS
+SELECT 
+    g.id,
+    GROUP_CONCAT(opt.accessibility_name SEPARATOR '*') AS accessibility_features
+FROM games g
+LEFT JOIN genres gen ON g.genre_id = gen.genre_id
+LEFT JOIN game_accessibility_options link ON g.id = link.game_id
+LEFT JOIN accessibility_options opt ON link.accessibility_id = opt.accessibility_id
+GROUP BY g.id;
 
--- -- CREATE VIEW view_game_accessibility_options AS
+CREATE VIEW view_favourite_games AS
+SELECT 
+    u.id AS user_id,
+    GROUP_CONCAT(g.title SEPARATOR '*') AS favourite_games
+FROM users u
+LEFT JOIN favourited_games fg ON u.id = fg.user_id
+LEFT JOIN games g ON fg.game_id = g.id
+GROUP BY u.id;
 
--- SELECT * FROM view_game_details WHERE id = 1;
+SELECT * FROM view_game_details WHERE id = 1;
+SELECT * FROM view_favourite_games WHERE user_id = 3;
 
 
 DELIMITER //
 -- When reveiw is added, update the game's general ratings
-CREATE TRIGGER add_game_rating
+CREATE TRIGGER IF NOT EXISTS add_game_rating
 AFTER INSERT ON reviews
 FOR EACH ROW
 BEGIN
@@ -118,7 +116,6 @@ BEGIN
         -- Then adds new review score and divides by new number of reviews
     WHERE id = NEW.game_id;
 END;
-
 CREATE TRIGGER update_game_rating
 AFTER UPDATE ON reviews
 FOR EACH ROW
@@ -130,7 +127,6 @@ BEGIN
         -- Then subtracts old review score and adds new review score, dividing by same number of reviews
     WHERE id = NEW.game_id;
 END;
-
 CREATE TRIGGER delete_game_rating
 AFTER DELETE ON reviews
 FOR EACH ROW
