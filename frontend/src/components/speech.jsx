@@ -79,5 +79,14 @@ export default function VoiceAssistant() {
     };
   }, [isAwake]);
 
+  useEffect(() => {
+  const interval = setInterval(() => {
+    console.log('[Speech] Resetting transcript');
+    resetTranscript();
+  }, 15000); 
+
+  return () => clearInterval(interval);
+}, []);
+
   return null;
 }
