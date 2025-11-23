@@ -12,10 +12,11 @@ const PopularGamesSlideshow = () => {
     axios.get('http://127.0.0.1:8000/api/popular-games/')
       .then(res => {
         // Map API data to { url, caption } objects
-        const slideData = res.data.map(game => ({
-          url: game.icon_url, // make sure this is a full URL or adjust
-          caption: game.title
-        }));
+       const slideData = res.data.map(game => ({
+        url: `http://127.0.0.1:8000${game.icon_url}`, // prepend backend URL
+        caption: game.title
+}));
+
         setSlides(slideData);
       })
       .catch(err => console.error(err));

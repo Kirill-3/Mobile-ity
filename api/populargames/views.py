@@ -11,11 +11,8 @@ class PopularGamesList(APIView):
         serializer = GameSerializer(selected_games, many=True)
         data = serializer.data
 
-        # Fix icon_url to be browser-friendly
+        # Prepend /game-data/ so URLs are browser-accessible
         for item in data:
-            # Replace backslashes with forward slashes
-            fixed_path = item['icon_url'].replace('\\', '/')
-            # Add your game-data folder prefix for URL access
-            item['icon_url'] = f"/game-data/{fixed_path.split('game-data/')[-1]}"
+            item['icon_url'] = f"/game-data/{item['icon_url']}"
 
         return Response(data)

@@ -9,11 +9,21 @@
 }
 
 .each-slide img {
-  width: 100%;       /* fill the wrapper width */
-  height: 450px;     /* taller slides */
-  object-fit: cover; /* maintain aspect ratio, crop if needed */
-  border-radius: 10px;
+  width: 100%;       /* fill the slide container width */
+  max-height: 300px; /* optional: limit height */
+  object-fit: contain; /* ensures it scales correctly without distortion */
+  display: block;    /* removes inline spacing issues */
+  margin: 0 auto;    /* centers the image */
 }
+
+.each-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px; /* or whatever height you want */
+  background-color: #f5f5f5; /* optional, makes it visible */
+}
+
 
 .caption {
   position: absolute;
