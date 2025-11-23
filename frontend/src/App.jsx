@@ -8,6 +8,8 @@ import Forums from './pages/Forums.jsx'
 import Favourites from './pages/Favourites.jsx'
 import Account from './pages/Account.jsx'
 import Speech from "./components/speech.jsx"
+import MicPermissionChecker from './components/MicPermissionChecker.jsx'
+
 
 
 
@@ -17,6 +19,7 @@ function App() {
     <>
       <Header />
       <Speech />
+      <MicPermissionChecker />
       <Routes>
         <Route path="/" element={
           <>
@@ -38,6 +41,7 @@ function App() {
       </Routes>
 
       <Footer />
+      
 
     </>
   )
