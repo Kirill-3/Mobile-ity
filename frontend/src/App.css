@@ -35,7 +35,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 80vh; 
+  min-height: calc(100vh - 120px); /* leave space for header/footer */
   text-align: center;
   font-size: 2rem;
 }

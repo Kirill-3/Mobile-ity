@@ -7,6 +7,7 @@ import BrowseGames from './pages/BrowseGames.jsx'
 import Forums from './pages/Forums.jsx'
 import Favourites from './pages/Favourites.jsx'
 import Account from './pages/Account.jsx'
+import Register from './pages/Register.jsx'
 
 
 function App() {
@@ -32,6 +33,7 @@ function App() {
         <Route path="/forums" element={<Forums />} />
         <Route path="/favourites" element={<Favourites />} />
         <Route path="/account" element={<Account />} />
+        <Route path="/register" element={<Register />} />
       </Routes>
 
       <Footer />
