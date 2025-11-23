@@ -80,13 +80,23 @@ export default function VoiceAssistant() {
   }, [isAwake]);
 
   useEffect(() => {
-  const interval = setInterval(() => {
-    console.log('[Speech] Resetting transcript');
-    resetTranscript();
-  }, 15000); 
+    const interval = setInterval(() => {
+      console.log('[Speech] Resetting transcript');
+      resetTranscript();
+    }, 15000); 
 
-  return () => clearInterval(interval);
-}, []);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    try {
+      console.log('[Speech] dispatching voice-awake event, awake:', isAwake);
+      window.dispatchEvent(new CustomEvent('voice-awake', { detail: { awake: isAwake } }));
+      if (isAwake) document.body.classList.add('voice-awake'); else document.body.classList.remove('voice-awake');
+    } catch (e) {
+      console.error('[Speech] failed to dispatch voice-awake event', e);
+    }
+  }, [isAwake]);
 
   return null;
 }
