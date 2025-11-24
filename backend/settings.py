@@ -79,7 +79,7 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'accessible_games_temp',
+        'NAME': 'accessible_games_platform',
         'USER': 'root',
         'PASSWORD': 'comsc',
         'HOST': 'localhost',
@@ -123,7 +123,6 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
-# Path to game data folder
 # Path to game data folder
 GAME_DATA_DIR = BASE_DIR / 'backend' / 'game-data'
 GAME_DATA_URL = '/game-data/'
