@@ -1,21 +1,26 @@
 import React, { useState, useEffect } from 'react';
 import { Slide } from 'react-slideshow-image';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import 'react-slideshow-image/dist/styles.css';
 import './PopularGamesSlideshow.css';
 
 const PopularGamesSlideshow = () => {
   const [slides, setSlides] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     // Fetch from Django API
     axios.get('http://127.0.0.1:8000/api/popular-games/')
       .then(res => {
-        // Map API data to { url, caption } objects
+        // Map API data to { id, url, caption } objects
        const slideData = res.data.map(game => ({
-        url: `http://127.0.0.1:8000${game.icon_url}`, // prepend backend URL
-        caption: game.title
-}));
+         id: game.id ?? game.pk ?? game['id'],
+         url: (game.icon_url && game.icon_url.startsWith('http')) ? game.icon_url : `http://127.0.0.1:8000${game.icon_url || ''}`,
+         caption: game.title || game.name || ''
+       }));
+
+        console.log('[PopularGamesSlideshow] fetched slides:', slideData);
 
         setSlides(slideData);
       })
@@ -35,7 +40,7 @@ const PopularGamesSlideshow = () => {
               className="each-slide"
               role="button"
               tabIndex={0}
-              onClick={() => navigate(`/games/${id}`)}
+              onClick={() => { console.log('slide clicked', id); navigate(`/games/${id}`); }}
               onKeyDown={(e) => { if (e.key === 'Enter') navigate(`/games/${id}`); }}
               style={{ cursor: 'pointer' }}
             >
