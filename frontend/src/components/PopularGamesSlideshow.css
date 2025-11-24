@@ -1,6 +1,6 @@
 .slideshow-wrapper { 
-  width: 600px;
-  margin: 40px auto;       /* spacing from title/footer */
+  width: 1000px;
+  margin: 30px auto;       /* spacing from title/footer */
   overflow: hidden;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.2);
