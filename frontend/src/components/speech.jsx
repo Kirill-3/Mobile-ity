@@ -3,7 +3,25 @@ import SpeechRecognition, { useSpeechRecognition } from "react-speech-recognitio
 import { useNavigate } from "react-router";
 import stringSimilarity from "string-similarity";
 
-export default function VoiceAssistant() {
+/**
+ * Speech
+ *
+ * Global speech assistant that runs continuously and provides a wake-word driven command flow.
+ *
+ * Behavior:
+ * - Starts continuous speech recognition on mount and aborts on unmount.
+ * - Listens for a wake phrase (e.g. "hey platform") using fuzzy matching and direct inclusion.
+ * - When awake, performs fuzzy command matching against configured commands and navigates using react-router's useNavigate.
+ * - Emits a `voice-awake` CustomEvent and toggles `document.body.classList` so other UI can react (for example, switch a mic icon).
+ * - Resets transcripts periodically and enforces an awake timeout to return to passive listening.
+ *
+ * Notes:
+ * - This component does not render UI (returns null) and should be mounted once at app-level (e.g. inside App.jsx).
+ * - It relies on browser speech APIs and will require microphone permissions.
+ *
+ * @returns {null}
+ */
+export default function Speech() {
   const [isAwake, setIsAwake] = useState(false);
   const { transcript, resetTranscript } = useSpeechRecognition();
   const navigate = useNavigate();

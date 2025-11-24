@@ -4,6 +4,23 @@ import micOn from '../assets/micOn.png'
 import micOnListening from '../assets/micOnListening.png'
 import { Link } from 'react-router'
 
+/**
+ * Header component for the application.
+ *
+ * @param {Object} props
+ * @param {string} [props.title='Mobile-ity'] - The title text displayed next to the logo.
+ * @param {string} [props.logoSrc='/vite.svg'] - URL for the logo image.
+ * @param {string} [props.micSrc] - URL for the default microphone icon image.
+ * @param {string} [props.micAlt='Microphone Enabled'] - Alt text for the microphone icon.
+ * @param {string} [props.logoAlt='Logo'] - Alt text for the logo image.
+ * @param {{label: string, href: string}[]} [props.links] - Array of navigation links displayed in the header.
+ *
+ * Behaviour:
+ * - Listens for a 'voice-awake' CustomEvent (detail.awake) and toggles the mic icon when the voice assistant becomes active.
+ * - Reads document.body.classList.contains('voice-awake') on mount to pick up existing awake state.
+ *
+ * @returns {JSX.Element} The header element containing branding, search, navigation links and mic icon.
+ */
 export default function Header({
   title = 'Mobile-ity',
   logoSrc = '/vite.svg',
