@@ -1,8 +1,16 @@
 .slideshow-wrapper {
-  width: 60%;        /* narrower than before */
-  max-width: 700px;  /* optional max width */
-  margin: 40px auto; /* centers it horizontally */
+  width: 600px;    /* make it narrower than the page */
+  height: 600px;   /* keep a square, or adjust height as needed */
+  margin: auto;    /* center it horizontally */
+  overflow: hidden; /* crop excess if images are zoomed */
 }
+
+.each-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  /* ensures image fills the container */
+}
+
 
 .each-slide {
   position: relative;
