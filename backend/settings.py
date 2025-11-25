@@ -134,3 +134,20 @@ GAME_DATA_ROOT = GAME_DATA_DIR
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 CORS_ALLOW_ALL_ORIGINS = True
+
+# Ensure we are not in Debug mode when in production
+if not DEBUG:
+    # 1. Redirect all non-HTTPS requests to HTTPS
+    SECURE_SSL_REDIRECT = True
+    
+    # 2. Avoid using cookies via HTTP
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    
+    # 3. HTTP Strict Transport Security (HSTS)
+    SECURE_HSTS_SECONDS = 31536000  # 1 year
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+
+    # 4. X-Content-Type-Options: nosniff
+    SECURE_CONTENT_TYPE_NOSNIFF = True

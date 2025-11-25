@@ -1,0 +1,340 @@
+import React, { useState, useEffect } from 'react';
+import { User, Mail, Shield, Lock, Save, Edit2, X, LogOut, Heart, Check, Star, Trash2, AlertCircle, Accessibility, Loader } from 'lucide-react';
+import './Profile.css';
+
+export default function Account() {
+  const [activeTab, setActiveTab] = useState('profile');
+  
+  const [user, setUser] = useState(null);
+  const [favourites, setFavourites] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+  
+  const [isEditing, setIsEditing] = useState(false);
+  const [tempUser, setTempUser] = useState(null);
+  const [notification, setNotification] = useState(null);
+
+  // Security for HTTPS
+  const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
+  // --- FETCH DATA ---
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsLoading(true);
+      try {
+        const userRes = await fetch(`${API_BASE_URL}/api/user/profile/`);
+        if (!userRes.ok) throw new Error(`Server responded with ${userRes.status}`);
+        const userData = await userRes.json();
+        
+        const favRes = await fetch(`${API_BASE_URL}/api/user/favourites/`);
+        if (!favRes.ok) throw new Error('Failed to fetch favourites');
+        const favData = await favRes.json();
+
+        setUser(userData);
+        setTempUser(userData);
+        setFavourites(favData);
+        setError(null);
+      } catch (err) {
+        console.error("Database Connection Error:", err);
+        setError(`Could not load data. Ensure Django is running at ${API_BASE_URL}.`);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  const handleSaveProfile = async () => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/user/profile/`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(tempUser)
+      });
+      
+      if (res.ok) {
+        setUser(tempUser);
+        setIsEditing(false);
+        showNotification('Profile updated successfully!');
+      } else {
+        showNotification('Failed to update profile');
+      }
+    } catch (err) {
+      showNotification('Error saving profile');
+    }
+  };
+
+  const handleCancelEdit = () => {
+    setTempUser(user);
+    setIsEditing(false);
+  };
+
+  const showNotification = (msg) => {
+    setNotification(msg);
+    setTimeout(() => setNotification(null), 3000);
+  };
+
+  // Loading State
+  if (isLoading) {
+    return (
+      <div className="loading-container">
+        <Loader className="w-10 h-10 animate-spin text-indigo-600" />
+        <p className="font-medium text-gray-600">Loading your account...</p>
+      </div>
+    );
+  }
+
+  // Error State
+  if (error) {
+    return (
+      <div className="error-container">
+        <div className="error-card">
+          <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <AlertCircle className="w-8 h-8 text-red-600" />
+          </div>
+          <h2 className="text-xl font-bold text-gray-900 mb-2">Connection Error</h2>
+          <p className="text-gray-600 mb-6">{error}</p>
+          <button 
+            onClick={() => window.location.reload()}
+            className="btn btn-primary w-full"
+          >
+            Retry Connection
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="account">
+      
+      {/* Top Header */}
+      <div className="account-header">
+        <div className="header-content">
+          <div className="header-title">
+            <h1>Account Settings</h1>
+            <p>Manage your profile, preferences, and security.</p>
+          </div>
+          <div className="user-welcome">
+            <p className="text-sm font-semibold text-gray-900">Welcome back,</p>
+            <p className="username-highlight">{user?.username}</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Layout Container */}
+      <div className="account-container">
+        
+        {/* Sidebar Navigation */}
+        <aside className="account-sidebar">
+          <nav className="sidebar-nav" aria-label="Account sections">
+            <div className="nav-group">
+              <button
+                onClick={() => setActiveTab('profile')}
+                className={`nav-btn ${activeTab === 'profile' ? 'active' : ''}`}
+              >
+                <User className="w-5 h-5" />
+                Account Details
+              </button>
+              <button
+                onClick={() => setActiveTab('favourites')}
+                className={`nav-btn ${activeTab === 'favourites' ? 'active' : ''}`}
+              >
+                <Heart className="w-5 h-5" />
+                Favourites
+              </button>
+              <button
+                onClick={() => setActiveTab('security')}
+                className={`nav-btn ${activeTab === 'security' ? 'active' : ''}`}
+              >
+                <Shield className="w-5 h-5" />
+                Security
+              </button>
+
+              {/* LOG OUT BUTTON */}
+              <div className="logout-section">
+                <button
+                  onClick={() => window.location.reload()} 
+                  className="nav-btn logout"
+                  aria-label="Log out"
+                >
+                  <LogOut className="w-5 h-5" />
+                  Log Out
+                </button>
+              </div>
+            </div>
+          </nav>
+        </aside>
+
+        {/* Main Content Area */}
+        <main className="account-main">
+          
+          {/* Notification Toast */}
+          {notification && (
+            <div className="fixed top-24 right-8 bg-gray-900 text-white px-6 py-4 rounded-xl shadow-2xl z-50 flex items-center gap-3 animate-bounce-in">
+              <div className="bg-green-500 rounded-full p-1">
+                <Check className="w-3 h-3 text-white" />
+              </div>
+              <span className="font-medium">{notification}</span>
+            </div>
+          )}
+
+          {/* PROFILE TAB */}
+          {activeTab === 'profile' && user && (
+            <div className="content-card">
+              <div className="card-header">
+                <div>
+                  <h2>Profile Information</h2>
+                  <p className="text-gray-500 mt-1">Manage your public profile and contact info.</p>
+                </div>
+                {!isEditing && (
+                  <button 
+                    onClick={() => setIsEditing(true)}
+                    className="btn btn-secondary"
+                  >
+                    <Edit2 className="w-4 h-4" />
+                    Edit Profile
+                  </button>
+                )}
+              </div>
+              
+              <div className="card-body">
+                <div className="form-grid">
+                  <div className="form-group">
+                    <label>Username</label>
+                    <div className="input-wrapper">
+                      <div className="input-icon">
+                        <User className="h-5 w-5" />
+                      </div>
+                      <input
+                        type="text"
+                        disabled={!isEditing}
+                        value={isEditing ? tempUser.username : user.username}
+                        onChange={(e) => setTempUser({...tempUser, username: e.target.value})}
+                        className={`form-input ${isEditing ? 'editable' : ''}`}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-group">
+                    <label>Email Address</label>
+                    <div className="input-wrapper">
+                      <div className="input-icon">
+                        <Mail className="h-5 w-5" />
+                      </div>
+                      <input
+                        type="email"
+                        disabled={!isEditing}
+                        value={isEditing ? tempUser.email : user.email}
+                        onChange={(e) => setTempUser({...tempUser, email: e.target.value})}
+                        className={`form-input ${isEditing ? 'editable' : ''}`}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="info-box">
+                  <div className="info-icon-wrapper">
+                    <Shield className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-blue-900">Account Type</h3>
+                    <p className="text-sm text-blue-700 mt-1">
+                      You are currently logged in as a <span className="font-bold">{user.isAdmin ? 'Administrator' : 'Standard User'}</span>.
+                    </p>
+                  </div>
+                </div>
+
+                {isEditing && (
+                  <div className="action-buttons">
+                    <button
+                      onClick={handleSaveProfile}
+                      className="btn btn-primary"
+                    >
+                      <Save className="w-5 h-5" />
+                      Save Changes
+                    </button>
+                    <button
+                      onClick={handleCancelEdit}
+                      className="btn btn-secondary"
+                    >
+                      <X className="w-5 h-5" />
+                      Cancel
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* FAVOURITES TAB */}
+          {activeTab === 'favourites' && (
+            <div className="content-card" style={{ minHeight: '400px' }}>
+              <div className="card-header">
+                <h2>Favourite Games</h2>
+                <p className="text-gray-500 mt-1">Your personal collection of accessible games.</p>
+              </div>
+              
+              {favourites.length === 0 ? (
+                <div className="empty-state">
+                  <div className="empty-icon">
+                    <Heart className="w-10 h-10 text-gray-300" />
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">No favourites yet</h3>
+                  <p className="text-gray-500 max-w-sm mx-auto">
+                    Explore our game library and click the heart icon to save games you love.
+                  </p>
+                  <a href="/browse-games" className="btn btn-primary" style={{ marginTop: '2rem', textDecoration: 'none' }}>
+                    Browse Games
+                  </a>
+                </div>
+              ) : (
+                <ul className="divide-y divide-gray-100">
+                  {/* Map through favourites here if they existed */}
+                </ul>
+              )}
+            </div>
+          )}
+
+          {/* SECURITY TAB */}
+          {activeTab === 'security' && (
+            <div className="content-card">
+              <div className="card-header">
+                <h2>Security Settings</h2>
+                <p className="text-gray-500 mt-1">Manage your password and account protection.</p>
+              </div>
+              <div className="card-body">
+                <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'flex-start' }}>
+                  <div style={{ background: '#ffedd5', padding: '0.75rem', borderRadius: '0.75rem' }}>
+                    <Lock className="w-6 h-6 text-orange-600" />
+                  </div>
+                  <div style={{ flex: 1 }}>
+                    <h3 className="text-lg font-bold text-gray-900">Password</h3>
+                    <p className="text-gray-500 mt-1">To change your password, please contact your administrator.</p>
+                  </div>
+                </div>
+                
+                <div style={{ marginTop: '2rem', paddingTop: '2rem', borderTop: '1px solid #f3f4f6' }}>
+                  <div style={{ background: '#fef2f2', border: '1px solid #fee2e2', borderRadius: '1rem', padding: '1.5rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+                      <AlertCircle className="w-5 h-5 text-red-600" />
+                      <h3 className="font-bold text-red-700">Warning</h3>
+                    </div>
+                    <p className="text-sm text-red-600/80 mb-6">
+                      Deleting your account is permanent. All your data, favourites, and settings will be wiped immediately.
+                    </p>
+                    <button className="btn btn-warning-outline">
+                      Delete Account
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+        </main>
+      </div>
+    </div>
+  );
+}

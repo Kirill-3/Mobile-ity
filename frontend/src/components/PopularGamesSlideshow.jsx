@@ -7,16 +7,17 @@ import './PopularGamesSlideshow.css';
 const PopularGamesSlideshow = () => {
   const [slides, setSlides] = useState([]);
 
-  useEffect(() => {
-    // Fetch from Django API
-    axios.get('http://127.0.0.1:8000/api/popular-games/')
-      .then(res => {
-        // Map API data to { url, caption } objects
-       const slideData = res.data.map(game => ({
-        url: `http://127.0.0.1:8000${game.icon_url}`, // prepend backend URL
-        caption: game.title
-}));
+const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
 
+useEffect(() => {
+    // Use the dynamic variable for HTTPS
+    axios.get(`${API_URL}/api/popular-games/`) 
+      .then(res => {
+       const slideData = res.data.map(game => ({
+        // Ensure image URLs are also secure
+        url: `${API_URL}${game.icon_url}`, 
+        caption: game.title
+       }));
         setSlides(slideData);
       })
       .catch(err => console.error(err));
