@@ -10,13 +10,23 @@ export default function BrowseGames() {
     setIsFilterActive(prev => !prev);
   };
 
-  // Fetch games from backend
   useEffect(() => {
     fetch("http://127.0.0.1:8000/api/browse-games/")
       .then(res => res.json())
       .then(data => setGames(data))
       .catch(err => console.error("Error fetching games:", err));
   }, []);
+
+  // Render stars for accessibility rating
+  const renderStars = (rating) => {
+    const stars = [];
+    for (let i = 1; i <= 5; i++) {
+      stars.push(
+        <span key={i} className={i <= rating ? "star filled" : "star"}>★</span>
+      );
+    }
+    return stars;
+  };
 
   return (
     <div className="app top-layout">
@@ -45,13 +55,12 @@ export default function BrowseGames() {
         </div>
       </section>
 
-      {/* GAME GRID */}
       <section className="games-grid">
         {games.map((game) => (
           <div
             className="game-card"
             key={game.id}
-            onClick={() => window.location.href = `/games/${game.id}`} // Navigate to game details page
+            onClick={() => window.location.href = `/games/${game.id}`}
             style={{ cursor: 'pointer' }}
           >
             <img
@@ -60,10 +69,16 @@ export default function BrowseGames() {
               className="game-image"
             />
             <p className="game-title">{game.title}</p>
-            <p className="game-accessibility">Accessibility Rating: {game.accessibility_rating}</p>
+            <div className="game-accessibility">
+              <p className="accessibility-label">Accessibility Rating</p>
+              <div className="accessibility-stars">
+                {renderStars(game.accessibility_rating)}
+                <span className="accessibility-number">({game.accessibility_rating})</span>
+              </div>
+            </div>
           </div>
         ))}
       </section>
-    </div>
+    </div> 
   );
 }
