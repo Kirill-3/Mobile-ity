@@ -25,6 +25,8 @@ dist-ssr
 
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
-# Dependency directories
+# Node
 node_modules/
