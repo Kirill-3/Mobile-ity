@@ -1,13 +1,20 @@
 from django.db import models
 
-# Create your models here.
-
-from django.db import models
+class Genre(models.Model):
+    genre_id = models.AutoField(primary_key=True)
+    genre_name = models.CharField(max_length=50, unique=True)
+    
+    class Meta:
+        db_table = 'genres'
+        managed = False
+    
+    def __str__(self):
+        return self.genre_name
 
 class Game(models.Model):
     id = models.AutoField(primary_key=True)
     title = models.CharField(max_length=200)
-    genre_id = models.IntegerField(null=True, blank=True)  # Foreign key is optional for now
+    genre_id = models.IntegerField(null=True, blank=True)
     description = models.TextField()
     icon_url = models.CharField(max_length=255, blank=True, null=True)
     trailer_url = models.CharField(max_length=255, blank=True, null=True)
@@ -21,5 +28,8 @@ class Game(models.Model):
     game_url = models.CharField(max_length=255, blank=True, null=True)
 
     class Meta:
-        db_table = 'games'  # matches your existing table name
-        managed = False     # Django won’t create or modify this table
+        db_table = 'games'
+        managed = False
+
+    def __str__(self):
+        return self.title
