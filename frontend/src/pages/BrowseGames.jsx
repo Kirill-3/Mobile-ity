@@ -46,7 +46,6 @@ export default function BrowseGames() {
         </div>
       </section>
 
-      {/* 🔥 GAME GRID GOES HERE */}
       <section className="games-grid">
         {games.map((game) => (
           <div className="game-card" key={game.id}>
