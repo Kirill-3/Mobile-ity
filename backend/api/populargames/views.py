@@ -1,6 +1,6 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from api.models import Game
+from backend.games_details.models import Game
 from .serializers import GameSerializer
 import random
 
