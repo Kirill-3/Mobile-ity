@@ -3,12 +3,43 @@ import { useState } from 'react';
 export default function Account() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // TODO: Add sign-in logic here
-    alert(`Email: ${email}\nPassword: ${password}`);
-  };
+    setLoading(true);
+
+    try {
+      const response = await fetch("http://127.0.0.1:8000/api/login/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
+
+      const text = await response.text();
+      let data = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch {}
+
+      if (response.ok) {
+        alert("Login successful!");
+        localStorage.setItem("user", JSON.stringify(data)); // store user or token
+        window.location.href = "/browse-games"; // redirect
+      } else {
+        alert(`Login failed: ${data.error || "Invalid credentials"}`);
+      }
+    } catch (err) {
+      alert(`Request error: ${err.message}`);
+    }
+
+    setLoading(false);
+  }
 
   return (
     <div className="center-page" style={{ flexDirection: 'column', alignItems: 'center' }}>
