@@ -14,12 +14,20 @@ export default function GameDetails() {
       setLoading(true);
       try {        const res = await fetch(`/api/games/${id}/`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);        const data = await res.json();
-        if (!mounted) return;
-
-        // normalize icon URL: if relative, prefix backend host with /media/ path
+        if (!mounted) return;       
         if (data.icon_url && !data.icon_url.startsWith('http')) {
           const iconPath = data.icon_url.startsWith('/') ? data.icon_url : `/${data.icon_url}`;
           data.icon_url = `http://127.0.0.1:8000/game-data/${iconPath}`;
+        }
+
+        if (data.trailer_url && data.trailer_url.includes('youtube.com')) {
+          const videoId = new URL(data.trailer_url).searchParams.get('v');
+          if (videoId) {
+            data.trailer_url = `https://www.youtube.com/embed/${videoId}`;
+          }
+        } else if (data.trailer_url && data.trailer_url.includes('youtu.be')) {
+          const videoId = data.trailer_url.split('/').pop().split('?')[0];
+          data.trailer_url = `https://www.youtube.com/embed/${videoId}`;
         }
 
         console.log('Game data:', data);
@@ -60,12 +68,18 @@ export default function GameDetails() {
       <section style={{ marginTop: 16 }}>
         <h2>Description</h2>
         <p>{game.description}</p>
-      </section>
-
-      {game.trailer_url && (
+      </section>      {game.trailer_url && (
         <section style={{ marginTop: 16 }}>
           <h2>Trailer</h2>
-          <a href={game.trailer_url} target="_blank" rel="noreferrer">Watch trailer</a>
+          <iframe 
+            width="560" 
+            height="315" 
+            src={game.trailer_url} 
+            title={`${game.title} trailer`}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowFullScreen
+            style={{ maxWidth: '100%' }}
+          ></iframe>
         </section>
       )}
 
