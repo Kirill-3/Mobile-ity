@@ -1,3 +1,9 @@
+import "./BrowseGames.css"
+
 export default function BrowseGames() {
-  return <div className="center-page">Browse Games Page</div>;
+  return (
+    <section className="all-games-section">
+      <h1>All Games</h1>
+    </section>
+  );
 }

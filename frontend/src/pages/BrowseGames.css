@@ -1,0 +1,8 @@
+.all-games-section {
+  text-align: center;
+  display: flex;
+  justify-content: center; /* horizontal centering */
+  width: 100%;
+  padding: 0 20px;
+
+}
