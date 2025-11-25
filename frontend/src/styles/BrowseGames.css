@@ -153,3 +153,11 @@
   font-weight: 600;
   font-size: 1.5rem !important;
 }
+
+/* Accessibility rating under title */
+.game-accessibility {
+  margin-top: 5px;
+  font-size: 0.9rem; /* slightly smaller than title */
+  color: #555;
+}
+
