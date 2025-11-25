@@ -12,17 +12,18 @@ export default function GameDetails() {
     let mounted = true;
     const fetchGame = async () => {
       setLoading(true);
-      try {
-        const res = await fetch(`/api/games/${id}/`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
+      try {        const res = await fetch(`/api/games/${id}/`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);        const data = await res.json();
         if (!mounted) return;
 
-        // normalize icon URL: if relative, prefix backend host
+        // normalize icon URL: if relative, prefix backend host with /media/ path
         if (data.icon_url && !data.icon_url.startsWith('http')) {
-          data.icon_url = `http://127.0.0.1:8000${data.icon_url}`;
+          const iconPath = data.icon_url.startsWith('/') ? data.icon_url : `/${data.icon_url}`;
+          data.icon_url = `http://127.0.0.1:8000/game-data/${iconPath}`;
         }
 
+        console.log('Game data:', data);
+        console.log('Icon URL:', data.icon_url);
         setGame(data);
       } catch (e) {
         if (!mounted) return;
