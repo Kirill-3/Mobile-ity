@@ -39,8 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'corsheaders',
-    'api',
-    'backend.games',
+    'backend.games_details',
+    'backend.api'
 ]
 
 MIDDLEWARE = [
