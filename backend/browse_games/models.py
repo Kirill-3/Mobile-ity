@@ -18,4 +18,4 @@ class Game(models.Model):
 
     class Meta:
         managed = False
-        db_table = "games"   # <-- ADD THIS
+        db_table = "games"  
