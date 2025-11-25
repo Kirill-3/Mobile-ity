@@ -25,5 +25,8 @@ dist-ssr
 
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
+# Node
 node_modules/
