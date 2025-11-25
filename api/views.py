@@ -42,17 +42,17 @@ def user_profile_view(request):
             return JsonResponse({"status": "error", "message": str(e)}, status=500)
 
 # ----------------------------------------------------------------
-# 2. FAVORITES VIEW (DISCONNECTED FROM DB)
+# 2. FAVOURITES VIEW (DISCONNECTED FROM DB)
 # ----------------------------------------------------------------
 @csrf_exempt
-def user_favorites_view(request, game_id=None):
+def user_favourites_view(request, game_id=None):
     # We do NOT check the database here anymore.
     
     if request.method == "GET":
         # Just return an empty list. 
-        # This stops the 500 error and shows "No favorites" on the frontend.
+        # This stops the 500 error and shows "No favourites" on the frontend.
         return JsonResponse([], safe=False)
 
     elif request.method == "DELETE":
         # Fake delete success message
-        return JsonResponse({"status": "success", "message": "Removed from favorites"})
+        return JsonResponse({"status": "success", "message": "Removed from favourites"})

@@ -7,9 +7,11 @@ import BrowseGames from './pages/BrowseGames.jsx'
 import Forums from './pages/Forums.jsx'
 import Favourites from './pages/Favourites.jsx'
 import Account from './pages/Account.jsx'
-
+import PopularGamesSlideshow from './components/PopularGamesSlideshow.jsx';
 
 function App() {
+
+
   return (
     <>
       <Header />
@@ -26,6 +28,10 @@ function App() {
 
               <hr className="divider" />
             </div>
+            <section className="popular-games">
+              <h1>Popular Games</h1>
+              <PopularGamesSlideshow />
+            </section>
           </>
         } />
         <Route path="/browse-games" element={<BrowseGames />} />
@@ -41,3 +47,4 @@ function App() {
 }
 
 export default App
+

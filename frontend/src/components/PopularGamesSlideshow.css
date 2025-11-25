@@ -1,0 +1,37 @@
+.slideshow-wrapper { 
+  width: 1000px;
+  margin: 30px auto;       /* spacing from title/footer */
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  background-color: #f0f0f0; /* fallback */
+}
+
+.each-slide {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.each-slide img {
+  width: 100%;
+  height: auto;           /* height adjusts to preserve aspect ratio */
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.each-slide:hover img {
+  transform: scale(1.05);
+}
+
+.caption {
+  position: absolute;
+  bottom: 15px;
+  left: 20px;
+  color: white;
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+}
