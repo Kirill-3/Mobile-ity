@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Filter, Search, Grid3x3 } from 'lucide-react';
-import './BrowseGames.css';
+import '../styles/BrowseGames.css';
 
 export default function BrowseGames() {
   // State of filter panel (active/inactive)
@@ -39,6 +39,7 @@ export default function BrowseGames() {
               </button>
           </div>
       
+<h1>Hello</h1>
 
 
       </section>

@@ -25,6 +25,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path("api/", include("backend.games_details.urls")),
     path('api/popular-games/', include('backend.api.populargames.urls')),
+    path('api/browse-games/', include('backend.browse_games.urls')),
 ]
 
 
