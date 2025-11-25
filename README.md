@@ -12,7 +12,7 @@
     
     a. Runs by default on _http://127.0.0.1:8000/_
 
-4. To run the frontend React server, open a **NEW** terminal (Ctrl+Shift+` in VSCode), run "_cd frontend_", then run "_npm install @latest_", then run "_npm install react-router@latest_",  then run "_npm run dev_"
+4. To run the frontend React server, open a **NEW** terminal (Ctrl+Shift+` in VSCode), run "_cd frontend_", then run "npm install axios", then run "_npm install @latest_", then run "_npm install react-router@latest_",  then run "_npm run dev_"
    
     a. Runs by default on _http://localhost:5173/_
 
