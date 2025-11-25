@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { normalizeIconUrl } from '../utils/iconUtils';
+import { normalizeTrailerUrl } from '../utils/trailerUtils';
 
 export default function GameDetails() {
   const { id } = useParams();
@@ -13,25 +15,13 @@ export default function GameDetails() {
     const fetchGame = async () => {
       setLoading(true);
       try {        const res = await fetch(`/api/games/${id}/`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);        const data = await res.json();
-        if (!mounted) return;       
-        if (data.icon_url && !data.icon_url.startsWith('http')) {
-          const iconPath = data.icon_url.startsWith('/') ? data.icon_url : `/${data.icon_url}`;
-          data.icon_url = `http://127.0.0.1:8000/game-data/${iconPath}`;
-        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!mounted) return;
 
-        if (data.trailer_url && data.trailer_url.includes('youtube.com')) {
-          const videoId = new URL(data.trailer_url).searchParams.get('v');
-          if (videoId) {
-            data.trailer_url = `https://www.youtube.com/embed/${videoId}`;
-          }
-        } else if (data.trailer_url && data.trailer_url.includes('youtu.be')) {
-          const videoId = data.trailer_url.split('/').pop().split('?')[0];
-          data.trailer_url = `https://www.youtube.com/embed/${videoId}`;
-        }
+        data.icon_url = normalizeIconUrl(data.icon_url);
+        data.trailer_url = normalizeTrailerUrl(data.trailer_url);
 
-        console.log('Game data:', data);
-        console.log('Icon URL:', data.icon_url);
         setGame(data);
       } catch (e) {
         if (!mounted) return;
