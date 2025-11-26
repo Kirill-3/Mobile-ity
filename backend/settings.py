@@ -41,7 +41,8 @@ INSTALLED_APPS = [
     'corsheaders',
     'backend.games_details',
     'backend.api',
-    'backend.browse_games'
+    'backend.browse_games',
+    'backend.favourites',
 ]
 
 MIDDLEWARE = [
