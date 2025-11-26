@@ -4,6 +4,7 @@ from rest_framework.views import APIView
 from backend.browse_games.models import Users
 from .models import Favorite
 from .serializers import FavoriteSerializer
+from django.db import connection
 
 
 class AddFavoriteView(APIView):
@@ -25,19 +26,24 @@ class AddFavoriteView(APIView):
                 status=status.HTTP_404_NOT_FOUND
             )
 
-        # Check if already favorited
-        if Favorite.objects.filter(user=user, game_id=game_id).exists():
+
+        if Favorite.objects.filter(user=user, game=game_id).exists():
             return Response(
                 {"error": "Game already in favorites"}, 
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        favorite = Favorite.objects.create(user=user, game_id=game_id)
-        serializer = FavoriteSerializer(favorite)
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "INSERT INTO favourited_games (user_id, game_id) VALUES (%s, %s)",
+                [user_id, game_id]
+            )
+
         return Response(
             {
                 "message": "Game added to favorites",
-                "favorite": serializer.data
+                "user_id": user_id,
+                "game_id": game_id
             }, 
             status=status.HTTP_201_CREATED
         )
@@ -55,7 +61,7 @@ class RemoveFavoriteView(APIView):
             )
 
         try:
-            favorite = Favorite.objects.get(user_id=user_id, game_id=game_id)
+            favorite = Favorite.objects.get(user_id=user_id, game=game_id)
             favorite.delete()
             return Response(
                 {"message": "Game removed from favorites"}, 
@@ -104,7 +110,7 @@ class CheckFavoriteView(APIView):
 
         is_favorited = Favorite.objects.filter(
             user_id=user_id, 
-            game_id=game_id
+            game=game_id
         ).exists()
 
         return Response(
