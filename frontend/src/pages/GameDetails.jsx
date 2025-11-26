@@ -98,7 +98,7 @@ export default function GameDetails() {
 
       {game.accessibility_features && game.accessibility_features.length > 0 && (
         <section className="game-section">
-          <h2 className="section-title">Accessibility Features</h2>
+          <h2 className="section-title-accessibility">Accessibility Features: </h2>
           <ul className="accessibility-features-list">
             {game.accessibility_features.map((feature, index) => (
               <li key={index} className="accessibility-feature-item">
