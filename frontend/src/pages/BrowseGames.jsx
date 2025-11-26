@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Filter, Search } from "lucide-react";
 import "../styles/BrowseGames.css";
 
@@ -6,15 +6,12 @@ export default function BrowseGames() {
   const [isFilterActive, setIsFilterActive] = useState(false);
   const [games, setGames] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
-
   const debounceTimeout = useRef(null);
 
-  const toggleFilter = () => {
-    setIsFilterActive((prev) => !prev);
-  };
+  const toggleFilter = () => setIsFilterActive((prev) => !prev);
 
-  // Fetch games from API
-  const fetchGames = async (query = "") => {
+  // Fetch games from API (stable reference)
+  const fetchGames = useCallback(async (query = "") => {
     try {
       const url = query
         ? `http://127.0.0.1:8000/api/browse-games/?search=${encodeURIComponent(
@@ -27,28 +24,31 @@ export default function BrowseGames() {
     } catch (err) {
       console.error("Error fetching games:", err);
     }
-  };
+  }, []);
 
-  // Debounce wrapper
-  const debounceFetch = (query) => {
-    if (debounceTimeout.current) clearTimeout(debounceTimeout.current);
-    debounceTimeout.current = setTimeout(() => {
-      fetchGames(query);
-    }, 300); // 300ms delay
-  };
+  // Debounced fetch (stable reference)
+  const debounceFetch = useCallback(
+    (query) => {
+      if (debounceTimeout.current) clearTimeout(debounceTimeout.current);
+      debounceTimeout.current = setTimeout(() => {
+        fetchGames(query);
+      }, 300); // 300ms delay
+    },
+    [fetchGames]
+  );
 
   // Initial fetch on mount
   useEffect(() => {
     fetchGames();
-  }, []);
+  }, [fetchGames]);
 
-  // Fetch when searchTerm changes
+  // Fetch whenever searchTerm changes
   useEffect(() => {
     debounceFetch(searchTerm);
     return () => {
       if (debounceTimeout.current) clearTimeout(debounceTimeout.current);
     };
-  }, [searchTerm]);
+  }, [searchTerm, debounceFetch]);
 
   // Render stars for accessibility rating
   const renderStars = (rating) => {
