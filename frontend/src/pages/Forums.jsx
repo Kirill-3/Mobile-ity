@@ -1,28 +1,28 @@
+import "../styles/Forums.css";
 import { useEffect, useState } from "react";
-import axios from "axios";
-import "../styles/Forums.css"; // updated import
 
 export default function Forums() {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    axios
-      .get("http://127.0.0.1:8000/api/forum/categories/") // backend endpoint
-      .then((res) => setCategories(res.data))
-      .catch((err) => console.error(err));
+    fetch("http://127.0.0.1:8000/api/forum/categories/")
+      .then((res) => res.json())
+      .then((data) => setCategories(data));
   }, []);
 
   return (
-    <div className="forums-page">
-      <h1 className="page-title">Forum Categories</h1>
-      <ul className="category-list">
+    <div className="center-page">
+      <h1 className="forums-title">Forum Categories</h1>
+      <div className="categories-container">
         {categories.map((category) => (
-          <li key={category.id} className="category-card">
+          <div key={category.id} className="category-card">
             <h2>{category.name}</h2>
-            <p>{category.thread_count} threads</p>
-          </li>
+            <p className="thread-count">{category.thread_count} Threads</p>
+            <p className="description">{category.description}</p>
+
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }

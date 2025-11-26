@@ -228,11 +228,11 @@ INSERT INTO reviews (user_id, game_id, rating, review_text) VALUES
 (10, 20, 4, 'Love collecting the cards! Gives a nice completionist goal outside the village building.')
 ;
 
-INSERT INTO forum_categories (name, slug) VALUES
-('Accessibility Options', 'accessibility-options'),
-('Game Genres', 'game-genres'),
-('Individual Games', 'individual-games'),
-('Random', 'random');
+INSERT INTO forum_categories (name, slug, description) VALUES
+('Accessibility Options', 'accessibility-options', 'Discussions about accessibility features and options.'),
+('Game Genres', 'game-genres', 'Discuss different game genres and recommendations.'),
+('Individual Games', 'individual-games', 'Talk about individual games, tips, and strategies.'),
+('Random', 'random', 'Random chats, discuss anything you want!');
 
 INSERT INTO forum_threads (category_id, title, slug, created_by, created_at, last_post_at) VALUES
 (1, 'Best colorblind settings', 'best-colorblind-settings', 2, '2025-11-26 10:00:00', '2025-11-26 10:00:00'),
