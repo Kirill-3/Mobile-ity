@@ -7,7 +7,7 @@ from rest_framework.views import APIView
 from django.contrib.auth.hashers import check_password
 from .serializers import UserSerializer
 
-from .models import Users
+from backend.browse_games.models import Users
 from .serializers import UserSerializer
 
 @method_decorator(csrf_exempt, name='dispatch')

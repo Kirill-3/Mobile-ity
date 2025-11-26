@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from django.contrib.auth.hashers import make_password
-from .models import Users
+from backend.browse_games.models import Users
 
 class UserSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
