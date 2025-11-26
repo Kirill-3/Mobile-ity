@@ -153,3 +153,18 @@
   width: 25px;
   cursor: pointer;
 }
+
+.accessibility-rating-container {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1rem;
+}
+
+.accessibility-rating-container .star {
+  color: #ddd;
+  font-size: 1.3rem;
+}
+
+.accessibility-rating-container .star.filled {
+  color: #ffd700;
+}

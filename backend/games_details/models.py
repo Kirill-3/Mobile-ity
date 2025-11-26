@@ -1,5 +1,16 @@
 from django.db import models
 
+class AccessibilityOption(models.Model):
+    accessibility_id = models.AutoField(primary_key=True)
+    accessibility_name = models.CharField(max_length=100, unique=True)
+    
+    class Meta:
+        db_table = 'accessibility_options'
+        managed = False
+    
+    def __str__(self):
+        return self.accessibility_name
+
 class Genre(models.Model):
     genre_id = models.AutoField(primary_key=True)
     genre_name = models.CharField(max_length=50, unique=True)
@@ -26,6 +37,7 @@ class Game(models.Model):
     review_count = models.IntegerField(default=0)
     accessibility_rating = models.PositiveSmallIntegerField(blank=True, null=True)
     game_url = models.CharField(max_length=255, blank=True, null=True)
+    accessibility_options = models.ManyToManyField(AccessibilityOption, through='GameAccessibilityOption', related_name='games')
 
     class Meta:
         db_table = 'games'
@@ -33,3 +45,12 @@ class Game(models.Model):
 
     def __str__(self):
         return self.title
+
+class GameAccessibilityOption(models.Model):
+    game = models.ForeignKey(Game, on_delete=models.CASCADE, db_column='game_id')
+    accessibility_option = models.ForeignKey(AccessibilityOption, on_delete=models.CASCADE, db_column='accessibility_id')
+    
+    class Meta:
+        db_table = 'game_accessibility_options'
+        managed = False
+        unique_together = ('game', 'accessibility_option')

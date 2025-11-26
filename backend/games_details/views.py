@@ -7,7 +7,7 @@ from .serializers import GameSerializer
 @api_view(['GET'])
 def game_detail(request, pk):
     try:
-        game = Game.objects.get(pk=pk)
+        game = Game.objects.prefetch_related('accessibility_options').get(pk=pk)
     except Game.DoesNotExist:
         return Response({"error": "Game not found"}, status=status.HTTP_404_NOT_FOUND)
 
