@@ -1,4 +1,4 @@
-import './Header.css'
+import '../styles/header.css'
 import micOn from '../assets/micOn.png'
 import { Link } from 'react-router'
 
