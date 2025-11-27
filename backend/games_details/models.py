@@ -25,7 +25,16 @@ class Genre(models.Model):
 class Game(models.Model):
     id = models.AutoField(primary_key=True)
     title = models.CharField(max_length=200)
-    genre_id = models.IntegerField(null=True, blank=True)
+    
+    genre = models.ForeignKey(
+        Genre,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        db_column="genre_id",
+        related_name="games"
+    )
+
     description = models.TextField()
     icon_url = models.CharField(max_length=255, blank=True, null=True)
     trailer_url = models.CharField(max_length=255, blank=True, null=True)
@@ -37,7 +46,11 @@ class Game(models.Model):
     review_count = models.IntegerField(default=0)
     accessibility_rating = models.PositiveSmallIntegerField(blank=True, null=True)
     game_url = models.CharField(max_length=255, blank=True, null=True)
-    accessibility_options = models.ManyToManyField(AccessibilityOption, through='GameAccessibilityOption', related_name='games')
+    accessibility_options = models.ManyToManyField(
+        AccessibilityOption,
+        through='GameAccessibilityOption',
+        related_name='games'
+    )
 
     class Meta:
         db_table = 'games'
@@ -45,6 +58,7 @@ class Game(models.Model):
 
     def __str__(self):
         return self.title
+
 
 class GameAccessibilityOption(models.Model):
     game = models.ForeignKey(Game, on_delete=models.CASCADE, db_column='game_id')
