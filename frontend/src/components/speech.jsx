@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import SpeechRecognition, { useSpeechRecognition } from "react-speech-recognition";
 import { useNavigate } from "react-router";
 import stringSimilarity from "string-similarity";
@@ -23,11 +23,12 @@ import stringSimilarity from "string-similarity";
  */
 export default function Speech() {
   const [isAwake, setIsAwake] = useState(false);
+  const [lastTranscript, setLastTranscript] = useState("");
+  const commandTimeoutRef = useRef(null);
   const { transcript, resetTranscript } = useSpeechRecognition();
   const navigate = useNavigate();
-
   const WAKE_WORD = "hey platform";
-  const WAKE_THRESHOLD = 0.7;      
+  const WAKE_THRESHOLD = 0.7;
 
   const COMMAND_THRESHOLD = 0.6;
   const COMMANDS = {
@@ -37,6 +38,8 @@ export default function Speech() {
     "account": "/account",
     "home": "/"
   };
+
+  const GAME_PREFIXES = ["open", "play", "launch", "start"];
 
   useEffect(() => {
     SpeechRecognition.startListening({
@@ -55,7 +58,6 @@ export default function Speech() {
     }
     return null;
   };
-
   useEffect(() => {
     if (!transcript) return;
 
@@ -72,14 +74,41 @@ export default function Speech() {
 
     if (!isAwake) return;
 
-    const matched = fuzzyFindBestCommand(text);
-    if (matched) {
-      console.log("[Speech] Navigating to:", COMMANDS[matched]);
-      navigate(COMMANDS[matched]);
-      resetTranscript();
-      setIsAwake(false);
-      return;
+    if (commandTimeoutRef.current) {
+      clearTimeout(commandTimeoutRef.current);
     }
+
+    commandTimeoutRef.current = setTimeout(() => {
+      const finalText = transcript.toLowerCase().trim();
+      console.log("[Speech] Processing command:", finalText);
+
+      const gameCommandMatch = GAME_PREFIXES.find(prefix => 
+        finalText.startsWith(prefix + " ") || finalText === prefix
+      );
+      
+      if (gameCommandMatch) {
+        const gameName = finalText.replace(gameCommandMatch, "").trim();
+        
+        if (gameName) {
+          console.log("[Speech] Game open command detected:", gameName);
+          window.dispatchEvent(new CustomEvent('voice-command', { 
+            detail: { command: "open-game", text: gameName } 
+          }));
+          resetTranscript();
+          setIsAwake(false);
+          return;
+        }
+      }
+
+      const matched = fuzzyFindBestCommand(finalText);
+      if (matched) {
+        console.log("[Speech] Navigating to:", COMMANDS[matched]);
+        navigate(COMMANDS[matched]);
+        resetTranscript();
+        setIsAwake(false);
+        return;
+      }
+    }, 1000);
 
   }, [transcript, isAwake, navigate, resetTranscript]);
 
@@ -96,15 +125,18 @@ export default function Speech() {
       console.log('[Speech] Awake timeout cleared');
     };
   }, [isAwake]);
-
   useEffect(() => {
     const interval = setInterval(() => {
-      console.log('[Speech] Resetting transcript');
-      resetTranscript();
+      if (!isAwake) {
+        console.log('[Speech] Resetting transcript');
+        resetTranscript();
+      } else {
+        console.log('[Speech] Skipping transcript reset - platform is awake');
+      }
     }, 15000); 
 
     return () => clearInterval(interval);
-  }, []);
+  }, [isAwake, resetTranscript]);
 
   useEffect(() => {
     try {

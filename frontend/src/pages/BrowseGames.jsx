@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Filter, Search } from "lucide-react";
+import { useNavigate } from "react-router";
+import stringSimilarity from "string-similarity";
 import "../styles/BrowseGames.css";
 
 export default function BrowseGames() {
@@ -7,6 +9,7 @@ export default function BrowseGames() {
   const [games, setGames] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const debounceTimeout = useRef(null);
+  const navigate = useNavigate();
 
   const toggleFilter = () => setIsFilterActive((prev) => !prev);
 
@@ -49,6 +52,34 @@ export default function BrowseGames() {
       if (debounceTimeout.current) clearTimeout(debounceTimeout.current);
     };
   }, [searchTerm, debounceFetch]);
+  useEffect(() => {
+    const handleVoiceCommand = (event) => {
+      const { command, text } = event.detail;
+      
+      if (command === "open-game" && games.length > 0) {
+        const gameTitles = games.map(g => g.title.toLowerCase());
+        const searchText = text.toLowerCase();
+        
+        const { bestMatch } = stringSimilarity.findBestMatch(searchText, gameTitles);
+        
+        if (bestMatch.rating >= 0.5) {
+          const matchedGame = games.find(
+            g => g.title.toLowerCase() === bestMatch.target
+          );
+          
+          if (matchedGame) {
+            console.log("[BrowseGames] Opening game via voice:", matchedGame.title);
+            navigate(`/games/${matchedGame.id}`);
+          }
+        } else {
+          console.log("[BrowseGames] No matching game found for:", text);
+        }
+      }
+    };
+
+    window.addEventListener("voice-command", handleVoiceCommand);
+    return () => window.removeEventListener("voice-command", handleVoiceCommand);
+  }, [games, navigate]);
 
   // Render stars for accessibility rating
   const renderStars = (rating) => {
