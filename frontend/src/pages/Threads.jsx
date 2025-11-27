@@ -55,7 +55,7 @@ export default function Threads() {
       body: JSON.stringify({
         title: newThreadTitle,
         slug,
-        description: newThreadDescription, // changed from content → description
+        description: newThreadDescription, 
       }),
     })
       .then((res) => res.json())

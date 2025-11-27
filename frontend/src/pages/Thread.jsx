@@ -10,8 +10,6 @@ export default function Thread() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
-  // New post state
   const [newPostContent, setNewPostContent] = useState("");
 
   useEffect(() => {

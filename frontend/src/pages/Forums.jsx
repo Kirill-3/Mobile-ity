@@ -12,7 +12,6 @@ export default function Forums() {
       .then((data) => setCategories(data));
   }, []);
 
-  // Map category slugs to emojis (you can customize)
   const categoryEmojis = {
     "accessibility-options": "♿️",
     "game-genres": "🎮",
