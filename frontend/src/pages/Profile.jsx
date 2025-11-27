@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { User, Mail, Shield, Lock, Save, Edit2, X, LogOut, Heart, Check, Star, Trash2, AlertCircle, Accessibility, Loader } from 'lucide-react';
-import './Profile.css';
+import '../styles/Profile.css';
 
 export default function Account() {
   const [activeTab, setActiveTab] = useState('profile');
@@ -21,14 +21,28 @@ export default function Account() {
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
+      
+      // 1. Get the logged-in user
+      const storedData = localStorage.getItem("user");
+      
+      if (!storedData) {
+        setError("No user found. Please log in.");
+        setIsLoading(false);
+        return;
+      }
+
+      const parsedUser = JSON.parse(storedData);
+      const userId = parsedUser.user.id;
+
       try {
-        const userRes = await fetch(`${API_BASE_URL}/api/user/profile/`);
+        // 2. Send the ID to the backend
+        const userRes = await fetch(`${API_BASE_URL}/api/user/profile/?user_id=${userId}`);
+        
         if (!userRes.ok) throw new Error(`Server responded with ${userRes.status}`);
         const userData = await userRes.json();
         
         const favRes = await fetch(`${API_BASE_URL}/api/user/favourites/`);
-        if (!favRes.ok) throw new Error('Failed to fetch favourites');
-        const favData = await favRes.json();
+        const favData = await favRes.ok ? await favRes.json() : [];
 
         setUser(userData);
         setTempUser(userData);
@@ -47,10 +61,12 @@ export default function Account() {
 
   const handleSaveProfile = async () => {
     try {
+      const payload = { ...tempUser, user_id: user.id };
+
       const res = await fetch(`${API_BASE_URL}/api/user/profile/`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(tempUser)
+        body: JSON.stringify(payload)
       });
       
       if (res.ok) {

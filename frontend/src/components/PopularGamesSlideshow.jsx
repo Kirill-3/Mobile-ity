@@ -9,22 +9,7 @@ const PopularGamesSlideshow = () => {
   const [slides, setSlides] = useState([]);
   const navigate = useNavigate();
 
-<<<<<<< HEAD
 const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
-=======
-  useEffect(() => {
-    // Fetch from Django API
-    axios.get('http://127.0.0.1:8000/api/popular-games/')
-      .then(res => {
-        // Map API data to { id, url, caption } objects
-       const slideData = res.data.map(game => ({
-         id: game.id ?? game.pk ?? game['id'],
-         url: (game.icon_url && game.icon_url.startsWith('http')) ? game.icon_url : `http://127.0.0.1:8000${game.icon_url || ''}`,
-         caption: game.title || game.name || ''
-       }));
-
-        console.log('[PopularGamesSlideshow] fetched slides:', slideData);
->>>>>>> 77f9bff2018959ce08c6dfd5d49d2f82b3817823
 
 useEffect(() => {
     // Use the dynamic variable for HTTPS
