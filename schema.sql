@@ -79,6 +79,7 @@ CREATE TABLE IF NOT EXISTS forum_threads (
     id INT AUTO_INCREMENT PRIMARY KEY,
     category_id INT NOT NULL,
     title VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
     slug VARCHAR(255) NOT NULL UNIQUE,
     created_by INT NOT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -86,6 +87,7 @@ CREATE TABLE IF NOT EXISTS forum_threads (
     FOREIGN KEY (category_id) REFERENCES forum_categories(id) ON DELETE CASCADE,
     FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE CASCADE
 );
+
 
 CREATE TABLE IF NOT EXISTS forum_posts (
     id INT AUTO_INCREMENT PRIMARY KEY,

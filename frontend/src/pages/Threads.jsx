@@ -13,7 +13,7 @@ export default function Threads() {
   // Modal state
   const [showModal, setShowModal] = useState(false);
   const [newThreadTitle, setNewThreadTitle] = useState("");
-  const [newThreadContent, setNewThreadContent] = useState("");
+  const [newThreadDescription, setNewThreadDescription] = useState("");
 
   useEffect(() => {
     setLoading(true);
@@ -54,14 +54,14 @@ export default function Threads() {
     fetch(`http://127.0.0.1:8000/api/forums/${categorySlug}/threads/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title: newThreadTitle, slug, content: newThreadContent }),
+      body: JSON.stringify({ title: newThreadTitle, slug, content: newThreadDescription }),
     })
       .then((res) => res.json())
       .then((thread) => {
         setThreads([thread, ...threads]);
         setShowModal(false);
         setNewThreadTitle("");
-        setNewThreadContent("");
+        setNewThreadDescription("");
       })
       .catch((err) => alert(err.message));
   };
@@ -109,12 +109,16 @@ export default function Threads() {
                 </span>{" "}
                 {thread.title}
               </h2>
+
+            {thread.description && (
+            <p className="thread-description">{thread.description}</p>
+            )}
+
               <p className="thread-meta">
                 <span role="img" aria-label="Creator">
                   👤
                 </span>{" "}
-                {thread.created_by} •{" "}
-                {new Date(thread.created_at).toLocaleString()}
+                {thread.created_by}  {" "}
               </p>
               <p className="thread-meta">
                 <span role="img" aria-label="Last updated">
@@ -139,9 +143,9 @@ export default function Threads() {
               onChange={(e) => setNewThreadTitle(e.target.value)}
             />
             <textarea
-              placeholder="Thread content"
-              value={newThreadContent}
-              onChange={(e) => setNewThreadContent(e.target.value)}
+              placeholder="Thread Description"
+              value={newThreadDescription}
+              onChange={(e) => setNewThreadDescription(e.target.value)}
             />
             <div className="modal-buttons">
               <button onClick={handleSaveThread}>Save</button>

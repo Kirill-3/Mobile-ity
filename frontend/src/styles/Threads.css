@@ -193,3 +193,9 @@
   }
 }
 
+.thread-description {
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 0.5rem;
+}
+

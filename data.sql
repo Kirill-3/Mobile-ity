@@ -234,13 +234,13 @@ INSERT INTO forum_categories (name, slug, description) VALUES
 ('Individual Games', 'individual-games', 'Talk about individual games, tips, and strategies.'),
 ('Random', 'random', 'Random chats, discuss anything you want!');
 
-INSERT INTO forum_threads (category_id, title, slug, created_by, created_at, last_post_at) VALUES
-(1, 'Best colorblind settings', 'best-colorblind-settings', 2, '2025-11-26 10:00:00', '2025-11-26 10:00:00'),
-(1, 'Controller remap ideas', 'controller-remap-ideas', 3, '2025-11-25 15:30:00', '2025-11-25 15:30:00'),
-(2, 'Favorite RPGs', 'favorite-rpgs', 4, '2025-11-24 09:45:00', '2025-11-24 09:45:00'),
-(2, 'Top Puzzle Games', 'top-puzzle-games', 5, '2025-11-24 12:00:00', '2025-11-24 12:00:00'),
-(3, 'Super Mario Odyssey tips', 'super-mario-odyssey-tips', 6, '2025-11-23 14:20:00', '2025-11-23 14:20:00'),
-(4, 'General Chat', 'general-chat', 7, '2025-11-22 18:00:00', '2025-11-22 18:00:00');
+INSERT INTO forum_threads (category_id, title, description, slug, created_by, created_at, last_post_at) VALUES
+(1, 'Best colorblind settings', 'Discussion about optimal colorblind settings for various games.', 'best-colorblind-settings', 2, '2025-11-26 10:00:00', '2025-11-26 10:00:00'),
+(1, 'Controller remap ideas', 'Share your ideas for custom controller remaps to improve accessibility.', 'controller-remap-ideas', 3, '2025-11-25 15:30:00', '2025-11-25 15:30:00'),
+(2, 'Favorite RPGs', 'Talk about your favorite role-playing games and why you love them.', 'favorite-rpgs', 4, '2025-11-24 09:45:00', '2025-11-24 09:45:00'),
+(2, 'Top Puzzle Games', 'A thread to discuss the best puzzle games out there.', 'top-puzzle-games', 5, '2025-11-24 12:00:00', '2025-11-24 12:00:00'),
+(3, 'Super Mario Odyssey tips', 'Tips and tricks for beating levels in Super Mario Odyssey.', 'super-mario-odyssey-tips', 6, '2025-11-23 14:20:00', '2025-11-23 14:20:00'),
+(4, 'General Chat', 'A general discussion thread for anything gaming-related.', 'general-chat', 7, '2025-11-22 18:00:00', '2025-11-22 18:00:00');
 
 INSERT INTO forum_posts (thread_id, posted_by, content, created_at) VALUES
 (1, 2, 'I find high contrast mode really helps with readability.', '2025-11-26 10:00:00'),

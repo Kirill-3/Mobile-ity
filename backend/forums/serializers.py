@@ -18,7 +18,7 @@ class ForumThreadSerializer(serializers.ModelSerializer):
     
     class Meta:
         model = ForumThread
-        fields = ['id', 'title', 'slug', 'created_by', 'created_at', 'last_post_at']
+        fields = ['id', 'title', 'slug', 'description', 'created_by', 'created_at', 'last_post_at']
 
 # Serializes ForumPost with username of poster
 class ForumPostSerializer(serializers.ModelSerializer):
@@ -26,4 +26,4 @@ class ForumPostSerializer(serializers.ModelSerializer):
     
     class Meta:
         model = ForumPost
-        fields = ['id', 'thread', 'posted_by', 'content', 'created_at', 'updated_at']
+        fields = ['id', 'thread', 'posted_by', 'content', 'created_at', 'updated_at', 'description']
