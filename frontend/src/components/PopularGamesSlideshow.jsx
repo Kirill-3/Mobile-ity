@@ -3,7 +3,7 @@ import { Slide } from 'react-slideshow-image';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import 'react-slideshow-image/dist/styles.css';
-import './PopularGamesSlideshow.css';
+import '../styles/PopularGamesSlideshow.css';
 
 const PopularGamesSlideshow = () => {
   const [slides, setSlides] = useState([]);
