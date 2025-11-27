@@ -28,7 +28,7 @@ urlpatterns = [
     path("api/", include("backend.games_details.urls")),
     path('api/popular-games/', include('backend.api.populargames.urls')),
     path('api/browse-games/', include('backend.browse_games.urls')),
-    path('api/forum/', include('backend.forum.urls')),
+    path("api/forums/", include("backend.forums.urls")),
 
 ]
 
