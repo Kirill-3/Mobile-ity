@@ -4,9 +4,13 @@ from django.shortcuts import get_object_or_404
 from rest_framework import status
 from django.utils import timezone
 
-
-from .models import ForumCategory, ForumThread
-from .serializers import ForumCategorySerializer, ForumThreadSerializer
+from .models import ForumCategory, ForumThread, Users, ForumPost
+from .serializers import (
+    ForumCategorySerializer,
+    ForumThreadSerializer,
+    ForumThreadDetailSerializer,
+    ForumPostSerializer
+)
 
 
 class ForumCategoryList(APIView):
@@ -14,6 +18,7 @@ class ForumCategoryList(APIView):
         categories = ForumCategory.objects.all()
         serializer = ForumCategorySerializer(categories, many=True)
         return Response(serializer.data)
+
 
 class ForumCategoryDetail(APIView):
     def get(self, request, slug):
@@ -23,10 +28,6 @@ class ForumCategoryDetail(APIView):
 
 
 class ForumThreadList(APIView):
-    """
-    GET: List all threads in a category
-    POST: Create a new thread in a category
-    """
     def get(self, request, slug):
         category = get_object_or_404(ForumCategory, slug=slug)
         threads = ForumThread.objects.filter(category=category).order_by('-last_post_at')
@@ -41,11 +42,9 @@ class ForumThreadList(APIView):
         description = request.data.get("description", "")
 
         if not title or not slug_field:
-            return Response({"error": "Title and slug are required"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"error": "Title and slug are required"}, status=400)
 
-        # For now, we’ll use a hardcoded user until authentication is implemented
-        from backend.browse_games.models import Users
-        created_by = Users.objects.get(pk=1)  # replace with actual logged-in user later
+        created_by = Users.objects.get(pk=1)  
 
         now = timezone.now()
 
@@ -60,4 +59,41 @@ class ForumThreadList(APIView):
         )
 
         serializer = ForumThreadSerializer(thread)
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.data, status=201)
+
+
+class ForumThreadDetail(APIView):
+    def get(self, request, slug):
+        thread = get_object_or_404(ForumThread, slug=slug)
+        serializer = ForumThreadDetailSerializer(thread)
+        return Response(serializer.data)
+
+
+class ForumPostListCreate(APIView):
+    def get(self, request, slug):
+        thread = get_object_or_404(ForumThread, slug=slug)
+        posts = thread.posts.order_by("created_at")
+        serializer = ForumPostSerializer(posts, many=True)
+        return Response(serializer.data)
+
+    def post(self, request, slug):
+        thread = get_object_or_404(ForumThread, slug=slug)
+
+        content = request.data.get("content", "").strip()
+        if not content:
+            return Response({"error": "Content cannot be empty"}, status=400)
+
+        dummy_user = Users.objects.get(id=1)
+
+        post = ForumPost.objects.create(
+            thread=thread,
+            posted_by=dummy_user,
+            content=content,
+            created_at=timezone.now(),
+            updated_at=None
+        )
+
+        thread.last_post_at = timezone.now()
+        thread.save()
+
+        return Response(ForumPostSerializer(post).data, status=201)

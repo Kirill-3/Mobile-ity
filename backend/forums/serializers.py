@@ -26,4 +26,16 @@ class ForumPostSerializer(serializers.ModelSerializer):
     
     class Meta:
         model = ForumPost
-        fields = ['id', 'thread', 'posted_by', 'content', 'created_at', 'updated_at', 'description']
+        fields = ['id', 'thread', 'posted_by', 'content', 'created_at', 'updated_at']
+
+class ForumThreadDetailSerializer(serializers.ModelSerializer):
+    created_by = serializers.CharField(source='created_by.username', read_only=True)
+    posts = ForumPostSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = ForumThread
+        fields = [
+            'id', 'title', 'slug', 'description', 
+            'created_by', 'created_at', 'last_post_at',
+            'posts'
+        ]
