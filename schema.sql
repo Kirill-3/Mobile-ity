@@ -102,7 +102,8 @@ BEGIN
         -- Gets total review score by multiplying current average by number of reviews - 1 (to exclude new review)
         -- Then adds new review score and divides by new number of reviews
     WHERE id = NEW.game_id;
-END;
+END//
+
 CREATE TRIGGER update_game_rating
 AFTER UPDATE ON reviews
 FOR EACH ROW
@@ -113,7 +114,8 @@ BEGIN
         -- Gets total review score by multiplying current average by number of reviews
         -- Then subtracts old review score and adds new review score, dividing by same number of reviews
     WHERE id = NEW.game_id;
-END;
+END//
+
 CREATE TRIGGER delete_game_rating
 AFTER DELETE ON reviews
 FOR EACH ROW
@@ -128,7 +130,9 @@ BEGIN
             -- Then subtracts deleted review score and divides by new number of reviews
         END
     WHERE id = OLD.game_id;
-END;
+END//
+
+DELIMITER ;
 
 
 

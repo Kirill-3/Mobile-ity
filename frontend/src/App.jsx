@@ -1,4 +1,4 @@
-import './App.css'
+import './styles/App.css'
 import Header from './components/Header.jsx'
 import { Routes, Route, useNavigate } from 'react-router'
 import Footer from './components/footer.jsx'
@@ -12,16 +12,14 @@ import MicPermissionChecker from './components/MicPermissionChecker.jsx'
 
 
 
+import Register from './pages/Register.jsx'
 
 import PopularGamesSlideshow from './components/PopularGamesSlideshow.jsx';
+import GameDetails from './pages/GameDetails.jsx'
 
 function App() {
 
-  const slideImages = [
-      { url: '/popular-games/minecraft.jpg', caption: 'Minecraft' },
-      { url: '/popular-games/candy-crush.jpg', caption: 'Candy Crush' },
-      { url: '/popular-games/clash-royale.jpg', caption: 'Clash Royale' },
-    ];
+
   return (
     <>
       <Header />
@@ -41,17 +39,16 @@ function App() {
             </div>
             <section className="popular-games">
               <h1>Popular Games</h1>
-              <PopularGamesSlideshow slides={slideImages} />
-
+              <PopularGamesSlideshow />
             </section>
-
-      
           </>
         } />
         <Route path="/browse-games" element={<BrowseGames />} />
         <Route path="/forums" element={<Forums />} />
         <Route path="/favourites" element={<Favourites />} />
         <Route path="/account" element={<Account />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/games/:id" element={<GameDetails />} />
       </Routes>
 
       <Footer />
@@ -62,3 +59,4 @@ function App() {
 }
 
 export default App
+
