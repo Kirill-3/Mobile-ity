@@ -8,7 +8,7 @@ import Forums from './pages/Forums.jsx'
 import Favourites from './pages/Favourites.jsx'
 import Account from './pages/Account.jsx'
 import Register from './pages/Register.jsx'
-
+import Profile from './pages/Profile.jsx'
 import PopularGamesSlideshow from './components/PopularGamesSlideshow.jsx';
 import GameDetails from './pages/GameDetails.jsx'
 
@@ -42,6 +42,7 @@ function App() {
         <Route path="/favourites" element={<Favourites />} />
         <Route path="/account" element={<Account />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/profile" element={<Profile />} />
         <Route path="/games/:id" element={<GameDetails />} />
       </Routes>
 

@@ -30,7 +30,7 @@ export default function Account() {
       if (response.ok) {
         alert("Login successful!");
         localStorage.setItem("user", JSON.stringify(data)); // store user or token
-        window.location.href = "/browse-games"; // redirect
+        window.location.href = "/profile"; // redirect
       } else {
         alert(`Login failed: ${data.error || "Invalid credentials"}`);
       }
