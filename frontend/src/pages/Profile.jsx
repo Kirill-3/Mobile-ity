@@ -14,6 +14,19 @@ export default function Account() {
   const [tempUser, setTempUser] = useState(null);
   const [notification, setNotification] = useState(null);
 
+  const handleLogout = () => {
+    // 1. Show built-in browser confirmation
+    const confirmLogout = window.confirm("Are you sure you want to log out?");
+
+    if (confirmLogout) {
+      // 2. Clear the saved user data
+      localStorage.removeItem("user");
+
+      // 3. Redirect to the Login page (Account route)
+      window.location.href = "/account";
+    }
+  };
+
   // Security for HTTPS
   const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
@@ -61,22 +74,43 @@ export default function Account() {
 
   const handleSaveProfile = async () => {
     try {
-      const payload = { ...tempUser, user_id: user.id };
-
+      // 1. Prepare the payload with the current user ID
+      const payload = { 
+        username: tempUser.username,
+        email: tempUser.email,
+        user_id: user.id 
+      };
+      
       const res = await fetch(`${API_BASE_URL}/api/user/profile/`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
       
+      const data = await res.json();
+
       if (res.ok) {
+        // 2. Update the UI state
         setUser(tempUser);
         setIsEditing(false);
         showNotification('Profile updated successfully!');
+
+        // 3. Update LocalStorage so the change persists on refresh
+        const storedData = localStorage.getItem("user");
+        if (storedData) {
+            const parsedData = JSON.parse(storedData);
+            // Update the stored details
+            parsedData.user.username = tempUser.username;
+            parsedData.user.email = tempUser.email;
+            localStorage.setItem("user", JSON.stringify(parsedData));
+        }
+
       } else {
-        showNotification('Failed to update profile');
+        // Show the specific error from the backend
+        showNotification(data.error || 'Failed to update profile');
       }
     } catch (err) {
+      console.error(err);
       showNotification('Error saving profile');
     }
   };
@@ -84,6 +118,37 @@ export default function Account() {
   const handleCancelEdit = () => {
     setTempUser(user);
     setIsEditing(false);
+  };
+
+  const handleDeleteAccount = async () => {
+    // 1. Confirmation Dialog
+    const isConfirmed = window.confirm(
+      "Are you sure you want to delete your account?\n\nThis action cannot be undone. All your details and favourites will be lost permanently."
+    );
+
+    if (!isConfirmed) return;
+
+    try {
+      // 2. Send DELETE request to backend
+      const res = await fetch(`${API_BASE_URL}/api/user/profile/`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_id: user.id })
+      });
+
+      if (res.ok) {
+        // 3. Clear storage and redirect
+        alert("Your account has been deleted.");
+        localStorage.removeItem("user");
+        window.location.href = "/account";
+      } else {
+        const data = await res.json();
+        showNotification(data.error || "Failed to delete account");
+      }
+    } catch (err) {
+      console.error(err);
+      showNotification("Connection error occurred.");
+    }
   };
 
   const showNotification = (msg) => {
@@ -171,7 +236,7 @@ export default function Account() {
               {/* LOG OUT BUTTON */}
               <div className="logout-section">
                 <button
-                  onClick={() => window.location.reload()} 
+                  onClick={handleLogout}
                   className="nav-btn logout"
                   aria-label="Log out"
                 >
@@ -338,9 +403,9 @@ export default function Account() {
                       <h3 className="font-bold text-red-700">Warning</h3>
                     </div>
                     <p className="text-sm text-red-600/80 mb-6">
-                      Deleting your account is permanent. All your data, favourites, and settings will be wiped immediately.
+                      Deleting your account is permanent. All your details, favourites, and settings will be wiped immediately.
                     </p>
-                    <button className="btn btn-warning-outline">
+                    <button onClick={handleDeleteAccount} className="btn btn-warning-outline">
                       Delete Account
                     </button>
                   </div>
