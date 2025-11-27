@@ -1,13 +1,18 @@
-import { useState } from 'react';
+import { useState } from "react";
+import "../styles/Account.css";
 
 export default function Account() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState(""); 
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setMessage("");
 
     try {
       const response = await fetch("http://127.0.0.1:8000/api/login/", {
@@ -15,10 +20,7 @@ export default function Account() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          email,
-          password,
-        }),
+        body: JSON.stringify({ email, password }),
       });
 
       const text = await response.text();
@@ -28,47 +30,104 @@ export default function Account() {
       } catch {}
 
       if (response.ok) {
-        alert("Login successful!");
-        localStorage.setItem("user", JSON.stringify(data)); // store user or token
-        window.location.href = "/browse-games"; // redirect
+        setMessageType("success");
+        setMessage("Login successful!");
+
+        localStorage.setItem("user", JSON.stringify(data));
+
+        setTimeout(() => {
+          window.location.href = "/browse-games";
+        }, 1000);
       } else {
-        alert(`Login failed: ${data.error || "Invalid credentials"}`);
+        setMessageType("error");
+        setMessage(data.error || "Incorrect email or password.");
       }
     } catch (err) {
-      alert(`Request error: ${err.message}`);
+      setMessageType("error");
+      setMessage("Network error. Please try again.");
     }
 
     setLoading(false);
-  }
+  };
 
   return (
-    <div className="center-page" style={{ flexDirection: 'column', alignItems: 'center' }}>
-      <form onSubmit={handleSubmit} style={{ minWidth: 250, maxWidth: 350, width: '100%', display: 'flex', flexDirection: 'column', gap: 10, background: '#fff', padding: 24, borderRadius: 12, boxShadow: '0 2px 16px rgba(0,0,0,0.08)' }}>
-        <h2 style={{ marginBottom: 10, textAlign: 'center' }}>Sign In</h2>
-        <label htmlFor="email" style={{ textAlign: 'left', fontWeight: 500 }}>Email Address</label>
+    <div className="center-page" style={{ flexDirection: "column", alignItems: "center" }}>
+      {message && (
+        <div className={`alert ${messageType === "success" ? "alert-success" : "alert-error"}`}>
+          {message}
+        </div>
+      )}
+
+      <form
+        onSubmit={handleSubmit}
+        style={{
+          minWidth: 250,
+          maxWidth: 350,
+          width: "100%",
+          display: "flex",
+          flexDirection: "column",
+          gap: 10,
+          background: "#fff",
+          padding: 24,
+          borderRadius: 12,
+          boxShadow: "0 2px 16px rgba(0,0,0,0.08)",
+        }}
+      >
+        <h2 style={{ marginBottom: 10, textAlign: "center" }}>Sign In</h2>
+
+        <label htmlFor="email" style={{ textAlign: "left", fontWeight: 500 }}>Email Address</label>
         <input
           id="email"
           type="email"
           value={email}
-          onChange={e => setEmail(e.target.value)}
+          onChange={(e) => setEmail(e.target.value)}
           required
-          style={{ padding: 10, borderRadius: 6, border: '1px solid #ccc', fontSize: 16 }}
+          style={{ padding: 10, borderRadius: 6, border: "1px solid #ccc", fontSize: 16 }}
         />
-        <label htmlFor="password" style={{ textAlign: 'left', fontWeight: 500 }}>Password</label>
+
+        <label htmlFor="password" style={{ textAlign: "left", fontWeight: 500 }}>Password</label>
         <input
           id="password"
           type="password"
           value={password}
-          onChange={e => setPassword(e.target.value)}
+          onChange={(e) => setPassword(e.target.value)}
           required
-          style={{ padding: 10, borderRadius: 6, border: '1px solid #ccc', fontSize: 16 }}
+          style={{ padding: 10, borderRadius: 6, border: "1px solid #ccc", fontSize: 16 }}
         />
-        <button type="submit" style={{ marginTop: 16, padding: 12, borderRadius: 6, background: '#1976d2', color: '#fff', fontWeight: 600, fontSize: 16, border: 'none', cursor: 'pointer' }}>
-          Sign In
+
+        <button
+          type="submit"
+          disabled={loading}
+          style={{
+            marginTop: 16,
+            padding: 12,
+            borderRadius: 6,
+            background: "#1976d2",
+            color: "#fff",
+            fontWeight: 600,
+            fontSize: 16,
+            border: "none",
+            cursor: "pointer",
+            opacity: loading ? 0.7 : 1,
+          }}
+        >
+          {loading ? "Signing in..." : "Sign In"}
         </button>
-        <div style={{ marginTop: 16, textAlign: 'center', fontSize: 15 }}>
-          Don't have an account? <span style={{ color: '#1976d2', cursor: 'pointer', textDecoration: 'underline' }}
-           onClick={() => window.location.href = '/register'}>Register now!</span>
+
+        <div style={{ marginTop: 16, textAlign: "center", fontSize: 15 }}>
+          <span style={{ color: "#d32f2f", cursor: "pointer", textDecoration: "underline" }}>
+            Forgot password?
+          </span>
+        </div>
+
+        <div style={{ marginTop: 16, textAlign: "center", fontSize: 15 }}>
+          Don't have an account?{" "}
+          <span
+            style={{ color: "#1976d2", cursor: "pointer", textDecoration: "underline" }}
+            onClick={() => (window.location.href = "/register")}
+          >
+            Register now!
+          </span>
         </div>
       </form>
     </div>
