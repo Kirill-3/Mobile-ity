@@ -39,7 +39,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'corsheaders',
-    'api',
+    'backend.games_details',
+    'backend.api',
+    'backend.browse_games'
 ]
 
 MIDDLEWARE = [
@@ -133,6 +135,7 @@ GAME_DATA_ROOT = GAME_DATA_DIR
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+<<<<<<< HEAD
 CORS_ALLOW_ALL_ORIGINS = True
 
 # Ensure we are not in Debug mode when in production
@@ -151,3 +154,14 @@ if not DEBUG:
 
     # 4. X-Content-Type-Options: nosniff
     SECURE_CONTENT_TYPE_NOSNIFF = True
+=======
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",  
+]
+
+CORS_TRUSTED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",  
+]
+>>>>>>> 77f9bff2018959ce08c6dfd5d49d2f82b3817823

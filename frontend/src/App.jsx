@@ -1,4 +1,4 @@
-import './App.css'
+import './styles/App.css'
 import Header from './components/Header.jsx'
 import { Routes, Route } from 'react-router'
 import Footer from './components/footer.jsx'
@@ -7,7 +7,10 @@ import BrowseGames from './pages/BrowseGames.jsx'
 import Forums from './pages/Forums.jsx'
 import Favourites from './pages/Favourites.jsx'
 import Account from './pages/Account.jsx'
+import Register from './pages/Register.jsx'
+
 import PopularGamesSlideshow from './components/PopularGamesSlideshow.jsx';
+import GameDetails from './pages/GameDetails.jsx'
 
 function App() {
 
@@ -38,6 +41,8 @@ function App() {
         <Route path="/forums" element={<Forums />} />
         <Route path="/favourites" element={<Favourites />} />
         <Route path="/account" element={<Account />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/games/:id" element={<GameDetails />} />
       </Routes>
 
       <Footer />
