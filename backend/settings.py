@@ -82,7 +82,7 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'test_forums',
+        'NAME': 'accessible_games_platform',
         'USER': 'root',
         'PASSWORD': 'comsc',
         'HOST': 'localhost',
