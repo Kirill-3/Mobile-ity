@@ -2,6 +2,8 @@ import '../styles/header.css'
 import micOn from '../assets/micOn.png'
 import micOnListening from '../assets/micOnListening.png'
 import { Link } from 'react-router'
+import { useEffect, useState } from "react";
+
 
 /**
  * Header component for the application.
