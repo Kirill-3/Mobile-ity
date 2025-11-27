@@ -6,9 +6,9 @@ import Thread from "./Thread";
 export default function ForumRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Forums />} />
-      <Route path="/:categorySlug" element={<Threads />} />
-      <Route path="/:categorySlug/:threadSlug" element={<Thread />} />
-    </Routes>
+  <Route path="/forums" element={<Forums />} />                   {/* /forums */}
+  <Route path="/forums/:categorySlug" element={<Threads />} />    {/* /forums/<category> */}
+</Routes>
+
   );
 }

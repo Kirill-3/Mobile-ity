@@ -33,7 +33,7 @@ export default function Forums() {
 
   <div className="categories-container">
   {categories.map((category) => (
-    <Link to={`/${category.slug}`} key={category.id} className="category-card">
+    <Link to={`/forums/${category.slug}`} key={category.id} className="category-card">
       <h2>
         <span role="img" aria-label="category-icon">
           {categoryEmojis[category.slug] || "📌"}
