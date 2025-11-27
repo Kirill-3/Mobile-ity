@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 
 export default function Threads() {
-  const { categorySlug } = useParams(); // slug from URL
+  const { categorySlug } = useParams();
   const [threads, setThreads] = useState([]);
   const [category, setCategory] = useState({ name: "", description: "" });
   const [loading, setLoading] = useState(true);
@@ -25,9 +25,7 @@ export default function Threads() {
         if (!res.ok) throw new Error("Failed to fetch category");
         return res.json();
       })
-      .then((data) => {
-        setCategory(data);
-      })
+      .then((data) => setCategory(data))
       .catch((err) => setError(err.message));
 
     // Fetch threads
@@ -54,7 +52,11 @@ export default function Threads() {
     fetch(`http://127.0.0.1:8000/api/forums/${categorySlug}/threads/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title: newThreadTitle, slug, content: newThreadDescription }),
+      body: JSON.stringify({
+        title: newThreadTitle,
+        slug,
+        description: newThreadDescription, // changed from content → description
+      }),
     })
       .then((res) => res.json())
       .then((thread) => {
@@ -110,15 +112,15 @@ export default function Threads() {
                 {thread.title}
               </h2>
 
-            {thread.description && (
-            <p className="thread-description">{thread.description}</p>
-            )}
+              {thread.description && (
+                <p className="thread-description">{thread.description}</p>
+              )}
 
               <p className="thread-meta">
                 <span role="img" aria-label="Creator">
                   👤
                 </span>{" "}
-                {thread.created_by}  {" "}
+                {thread.created_by}
               </p>
               <p className="thread-meta">
                 <span role="img" aria-label="Last updated">
@@ -149,7 +151,15 @@ export default function Threads() {
             />
             <div className="modal-buttons">
               <button onClick={handleSaveThread}>Save</button>
-              <button onClick={() => setShowModal(false)}>Cancel</button>
+              <button
+                onClick={() => {
+                  setShowModal(false);
+                  setNewThreadTitle("");
+                  setNewThreadDescription("");
+                }}
+              >
+                Cancel
+              </button>
             </div>
           </div>
         </div>
