@@ -15,7 +15,7 @@ class ForumCategoryList(APIView):
 class ForumCategoryDetail(APIView):
     def get(self, request, slug):
         category = get_object_or_404(ForumCategory, slug=slug)
-        serializer = ForumCategoryDetailSerializer(category)
+        serializer = ForumCategorySerializer(category)
         return Response(serializer.data)
 
 

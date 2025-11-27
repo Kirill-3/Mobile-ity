@@ -58,6 +58,8 @@
   align-items: center;
   transition: all 0.3s ease;
   border-top: 4px solid #00796b; /* subtle accent line */
+  text-decoration: none; /* remove underline */
+
 }
 
 /* Hover effect for cards */
