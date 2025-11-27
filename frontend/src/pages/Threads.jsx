@@ -10,8 +10,10 @@ export default function Threads() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Format slug to display nicely if needed
-  
+  // Modal state
+  const [showModal, setShowModal] = useState(false);
+  const [newThreadTitle, setNewThreadTitle] = useState("");
+  const [newThreadContent, setNewThreadContent] = useState("");
 
   useEffect(() => {
     setLoading(true);
@@ -44,6 +46,26 @@ export default function Threads() {
       });
   }, [categorySlug]);
 
+  const handleSaveThread = () => {
+    if (!newThreadTitle) return alert("Please enter a title");
+
+    const slug = newThreadTitle.toLowerCase().replace(/\s+/g, "-");
+
+    fetch(`http://127.0.0.1:8000/api/forums/${categorySlug}/threads/`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: newThreadTitle, slug, content: newThreadContent }),
+    })
+      .then((res) => res.json())
+      .then((thread) => {
+        setThreads([thread, ...threads]);
+        setShowModal(false);
+        setNewThreadTitle("");
+        setNewThreadContent("");
+      })
+      .catch((err) => alert(err.message));
+  };
+
   if (loading) return <div className="center-page">Loading threads...</div>;
   if (error) return <div className="center-page">Error: {error}</div>;
 
@@ -60,7 +82,11 @@ export default function Threads() {
 
       {/* New thread button */}
       <div className="new-thread-container">
-        <button className="new-thread-button" aria-label="Create a new thread">
+        <button
+          className="new-thread-button"
+          aria-label="Create a new thread"
+          onClick={() => setShowModal(true)}
+        >
           ➕ New Thread
         </button>
       </div>
@@ -100,6 +126,30 @@ export default function Threads() {
           ))
         )}
       </div>
+
+      {/* Modal */}
+      {showModal && (
+        <div className="modal-overlay">
+          <div className="modal">
+            <h2>Create New Thread</h2>
+            <input
+              type="text"
+              placeholder="Thread title"
+              value={newThreadTitle}
+              onChange={(e) => setNewThreadTitle(e.target.value)}
+            />
+            <textarea
+              placeholder="Thread content"
+              value={newThreadContent}
+              onChange={(e) => setNewThreadContent(e.target.value)}
+            />
+            <div className="modal-buttons">
+              <button onClick={handleSaveThread}>Save</button>
+              <button onClick={() => setShowModal(false)}>Cancel</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
