@@ -40,7 +40,8 @@ INSTALLED_APPS = [
     'rest_framework',
     'corsheaders',
     'backend.games_details',
-    'backend.api'
+    'backend.api',
+    'backend.browse_games'
 ]
 
 MIDDLEWARE = [
@@ -135,5 +136,11 @@ GAME_DATA_ROOT = GAME_DATA_DIR
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",  # Vite dev server
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",  
+]
+
+CORS_TRUSTED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",  
 ]

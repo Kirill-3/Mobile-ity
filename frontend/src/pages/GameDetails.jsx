@@ -12,6 +12,16 @@ export default function GameDetails() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const renderStars = (rating) => {
+    const stars = [];
+    for (let i = 1; i <= 5; i++) {
+      stars.push(
+        <span key={i} className={i <= rating ? "star filled" : "star"}>★</span>
+      );
+    }
+    return stars;
+  };
+
   useEffect(() => {
     let mounted = true;
     const fetchGame = async () => {
@@ -67,27 +77,50 @@ export default function GameDetails() {
             ></iframe>
           </div>
         </section>
-      )}
-
-      {game.icon_url && (
+      )}      {game.icon_url && (
         <img 
           src={game.icon_url} 
           alt={game.title} 
           className="game-cover"
         />
+      )}      <div className="accessibility-rating-container">
+        <p><strong>Accessibility Rating:</strong>{' '}
+          {game.accessibility_rating ? (
+            <>
+              {renderStars(game.accessibility_rating)}
+              <span> ({game.accessibility_rating}) ({game.review_count || 0} reviews)</span>
+            </>
+          ) : (
+            'N/A'
+          )}
+        </p>
+      </div>      {game.accessibility_features && game.accessibility_features.length > 0 && (
+        <section className="game-section">
+          <h2 className="section-title-accessibility">Accessibility Features</h2>
+          <ul className="accessibility-features-list">
+            {game.accessibility_features.map((feature, index) => (
+              <li key={index} className="accessibility-feature-item">
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {game.genre_name && (
+        <section className="game-section genre-section">
+          <h2 className="section-title-accessibility">Genre</h2>
+          <div className="genre-tag">{game.genre_name}</div>
+        </section>
       )}
 
       <section className="game-section">
         <h2 className="section-title">Description</h2>
-        <p className="game-description">{game.description}</p>
-      </section>    
-
-      <section className="game-meta">
+        <p className="game-description">{game.description}</p></section><section className="game-meta">
         <p><strong>Developer:</strong> {game.developer || 'Unknown'}</p>
         <p><strong>Release date:</strong> {game.release_date || 'Unknown'}</p>
         <p><strong>Price:</strong> {game.price != null ? `£${game.price}` : 'Free'}</p>
-        <p><strong>Age rating:</strong> {game.age_rating ?? 'N/A'}</p>
-        <p><strong>Average rating:</strong> {game.general_rating ?? 'N/A'} ({game.review_count ?? 0} reviews)</p>
+        <p><strong>Age rating:</strong> {game.age_rating ?? 'N/A'}</p>        
       </section>
   
       {game.game_url && (
