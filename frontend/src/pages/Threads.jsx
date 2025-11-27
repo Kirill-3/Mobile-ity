@@ -92,46 +92,47 @@ export default function Threads() {
           ➕ New Thread
         </button>
       </div>
+{/* Threads list */}
+<div className="threads-container">
+  {threads.length === 0 ? (
+    <p>No threads yet. Be the first to create one!</p>
+  ) : (
+    threads.map((thread) => (
+      <Link
+        to={`/forums/${categorySlug}/${thread.slug}`}
+        key={thread.id}
+        className="thread-card"
+        tabIndex="0"
+        aria-label={`Thread titled ${thread.title}, created by ${thread.created_by}, last updated ${new Date(thread.last_post_at).toLocaleString()}`}
+      >
+        <h2>
+          <span role="img" aria-label="Thread">
+            📝
+          </span>{" "}
+          {thread.title}
+        </h2>
 
-      {/* Threads list */}
-      <div className="threads-container">
-        {threads.length === 0 ? (
-          <p>No threads yet. Be the first to create one!</p>
-        ) : (
-          threads.map((thread) => (
-            <div
-              key={thread.id}
-              className="thread-card"
-              tabIndex="0"
-              aria-label={`Thread titled ${thread.title}, created by ${thread.created_by}, last updated ${new Date(thread.last_post_at).toLocaleString()}`}
-            >
-              <h2>
-                <span role="img" aria-label="Thread">
-                  📝
-                </span>{" "}
-                {thread.title}
-              </h2>
-
-              {thread.description && (
-                <p className="thread-description">{thread.description}</p>
-              )}
-
-              <p className="thread-meta">
-                <span role="img" aria-label="Creator">
-                  👤
-                </span>{" "}
-                {thread.created_by}
-              </p>
-              <p className="thread-meta">
-                <span role="img" aria-label="Last updated">
-                  ⏱️
-                </span>{" "}
-                Last updated: {new Date(thread.last_post_at).toLocaleString()}
-              </p>
-            </div>
-          ))
+        {thread.description && (
+          <p className="thread-description">{thread.description}</p>
         )}
-      </div>
+
+        <p className="thread-meta">
+          <span role="img" aria-label="Creator">
+            👤
+          </span>{" "}
+          {thread.created_by}
+        </p>
+        <p className="thread-meta">
+          <span role="img" aria-label="Last updated">
+            ⏱️
+          </span>{" "}
+          Last updated: {new Date(thread.last_post_at).toLocaleString()}
+        </p>
+      </Link>
+    ))
+  )}
+</div>
+
 
       {/* Modal */}
       {showModal && (

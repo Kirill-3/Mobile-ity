@@ -8,6 +8,7 @@ import { Routes, Route } from 'react-router-dom';
 import BrowseGames from './pages/BrowseGames.jsx';
 import Forums from './pages/Forums.jsx';
 import Threads from './pages/Threads.jsx';
+import Thread from './pages/Thread.jsx'; 
 import Favourites from './pages/Favourites.jsx';
 import Account from './pages/Account.jsx';
 import Register from './pages/Register.jsx';
@@ -53,6 +54,8 @@ function App() {
         <Route path="/account" element={<Account />} />
         <Route path="/register" element={<Register />} />
         <Route path="/games/:id" element={<GameDetails />} />
+        <Route path="/forums/:categorySlug/:threadSlug" element={<Thread />} />
+
       </Routes>
 
       <Footer />

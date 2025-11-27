@@ -81,6 +81,7 @@
   border-top: 4px solid #00796b;
   width: 100%;
   outline: none;
+  text-decoration: none;
 }
 
 .thread-card:hover,
