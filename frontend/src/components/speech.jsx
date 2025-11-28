@@ -24,6 +24,7 @@ import stringSimilarity from "string-similarity";
 export default function Speech() {
   const [isAwake, setIsAwake] = useState(false);
   const [lastTranscript, setLastTranscript] = useState("");
+  const [lastCommandTime, setLastCommandTime] = useState(null);
   const commandTimeoutRef = useRef(null);
   const { transcript, resetTranscript } = useSpeechRecognition();
   const navigate = useNavigate();
@@ -62,12 +63,12 @@ export default function Speech() {
     if (!transcript) return;
 
     const text = transcript.toLowerCase().trim();
-    console.log("[Speech] transcript:", text, "awake:", isAwake);
-
+    console.log("[Speech] transcript:", text, "awake:", isAwake);    
     const wakeRating = stringSimilarity.compareTwoStrings(text, WAKE_WORD);
     if (wakeRating >= WAKE_THRESHOLD || text.includes(WAKE_WORD)) {
       console.log("[Speech] Wake word detected:", text, "(rating:", wakeRating, ")");
       setIsAwake(true);
+      setLastCommandTime(Date.now());
       resetTranscript();
       return;
     }
@@ -84,9 +85,7 @@ export default function Speech() {
 
       const gameCommandMatch = GAME_PREFIXES.find(prefix => 
         finalText.startsWith(prefix + " ") || finalText === prefix
-      );
-      
-      if (gameCommandMatch) {
+      );      if (gameCommandMatch) {
         const gameName = finalText.replace(gameCommandMatch, "").trim();
         
         if (gameName) {
@@ -95,36 +94,33 @@ export default function Speech() {
             detail: { command: "open-game", text: gameName } 
           }));
           resetTranscript();
-          setIsAwake(false);
+          setLastCommandTime(Date.now());
           return;
         }
-      }
-
-      const matched = fuzzyFindBestCommand(finalText);
+      }      const matched = fuzzyFindBestCommand(finalText);
       if (matched) {
         console.log("[Speech] Navigating to:", COMMANDS[matched]);
         navigate(COMMANDS[matched]);
         resetTranscript();
-        setIsAwake(false);
+        setLastCommandTime(Date.now()); 
         return;
       }
     }, 1000);
 
-  }, [transcript, isAwake, navigate, resetTranscript]);
-
-  useEffect(() => {
+  }, [transcript, isAwake, navigate, resetTranscript]);  useEffect(() => {
     if (!isAwake) return;
-    console.log('[Speech] Awake timeout started');
+    console.log('[Speech] Awake timeout started, lastCommandTime:', lastCommandTime);
     const timer = setTimeout(() => {
       console.log('[Speech] Awake timeout fired - setting isAwake=false');
       setIsAwake(false);
+      setLastCommandTime(null); // Reset command time
     }, 15000);
 
     return () => {
       clearTimeout(timer);
       console.log('[Speech] Awake timeout cleared');
     };
-  }, [isAwake]);
+  }, [isAwake, lastCommandTime]);
   useEffect(() => {
     const interval = setInterval(() => {
       if (!isAwake) {
