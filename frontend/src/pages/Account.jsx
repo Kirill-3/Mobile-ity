@@ -32,7 +32,7 @@ export default function Account() {
         setMessageType("success");
         setMessage("Login successful!");
 
-        localStorage.setItem("user", JSON.stringify(data)); // store user or token
+        localStorage.setItem("user", JSON.stringify(data)); 
         window.location.href = "/profile"; // redirect
 
         setTimeout(() => {
