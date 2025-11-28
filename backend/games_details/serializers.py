@@ -1,9 +1,18 @@
 from rest_framework import serializers
-from .models import Game, Genre
+from .models import Game, Genre, Review
+
+# Reviews
+class ReviewSerializer(serializers.ModelSerializer):
+    username = serializers.CharField(source='user.username', read_only=True)
+
+    class Meta:
+        model = Review
+        fields = ['review_id', 'username', 'rating', 'review_text', 'review_date']
 
 class GameSerializer(serializers.ModelSerializer):
     accessibility_features = serializers.SerializerMethodField()
     genre_name = serializers.SerializerMethodField()
+    reviews = ReviewSerializer(many=True, read_only=True)
     
     class Meta:
         model = Game

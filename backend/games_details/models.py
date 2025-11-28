@@ -1,4 +1,5 @@
 from django.db import models
+from backend.browse_games.models import Users
 
 class AccessibilityOption(models.Model):
     accessibility_id = models.AutoField(primary_key=True)
@@ -68,3 +69,16 @@ class GameAccessibilityOption(models.Model):
         db_table = 'game_accessibility_options'
         managed = False
         unique_together = ('game', 'accessibility_option')
+
+# Reviews
+class Review(models.Model):
+    review_id = models.AutoField(primary_key=True)
+    user = models.ForeignKey(Users, on_delete=models.CASCADE, db_column='user_id')
+    game = models.ForeignKey(Game, on_delete=models.CASCADE, db_column='game_id', related_name='reviews')
+    rating = models.PositiveSmallIntegerField()
+    review_text = models.TextField()
+    review_date = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'reviews'
+        managed = False

@@ -138,6 +138,39 @@ export default function GameDetails() {
         </section>
       )}
 
+      {/* --- Reviews Section ---*/}
+      // ... existing imports
+
+// ... inside the return statement, scroll down to reviews section
+      <section className="game-section reviews-section">
+        <h2 className="review-title">User Reviews</h2>
+        {game.reviews && game.reviews.length > 0 ? (
+          <div className="reviews-list">
+            {game.reviews.map((review) => (
+              <div key={review.review_id} className="review-card">
+                <div className="review-header">
+                  <span className="review-user">{review.username}</span>
+                  <span className="review-date">
+                    {new Date(review.review_date).toLocaleDateString()}
+                  </span>
+                </div>
+
+                <div className="review-rating">
+                  <span className="review-score-text">
+                    Accessibility Rating: {review.rating}/5
+                  </span>
+                  {renderStars(review.rating)}
+                </div>
+                
+                <p className="review-text">{review.review_text}</p>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="no-reviews">No reviews yet for this game.</p>
+        )}
+      </section>
+
     </main>
   );
 }
