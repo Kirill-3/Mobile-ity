@@ -5,23 +5,28 @@ import '../styles/Favourites.css';
 
 export default function Favourites() {
   const navigate = useNavigate();
+  const [user, setUser] = useState(null);
   const [favorites, setFavorites] = useState([]);
   const [games, setGames] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  
-  const userId = 11; 
+  const [userId, setUserId] = useState(null);
 
   useEffect(() => {
     const fetchFavorites = async () => {
-      if (!userId) {
+      const storedData = localStorage.getItem("user");
+      
+      if (!storedData) {
         setError('Please log in to view favorites');
         setLoading(false);
         return;
-      }
+      }      const parsedUser = JSON.parse(storedData);
+      const currentUserId = parsedUser.user.id;
+      setUserId(currentUserId);
+      setUser(parsedUser.user);
 
       try {
-        const res = await fetch(`/api/favourites/user/${userId}/`);
+        const res = await fetch(`/api/favourites/user/${currentUserId}/`);
         if (!res.ok) throw new Error('Failed to fetch favorites');
         
         const data = await res.json();
@@ -47,7 +52,7 @@ export default function Favourites() {
     };
 
     fetchFavorites();
-  }, [userId]);
+  }, []);
 
   const removeFavorite = async (gameId) => {
     try {
@@ -70,10 +75,9 @@ export default function Favourites() {
 
   if (loading) return <div className="loading">Loading favorites...</div>;
   if (error) return <div className="error">Error: {error}</div>;
-
   return (
     <main className="favourites-container">
-      <h1 className="favourites-title">My Favourites</h1>
+      <p className="username">{user?.username}'s Favourites</p>
       
       {favorites.length === 0 ? (
         <div className="no-favorites">

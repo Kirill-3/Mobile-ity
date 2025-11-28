@@ -13,8 +13,15 @@ export default function GameDetails() {
   const [error, setError] = useState(null);
   const [isFavorited, setIsFavorited] = useState(false);
   const [favoriteLoading, setFavoriteLoading] = useState(false);
-  
-  const userId = 11;
+  const [userId, setUserId] = useState(null);
+
+  useEffect(() => {
+    const storedData = localStorage.getItem("user");
+    if (storedData) {
+      const parsedUser = JSON.parse(storedData);
+      setUserId(parsedUser.user.id);
+    }
+  }, []);
 
   const renderStars = (rating) => {
     const stars = [];
