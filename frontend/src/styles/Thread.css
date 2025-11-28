@@ -35,7 +35,8 @@
 }
 
 .thread-description {
-  text-align: center;
+  text-align: left;
+  align-self: flex-start; /* move the element to the left inside the flex column */
   font-size: 1rem;
   color: #555;
   max-width: 700px;
