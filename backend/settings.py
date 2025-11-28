@@ -135,6 +135,18 @@ GAME_DATA_ROOT = GAME_DATA_DIR
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+#Cookies
+SESSION_ENGINE = 'django.contrib.sessions.backends.db'
+SESSION_COOKIE_NAME = 'sessionid'
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SECURE = False      
+SESSION_COOKIE_SAMESITE = 'Lax'
+SESSION_COOKIE_AGE = 1209600
+
+CSRF_COOKIE_NAME = 'csrftoken'
+CSRF_COOKIE_HTTPONLY = False
+CSRF_COOKIE_SAMESITE = 'Lax'
+
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",  
@@ -144,3 +156,5 @@ CORS_TRUSTED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",  
 ]
+
+CORS_ALLOW_CREDENTIALS = True
