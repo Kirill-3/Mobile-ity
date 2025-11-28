@@ -4,14 +4,13 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-
     path('api/', include([
         path('', include('backend.api.urls')),
         path('', include('backend.games_details.urls')),
         path('', include('backend.api.profile.urls')),
         path('popular-games/', include('backend.api.populargames.urls')),
         path('browse-games/', include('backend.browse_games.urls')),
+        path('forums/', include("backend.forums.urls")),
     ])),
 ]
 

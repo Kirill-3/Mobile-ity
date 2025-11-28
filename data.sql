@@ -227,3 +227,29 @@ INSERT INTO reviews (user_id, game_id, rating, review_text) VALUES
 (9, 20, 5, 'Excellent casual game for quick sessions. The rewards system is motivating.'),
 (10, 20, 4, 'Love collecting the cards! Gives a nice completionist goal outside the village building.')
 ;
+
+INSERT INTO forum_categories (name, slug, description) VALUES
+('Accessibility Options', 'accessibility-options', 'Discussions about accessibility features and options.'),
+('Game Genres', 'game-genres', 'Discuss different game genres and recommendations.'),
+('Individual Games', 'individual-games', 'Talk about individual games, tips, and strategies.'),
+('Random', 'random', 'Random chats, discuss anything you want!');
+
+INSERT INTO forum_threads (category_id, title, description, slug, created_by, created_at, last_post_at) VALUES
+(1, 'Best colorblind settings', 'Discussion about optimal colorblind settings for various games.', 'best-colorblind-settings', 2, '2025-11-26 10:00:00', '2025-11-26 10:00:00'),
+(1, 'Controller remap ideas', 'Share your ideas for custom controller remaps to improve accessibility.', 'controller-remap-ideas', 3, '2025-11-25 15:30:00', '2025-11-25 15:30:00'),
+(2, 'Favorite RPGs', 'Talk about your favorite role-playing games and why you love them.', 'favorite-rpgs', 4, '2025-11-24 09:45:00', '2025-11-24 09:45:00'),
+(2, 'Top Puzzle Games', 'A thread to discuss the best puzzle games out there.', 'top-puzzle-games', 5, '2025-11-24 12:00:00', '2025-11-24 12:00:00'),
+(3, 'Super Mario Odyssey tips', 'Tips and tricks for beating levels in Super Mario Odyssey.', 'super-mario-odyssey-tips', 6, '2025-11-23 14:20:00', '2025-11-23 14:20:00'),
+(4, 'General Chat', 'A general discussion thread for anything gaming-related.', 'general-chat', 7, '2025-11-22 18:00:00', '2025-11-22 18:00:00');
+
+INSERT INTO forum_posts (thread_id, posted_by, content, created_at) VALUES
+(1, 2, 'I find high contrast mode really helps with readability.', '2025-11-26 10:00:00'),
+(1, 3, 'I prefer using the red-green filter for easier differentiation.', '2025-11-26 11:15:00'),
+(2, 3, 'I mapped jump to the left trigger for faster access.', '2025-11-25 15:30:00'),
+(2, 4, 'I remapped crouch to the B button, much more ergonomic.', '2025-11-25 16:00:00'),
+(3, 4, 'I love Genshin Impact for the exploration and story.', '2025-11-24 09:45:00'),
+(3, 5, 'Final Fantasy XIV has the best community and quests.', '2025-11-24 10:30:00'),
+(4, 5, 'Tetris Effect is a masterpiece for puzzle lovers.', '2025-11-24 12:00:00'),
+(5, 6, 'Use capture moves strategically to beat the hardest levels.', '2025-11-23 14:20:00'),
+(6, 7, 'Anyone tried the new VR games recently?', '2025-11-22 18:00:00'),
+(6, 8, 'Looking forward to some community events next week!', '2025-11-22 18:30:00');
