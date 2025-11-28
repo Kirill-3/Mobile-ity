@@ -48,6 +48,7 @@ export default function GameDetails() {
     return () => { mounted = false; };
   }, [id]);
 
+
   if (loading) return <div className="loading">Loading game...</div>;
   if (error) return <div className="error">Error: {error}</div>;
   if (!game) return <div className="no-game">No game found.</div>;
@@ -88,7 +89,7 @@ export default function GameDetails() {
           {game.accessibility_rating ? (
             <>
               {renderStars(game.accessibility_rating)}
-              <span> ({game.accessibility_rating}) ({game.review_count || 0} reviews)</span>
+              <span> {game.accessibility_rating}/5 ({game.review_count || 0} reviews)</span>
             </>
           ) : (
             'N/A'
@@ -139,11 +140,20 @@ export default function GameDetails() {
       )}
 
       {/* --- Reviews Section ---*/}
-      // ... existing imports
-
-// ... inside the return statement, scroll down to reviews section
       <section className="game-section reviews-section">
         <h2 className="review-title">User Reviews</h2>
+        <div className="accessibility-rating-container" style={{ textAlign: 'left' }}>
+          <p><strong>Accessibility Rating:</strong>{' '}
+            {game.accessibility_rating ? (
+              <>
+                {renderStars(game.accessibility_rating)}
+                <span> {game.accessibility_rating}/5 ({game.review_count || 0} reviews)</span>
+              </>
+          ) : (
+            'N/A'
+            )}
+          </p>
+        </div>   
         {game.reviews && game.reviews.length > 0 ? (
           <div className="reviews-list">
             {game.reviews.map((review) => (
@@ -159,7 +169,9 @@ export default function GameDetails() {
                   <span className="review-score-text">
                     Accessibility Rating: {review.rating}/5
                   </span>
-                  {renderStars(review.rating)}
+                  <div className="stars-wrapper">
+                    {renderStars(review.rating)}
+                  </div>
                 </div>
                 
                 <p className="review-text">{review.review_text}</p>
