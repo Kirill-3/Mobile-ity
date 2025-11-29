@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'backend.games_details',
     'backend.api',
     'backend.browse_games',
+    'backend.favourites',
     'backend.forums',
 ]
 

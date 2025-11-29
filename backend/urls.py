@@ -10,6 +10,7 @@ urlpatterns = [
         path('', include('backend.api.profile.urls')),
         path('popular-games/', include('backend.api.populargames.urls')),
         path('browse-games/', include('backend.browse_games.urls')),
+        path('favourites/', include('backend.favourites.urls')),
         path('forums/', include("backend.forums.urls")),
     ])),
 ]

@@ -1,8 +1,7 @@
-// App.jsx
-import './styles/App.css';
-import Header from './components/Header.jsx';
-import Footer from './components/Footer.jsx';
-import { Routes, Route } from 'react-router-dom';
+import './styles/App.css'
+import Header from './components/header.jsx'
+import { Routes, Route } from 'react-router'
+import Footer from './components/Footer.jsx'
 
 // Pages
 import BrowseGames from './pages/BrowseGames.jsx';
