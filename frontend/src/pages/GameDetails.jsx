@@ -7,12 +7,12 @@ import "../styles/GameDetails.css";
 
 export default function GameDetails() {
   const { id } = useParams();
-  const navigate = useNavigate();
+  const navigate = useNavigate();  
   const [game, setGame] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [isFavorited, setIsFavorited] = useState(false);
-  const [favoriteLoading, setFavoriteLoading] = useState(false);
+  const [isFavourited, setIsFavourited] = useState(false);
+  const [favouriteLoading, setFavouriteLoading] = useState(false);
   const [userId, setUserId] = useState(null);
 
   useEffect(() => {
@@ -59,34 +59,32 @@ export default function GameDetails() {
     return () => { mounted = false; };
   }, [id]);
 
-
   useEffect(() => {
     if (!userId || !id) return;
     
-    const checkFavorite = async () => {
+    const checkFavourite = async () => {
       try {
         const res = await fetch(`/api/favourites/check/?user_id=${userId}&game_id=${id}`);
         if (res.ok) {
           const data = await res.json();
-          setIsFavorited(data.is_favorited);
+          setIsFavourited(data.is_favorited);
         }
       } catch (e) {
-        console.error('Error checking favorite status:', e);
+        console.error('Error checking favourite status:', e);
       }
     };
 
-    checkFavorite();
+    checkFavourite();
   }, [userId, id]);
-
-  const toggleFavorite = async () => {
+  const toggleFavourite = async () => {
     if (!userId) {
-      alert('Please log in to add favorites');
+      alert('Please log in to add favourites');
       return;
     }
 
-    setFavoriteLoading(true);
+    setFavouriteLoading(true);
     try {
-      if (isFavorited) {
+      if (isFavourited) {
         const res = await fetch('/api/favourites/remove/', {
           method: 'DELETE',
           headers: { 'Content-Type': 'application/json' },
@@ -94,11 +92,11 @@ export default function GameDetails() {
         });
 
         if (res.ok) {
-          setIsFavorited(false);
-          alert('Removed from favorites');
+          setIsFavourited(false);
+          alert('Removed from favourites');
         } else {
           const data = await res.json();
-          alert(data.error || 'Failed to remove favorite');
+          alert(data.error || 'Failed to remove favourite');
         }
       } else {
         const res = await fetch('/api/favourites/add/', {
@@ -108,17 +106,17 @@ export default function GameDetails() {
         });
 
         if (res.ok) {
-          setIsFavorited(true);
-          alert('Added to favorites!');
+          setIsFavourited(true);
+          alert('Added to favourites!');
         } else {
           const data = await res.json();
-          alert(data.error || 'Failed to add favorite');
+          alert(data.error || 'Failed to add favourite');
         }
       }
     } catch (e) {
       alert('Error: ' + e.message);
     } finally {
-      setFavoriteLoading(false);
+      setFavouriteLoading(false);
     }
   };
 
@@ -133,15 +131,13 @@ export default function GameDetails() {
         className="back-button"
       >
         Back
-      </button>
-
-      <button
-        onClick={toggleFavorite}
-        disabled={favoriteLoading}
-        className={`favorite-button ${isFavorited ? 'favorited' : ''}`}
-        aria-label={isFavorited ? 'Remove from favorites' : 'Add to favorites'}
+      </button>      <button
+        onClick={toggleFavourite}
+        disabled={favouriteLoading}
+        className={`favourite-button ${isFavourited ? 'favourited' : ''}`}
+        aria-label={isFavourited ? 'Remove from favourites' : 'Add to favourites'}
       >
-        {favoriteLoading ? '...' : isFavorited ? '❤️ Favorited' : '🤍 Add to Favorites'}
+        {favouriteLoading ? '...' : isFavourited ? '❤️ Favourited' : '🤍 Add to Favourites'}
       </button>
 
       <h1 className="game-title">{game.title}</h1>
