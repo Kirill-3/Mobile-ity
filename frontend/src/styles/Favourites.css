@@ -21,12 +21,12 @@
   color: #d32f2f;
 }
 
-.no-favorites {
+.no-favourites {
   text-align: center;
   padding: 3rem;
 }
 
-.no-favorites p {
+.no-favourites p {
   font-size: 1.2rem;
   color: #666;
   margin-bottom: 1.5rem;
@@ -47,14 +47,14 @@
   background-color: #1565c0;
 }
 
-.favorites-grid {
+.favourites-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.5rem;
   margin-top: 2rem;
 }
 
-.favorite-card {
+.favourite-card {
   background: white;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -62,40 +62,40 @@
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
-.favorite-card:hover {
+.favourite-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.favorite-game-icon {
+.favourite-game-icon {
   width: 100%;
   height: 200px;
   object-fit: cover;
 }
 
-.favorite-content {
+.favourite-content {
   padding: 1.5rem;
 }
 
-.favorite-game-title {
+.favourite-game-title {
   font-size: 1.3rem;
   margin-bottom: 0.5rem;
   color: #333;
 }
 
-.favorite-game-genre {
+.favourite-game-genre {
   color: #666;
   margin-bottom: 0.5rem;
   font-style: italic;
 }
 
-.favorite-rating {
+.favourite-rating {
   color: #f57c00;
   font-weight: bold;
   margin-bottom: 1rem;
 }
 
-.favorite-actions {
+.favourite-actions {
   display: flex;
   gap: 0.75rem;
   margin-top: 1rem;
@@ -133,12 +133,11 @@
   .favourites-container {
     padding: 1rem;
   }
-
   .favourites-title {
     font-size: 2rem;
   }
 
-  .favorites-grid {
+  .favourites-grid {
     grid-template-columns: 1fr;
   }
 }

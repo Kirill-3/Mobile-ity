@@ -4,19 +4,17 @@ import { normalizeIconUrl } from '../utils/iconUtils';
 import '../styles/Favourites.css';
 
 export default function Favourites() {
-  const navigate = useNavigate();
+  const navigate = useNavigate();  
   const [user, setUser] = useState(null);
-  const [favorites, setFavorites] = useState([]);
+  const [favourites, setFavourites] = useState([]);
   const [games, setGames] = useState({});
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   const [userId, setUserId] = useState(null);
+
   useEffect(() => {
-    const fetchFavourites = async () => {
-      const storedData = localStorage.getItem("user");
+    const fetchFavourites = async () => {const storedData = localStorage.getItem("user");
       
       if (!storedData) {
-        setError('Please log in to view favourites');
         setLoading(false);
         return;
       }
@@ -24,16 +22,16 @@ export default function Favourites() {
       const parsedUser = JSON.parse(storedData);
       const currentUserId = parsedUser.user.id;
       setUserId(currentUserId);
-      setUser(parsedUser.user);
-
-      try {
+      setUser(parsedUser.user);      try {
         const res = await fetch(`/api/favourites/user/${currentUserId}/`);
-        if (!res.ok) throw new Error('Failed to fetch favourites');
-        
+                
         const data = await res.json();
-        setFavorites(data.favorites || []);
+        console.log('Fetched favourites data:', data);
+        setFavourites(data.favourites || data.favorites || []);
 
-        const gamePromises = data.favorites.map(fav =>
+        const favouritesList = data.favourites || data.favorites || [];
+        console.log('Favourites list:', favouritesList);
+        const gamePromises = favouritesList.map(fav =>
           fetch(`/api/games/${fav.game_id}/`).then(r => r.json())
         );
         
@@ -42,55 +40,58 @@ export default function Favourites() {
         gamesData.forEach(game => {
           game.icon_url = normalizeIconUrl(game.icon_url);
           gamesMap[game.id] = game;
-        });
-        
+        });        
         setGames(gamesMap);
       } catch (e) {
-        setError(e.message || 'Failed to load favourites');
       } finally {
         setLoading(false);
       }
     };
 
     fetchFavourites();
-  }, []);
-  const removeFavourite = async (gameId) => {
+  }, []);  const removeFavourite = async (gameId) => {
     if (!userId) {
-      alert('Please log in to remove favourites');
       return;
     }
 
     try {
+      console.log('Removing favourite:', { userId, gameId });
       const res = await fetch('/api/favourites/remove/', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ user_id: userId, game_id: gameId })
       });
+      
+      console.log('Remove response status:', res.status);
 
       if (res.ok) {
-        setFavorites(prevFavorites => prevFavorites.filter(fav => fav.game_id !== gameId));
+        const responseData = await res.json();
+        console.log('Remove response data:', responseData);
+        
+        setFavourites(prevFavourites => {
+          const updated = prevFavourites.filter(fav => fav.game_id !== gameId);
+          console.log('Updated favourites after removal:', updated);
+          return updated;
+        });
         setGames(prevGames => {
           const newGames = { ...prevGames };
           delete newGames[gameId];
           return newGames;
         });
-        alert('Removed from favourites');
       } else {
-        const data = await res.json();
-        alert(data.error || 'Failed to remove favourite');
+        const errorData = await res.json();
+        console.error('Failed to remove favourite:', errorData);
       }
     } catch (e) {
-      alert('Error: ' + e.message);
+      console.error('Error removing favourite:', e);
     }
   };
   if (loading) return <div className="loading">Loading favourites...</div>;
-  if (error) return <div className="error">Error: {error}</div>;
-  
-  return (
+    return (
     <main className="favourites-container">
       <p className="username">{user?.username}'s Favourites</p>
       
-      {favorites.length === 0 ? (
+      {favourites.length === 0 ? (
         <div className="no-favourites">
           <p>You haven't added any games to your favourites yet.</p>
           <button onClick={() => navigate('/browse-games')} className="browse-button">
@@ -99,7 +100,7 @@ export default function Favourites() {
         </div>
       ) : (
         <div className="favourites-grid">
-          {favorites.map((favourite) => {
+          {favourites.map((favourite) => {
             const game = games[favourite.game_id];
             if (!game) return null;
             

@@ -2,12 +2,12 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from backend.browse_games.models import Users
-from .models import Favorite
-from .serializers import FavoriteSerializer
+from .models import Favourite
+from .serializers import FavouriteSerializer
 from django.db import connection
 
 
-class AddFavoriteView(APIView):
+class AddFavouriteView(APIView):
     def post(self, request):
         user_id = request.data.get("user_id")
         game_id = request.data.get("game_id")
@@ -24,12 +24,10 @@ class AddFavoriteView(APIView):
             return Response(
                 {"error": "User not found"}, 
                 status=status.HTTP_404_NOT_FOUND
-            )
-
-
-        if Favorite.objects.filter(user=user, game=game_id).exists():
+            )        
+        if Favourite.objects.filter(user=user, game=game_id).exists():
             return Response(
-                {"error": "Game already in favorites"}, 
+                {"error": "Game already in favourites"}, 
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -38,10 +36,9 @@ class AddFavoriteView(APIView):
                 "INSERT INTO favourited_games (user_id, game_id) VALUES (%s, %s)",
                 [user_id, game_id]
             )
-
         return Response(
             {
-                "message": "Game added to favorites",
+                "message": "Game added to favourites",
                 "user_id": user_id,
                 "game_id": game_id
             }, 
@@ -49,7 +46,7 @@ class AddFavoriteView(APIView):
         )
 
 
-class RemoveFavoriteView(APIView):
+class RemoveFavouriteView(APIView):
     def delete(self, request):
         user_id = request.data.get("user_id")
         game_id = request.data.get("game_id")
@@ -58,23 +55,22 @@ class RemoveFavoriteView(APIView):
             return Response(
                 {"error": "user_id and game_id required"}, 
                 status=status.HTTP_400_BAD_REQUEST
-            )
-
+            )        
         try:
-            favorite = Favorite.objects.get(user_id=user_id, game=game_id)
-            favorite.delete()
+            favourite = Favourite.objects.get(user_id=user_id, game=game_id)
+            favourite.delete()
             return Response(
-                {"message": "Game removed from favorites"}, 
+                {"message": "Game removed from favourites"}, 
                 status=status.HTTP_200_OK
             )
-        except Favorite.DoesNotExist:
+        except Favourite.DoesNotExist:
             return Response(
-                {"error": "Favorite not found"}, 
+                {"error": "Favourite not found"}, 
                 status=status.HTTP_404_NOT_FOUND
             )
 
 
-class GetFavoritesView(APIView):
+class GetFavouritesView(APIView):
     def get(self, request, user_id):
         try:
             user = Users.objects.get(id=user_id)
@@ -83,21 +79,20 @@ class GetFavoritesView(APIView):
                 {"error": "User not found"}, 
                 status=status.HTTP_404_NOT_FOUND
             )
-
-        favorites = Favorite.objects.filter(user=user)
-        serializer = FavoriteSerializer(favorites, many=True)
+        favourites = Favourite.objects.filter(user=user)
+        serializer = FavouriteSerializer(favourites, many=True)
         return Response(
             {
                 "user_id": user_id,
                 "username": user.username,
-                "favorites": serializer.data,
-                "count": favorites.count()
+                "favourites": serializer.data,
+                "count": favourites.count()
             }, 
             status=status.HTTP_200_OK
         )
 
 
-class CheckFavoriteView(APIView):
+class CheckFavouriteView(APIView):
     def get(self, request):
         user_id = request.query_params.get("user_id")
         game_id = request.query_params.get("game_id")
@@ -106,14 +101,13 @@ class CheckFavoriteView(APIView):
             return Response(
                 {"error": "user_id and game_id required"}, 
                 status=status.HTTP_400_BAD_REQUEST
-            )
-
-        is_favorited = Favorite.objects.filter(
+            ) 
+        is_favourited = Favourite.objects.filter(
             user_id=user_id, 
             game=game_id
         ).exists()
 
         return Response(
-            {"is_favorited": is_favorited}, 
+            {"is_favourited": is_favourited}, 
             status=status.HTTP_200_OK
         )

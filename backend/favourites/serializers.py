@@ -1,12 +1,12 @@
 from rest_framework import serializers
-from .models import Favorite
+from .models import Favourite
 
 
-class FavoriteSerializer(serializers.ModelSerializer):
+class FavouriteSerializer(serializers.ModelSerializer):
     username = serializers.CharField(source='user.username', read_only=True)
     game_id = serializers.IntegerField(source='game')
     
     class Meta:
-        model = Favorite
+        model = Favourite
         fields = ['user', 'username', 'game_id']
         read_only_fields = ['username']

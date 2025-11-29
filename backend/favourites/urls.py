@@ -1,9 +1,9 @@
 from django.urls import path
-from .views import AddFavoriteView, RemoveFavoriteView, GetFavoritesView, CheckFavoriteView
+from .views import AddFavouriteView, RemoveFavouriteView, GetFavouritesView, CheckFavouriteView
 
 urlpatterns = [
-    path('add/', AddFavoriteView.as_view(), name='add_favorite'),
-    path('remove/', RemoveFavoriteView.as_view(), name='remove_favorite'),
-    path('user/<int:user_id>/', GetFavoritesView.as_view(), name='get_favorites'),
-    path('check/', CheckFavoriteView.as_view(), name='check_favorite'),
+    path('add/', AddFavouriteView.as_view(), name='add_favourite'),
+    path('remove/', RemoveFavouriteView.as_view(), name='remove_favourite'),
+    path('user/<int:user_id>/', GetFavouritesView.as_view(), name='get_favourites'),
+    path('check/', CheckFavouriteView.as_view(), name='check_favourite'),
 ]
