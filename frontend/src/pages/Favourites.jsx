@@ -3,6 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { normalizeIconUrl } from '../utils/iconUtils';
 import '../styles/Favourites.css';
 
+/**
+ * Favourites page component that displays a user's favourite games.
+ * Allows users to view their favourited games and remove them from their list.
+ * 
+ * @component
+ * @returns {JSX.Element} The favourites page with a grid of favourite games
+ */
 export default function Favourites() {
   const navigate = useNavigate();  
   const [user, setUser] = useState(null);
@@ -12,6 +19,13 @@ export default function Favourites() {
   const [userId, setUserId] = useState(null);
 
   useEffect(() => {
+    /**
+     * Fetches the user's favourite games from the API and retrieves detailed game information.
+     * Updates the component state with user data, favourites list, and game details.
+     * 
+     * @async
+     * @function fetchFavourites
+     */
     const fetchFavourites = async () => {const storedData = localStorage.getItem("user");
       
       if (!storedData) {
@@ -26,11 +40,9 @@ export default function Favourites() {
         const res = await fetch(`/api/favourites/user/${currentUserId}/`);
                 
         const data = await res.json();
-        console.log('Fetched favourites data:', data);
         setFavourites(data.favourites || data.favorites || []);
 
         const favouritesList = data.favourites || data.favorites || [];
-        console.log('Favourites list:', favouritesList);
         const gamePromises = favouritesList.map(fav =>
           fetch(`/api/games/${fav.game_id}/`).then(r => r.json())
         );
@@ -46,44 +58,38 @@ export default function Favourites() {
       } finally {
         setLoading(false);
       }
-    };
+    };    fetchFavourites();
+  }, []);
 
-    fetchFavourites();
-  }, []);  const removeFavourite = async (gameId) => {
+  /**
+   * Removes a game from the user's favourites list.
+   * Updates both the favourites state and games state to reflect the removal.
+   * 
+   * @async
+   * @function removeFavourite
+   * @param {number} gameId - The ID of the game to remove from favourites
+   */
+  const removeFavourite = async (gameId) => {
     if (!userId) {
       return;
     }
 
     try {
-      console.log('Removing favourite:', { userId, gameId });
       const res = await fetch('/api/favourites/remove/', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ user_id: userId, game_id: gameId })
       });
-      
-      console.log('Remove response status:', res.status);
 
       if (res.ok) {
-        const responseData = await res.json();
-        console.log('Remove response data:', responseData);
-        
-        setFavourites(prevFavourites => {
-          const updated = prevFavourites.filter(fav => fav.game_id !== gameId);
-          console.log('Updated favourites after removal:', updated);
-          return updated;
-        });
+        setFavourites(prevFavourites => prevFavourites.filter(fav => fav.game_id !== gameId));
         setGames(prevGames => {
           const newGames = { ...prevGames };
           delete newGames[gameId];
           return newGames;
         });
-      } else {
-        const errorData = await res.json();
-        console.error('Failed to remove favourite:', errorData);
       }
     } catch (e) {
-      console.error('Error removing favourite:', e);
     }
   };
   if (loading) return <div className="loading">Loading favourites...</div>;

@@ -1,12 +1,30 @@
 import { useState, useEffect } from 'react';
 
+/**
+ * Custom hook to manage favourite status for a game.
+ * Checks if a game is favourited and provides functionality to toggle favourite status.
+ * 
+ * @param {number|null} userId - The ID of the current user
+ * @param {number|string} gameId - The ID of the game to check/toggle favourite status for
+ * @returns {Object} Object containing favourite state and toggle function
+ * @returns {boolean} returns.isFavourited - Whether the game is currently favourited
+ * @returns {boolean} returns.favouriteLoading - Whether a favourite operation is in progress
+ * @returns {Function} returns.toggleFavourite - Function to add or remove the game from favourites
+ */
 export const useFavourite = (userId, gameId) => {
   const [isFavourited, setIsFavourited] = useState(false);
   const [favouriteLoading, setFavouriteLoading] = useState(false);
+  
   useEffect(() => {
     if (!userId || !gameId) return;
     
-    const checkFavourite = async () => {      try {
+    /**
+     * Checks if the game is in the user's favourites list.
+     * 
+     * @async
+     * @function checkFavourite
+     */
+    const checkFavourite = async () => {try {
         const res = await fetch(`/api/favourites/check/?user_id=${userId}&game_id=${gameId}`);
         if (res.ok) {
           const data = await res.json();
@@ -14,11 +32,17 @@ export const useFavourite = (userId, gameId) => {
         }
       } catch (e) {
       }
-    };
-
-    checkFavourite();
+    };    checkFavourite();
   }, [userId, gameId]);
 
+  /**
+   * Toggles the favourite status of the game.
+   * If the game is favourited, it will be removed from favourites.
+   * If the game is not favourited, it will be added to favourites.
+   * 
+   * @async
+   * @function toggleFavourite
+   */
   const toggleFavourite = async () => {
     if (!userId) {
       return;

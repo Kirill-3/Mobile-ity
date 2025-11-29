@@ -1,3 +1,6 @@
+"""
+API views for favourites endpoints.
+"""
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -8,7 +11,23 @@ from django.db import connection
 
 
 class AddFavouriteView(APIView):
+    """
+    API view to add a game to user's favourites.
+    """
+    
     def post(self, request):
+        """
+        Adds a game to the user's favourites list.
+        
+        Args:
+            request: HTTP request containing user_id and game_id in body.
+            
+        Returns:
+            Response: JSON response with success message or error.
+            - 201: Game added successfully.
+            - 400: Missing required fields or game already favourited.
+            - 404: User not found.
+        """
         user_id = request.data.get("user_id")
         game_id = request.data.get("game_id")
 
@@ -47,7 +66,23 @@ class AddFavouriteView(APIView):
 
 
 class RemoveFavouriteView(APIView):
+    """
+    API view to remove a game from user's favourites.
+    """
+    
     def delete(self, request):
+        """
+        Removes a game from the user's favourites list.
+        
+        Args:
+            request: HTTP request containing user_id and game_id in body.
+            
+        Returns:
+            Response: JSON response with success message or error.
+            - 200: Game removed successfully.
+            - 400: Missing required fields.
+            - 404: Favourite not found.
+        """
         user_id = request.data.get("user_id")
         game_id = request.data.get("game_id")
 
@@ -71,7 +106,23 @@ class RemoveFavouriteView(APIView):
 
 
 class GetFavouritesView(APIView):
+    """
+    API view to retrieve all favourites for a specific user.
+    """
+    
     def get(self, request, user_id):
+        """
+        Retrieves all games favourited by a specific user.
+        
+        Args:
+            request: HTTP request object.
+            user_id (int): ID of the user whose favourites to retrieve.
+            
+        Returns:
+            Response: JSON response containing user info and favourites list.
+            - 200: Favourites retrieved successfully.
+            - 404: User not found.
+        """
         try:
             user = Users.objects.get(id=user_id)
         except Users.DoesNotExist:
@@ -93,7 +144,22 @@ class GetFavouritesView(APIView):
 
 
 class CheckFavouriteView(APIView):
+    """
+    API view to check if a game is in user's favourites.
+    """
+    
     def get(self, request):
+        """
+        Checks whether a specific game is in the user's favourites.
+        
+        Args:
+            request: HTTP request with user_id and game_id as query parameters.
+            
+        Returns:
+            Response: JSON response with is_favourited boolean.
+            - 200: Check completed successfully.
+            - 400: Missing required parameters.
+        """
         user_id = request.query_params.get("user_id")
         game_id = request.query_params.get("game_id")
 

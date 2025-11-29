@@ -8,6 +8,14 @@ import { useFavourite } from '../hooks/useFavourite';
 import googlePlayIcon from '../assets/googlePlay.png';
 import "../styles/GameDetails.css";
 
+/**
+ * GameDetails page component that displays detailed information about a specific game.
+ * Shows game trailer, cover image, description, accessibility features, ratings, and purchase link.
+ * Allows users to add/remove the game from their favourites.
+ * 
+ * @component
+ * @returns {JSX.Element} The game details page with comprehensive game information
+ */
 export default function GameDetails() {
   const { id } = useParams();
   const navigate = useNavigate();    
@@ -18,6 +26,14 @@ export default function GameDetails() {
 
   useEffect(() => {
     let mounted = true;
+    
+    /**
+     * Fetches game details from the API based on the game ID from URL parameters.
+     * Normalizes icon and trailer URLs for proper display.
+     * 
+     * @async
+     * @function fetchGame
+     */
     const fetchGame = async () => {
       setLoading(true);
       try {
@@ -28,11 +44,12 @@ export default function GameDetails() {
         data.trailer_url = normalizeTrailerUrl(data.trailer_url);
 
         setGame(data);
-      } catch (e) {
-      } finally {
+      } catch (e) {      } finally {
         if (mounted) setLoading(false);
       }
-    };    fetchGame();
+    };
+    
+    fetchGame();
     return () => { mounted = false; };
   }, [id]);
 
