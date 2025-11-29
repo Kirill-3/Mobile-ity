@@ -1,0 +1,110 @@
+/* Page title */
+.forums-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #222;
+  margin-left: +280px; 
+}
+
+/* Page description below title */
+.forums-description {
+  text-align: center;
+  font-size: 1rem;
+  color: #555;
+  max-width: 700px;
+  margin: 0 auto 2rem auto;
+  line-height: 1.5rem;
+}
+
+/* Thin separator line between description and cards */
+.description-separator {
+  width: 80%;
+  border-top: 1px solid #ccc;
+  margin: 1.5rem auto 2rem auto;
+}
+
+/* Container for cards */
+.categories-container {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 1rem;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding-left: 1rem;
+  padding-bottom: 1rem;
+  margin-left: -35px;
+
+}
+
+/* Center entire page content */
+.center-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  background: linear-gradient(to bottom, #ffffff, #f0f4f8);     
+}
+
+/* Category card */
+.category-card {
+  background-color: #fefefe; /* soft white */
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  text-align: center;
+  width: 205px;
+  margin: 1rem 1rem 1rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+  border-top: 4px solid #00796b; /* subtle accent line */
+  text-decoration: none;
+}
+
+/* Hover effect for cards */
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  background-color: #e0f7fa; /* soft highlight */
+  cursor: pointer;
+}
+
+/* Optional: category icon / emoji */
+.category-card h2 span {
+  margin-right: 0.5rem;
+}
+
+/* Category title */
+.category-card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Thread count */
+.category-card .thread-count {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+/* Description text */
+.category-card .description {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.2rem;
+}
+
+/* Forum categories section title */
+.categories-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #100f0f;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}

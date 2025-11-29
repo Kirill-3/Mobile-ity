@@ -1,3 +1,50 @@
+import "../styles/Forums.css";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
+
 export default function Forums() {
-  return <div className="center-page">Forums Page</div>;
+  const [categories, setCategories] = useState([]);
+
+  useEffect(() => {
+    fetch("http://127.0.0.1:8000/api/forums/categories/")
+      .then((res) => res.json())
+      .then((data) => setCategories(data));
+  }, []);
+
+  const categoryEmojis = {
+    "accessibility-options": "♿️",
+    "game-genres": "🎮",
+    "individual-games": "🕹️",
+    "random": "💬",
+  };
+
+  return (
+    <div className="center-page">
+      <h1 className="forums-title">Welcome to Forums!</h1>
+
+      <p className="forums-description">
+        Explore discussions about accessibility, game genres, individual games, and more. Click on the categories below to join the conversation and get chatting. Share your experiences, ask questions, and connect with fellow gamers! 
+      </p>
+
+      <div className="description-separator"></div>
+      <h2 className="categories-title">Forum Categories</h2>
+
+  <div className="categories-container">
+  {categories.map((category) => (
+    <Link to={`/forums/${category.slug}`} key={category.id} className="category-card">
+      <h2>
+        <span role="img" aria-label="category-icon">
+          {categoryEmojis[category.slug] || "📌"}
+        </span>
+        {category.name}
+      </h2>
+      <p className="thread-count">{category.thread_count} Threads</p>
+      <p className="description">{category.description}</p>
+    </Link>
+  ))}
+</div>
+
+      </div>
+  );
 }
