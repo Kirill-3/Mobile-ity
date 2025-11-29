@@ -1,5 +1,6 @@
 from rest_framework import serializers
-from .models import Game, AccessibilityOptions
+from .models import AccessibilityOptions, Genres, MaxPrice
+from backend.games_details.models import Game
 
 class GameSerializer(serializers.ModelSerializer):
     genre_name = serializers.SerializerMethodField()
@@ -15,4 +16,14 @@ class GameSerializer(serializers.ModelSerializer):
 class AccessibilityOptionsSerializer(serializers.ModelSerializer):
     class Meta:
         model = AccessibilityOptions
-        fields = ['id', 'accessibility_name']
+        fields = ['accessibility_id', 'accessibility_name']
+
+class GenresSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Genres
+        fields = ['genre_id', 'genre_name']
+
+class MaxPriceSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MaxPrice
+        fields = ['max_price']
