@@ -2,64 +2,74 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { normalizeIconUrl } from '../utils/iconUtils';
 import { normalizeTrailerUrl } from '../utils/trailerUtils';
+import StarRating from '../components/StarRating';
+import { useAuth } from '../hooks/useAuth';
+import { useFavourite } from '../hooks/useFavourite';
 import googlePlayIcon from '../assets/googlePlay.png';
 import "../styles/GameDetails.css";
 
+/**
+ * GameDetails page component that displays detailed information about a specific game.
+ * Shows game trailer, cover image, description, accessibility features, ratings, and purchase link.
+ * Allows users to add/remove the game from their favourites.
+ * 
+ * @component
+ * @returns {JSX.Element} The game details page with comprehensive game information
+ */
 export default function GameDetails() {
   const { id } = useParams();
-  const navigate = useNavigate();
+  const navigate = useNavigate();    
   const [game, setGame] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  const renderStars = (rating) => {
-    const stars = [];
-    for (let i = 1; i <= 5; i++) {
-      stars.push(
-        <span key={i} className={i <= rating ? "star filled" : "star"}>★</span>
-      );
-    }
-    return stars;
-  };
+  const { userId } = useAuth();
+  const { isFavourited, favouriteLoading, toggleFavourite } = useFavourite(userId, id);
 
   useEffect(() => {
     let mounted = true;
+    
+    /**
+     * Fetches game details from the API based on the game ID from URL parameters.
+     * Normalizes icon and trailer URLs for proper display.
+     * 
+     * @async
+     * @function fetchGame
+     */
     const fetchGame = async () => {
       setLoading(true);
       try {
         const res = await fetch(`/api/games/${id}/`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        if (!mounted) return;
-
-        data.icon_url = normalizeIconUrl(data.icon_url);
+        if (!mounted) return;        data.icon_url = normalizeIconUrl(data.icon_url);
         data.trailer_url = normalizeTrailerUrl(data.trailer_url);
 
         setGame(data);
-      } catch (e) {
-        if (!mounted) return;
-        setError(e.message || 'Failed to fetch game');
-      } finally {
+      } catch (e) {      } finally {
         if (mounted) setLoading(false);
       }
     };
-
+    
     fetchGame();
     return () => { mounted = false; };
   }, [id]);
 
   if (loading) return <div className="loading">Loading game...</div>;
-  if (error) return <div className="error">Error: {error}</div>;
   if (!game) return <div className="no-game">No game found.</div>;
 
   return (
     <main className="game-details-container">
-      
-      <button 
+        <button 
         onClick={() => navigate(-1)} 
         className="back-button"
       >
         Back
+      </button>      <button
+        onClick={toggleFavourite}
+        disabled={favouriteLoading}
+        className={`favourite-button ${isFavourited ? 'favourited' : ''}`}
+        aria-label={isFavourited ? 'Remove from favourites' : 'Add to favourites'}
+      >
+        {favouriteLoading ? '...' : isFavourited ? '❤️ Favourited' : '🤍 Add to Favourites'}
       </button>
 
       <h1 className="game-title">{game.title}</h1>
@@ -87,14 +97,14 @@ export default function GameDetails() {
         <p><strong>Accessibility Rating:</strong>{' '}
           {game.accessibility_rating ? (
             <>
-              {renderStars(game.accessibility_rating)}
+              <StarRating rating={game.accessibility_rating} />
               <span> ({game.accessibility_rating}) ({game.review_count || 0} reviews)</span>
             </>
           ) : (
             'N/A'
           )}
         </p>
-      </div>      {game.accessibility_features && game.accessibility_features.length > 0 && (
+      </div>{game.accessibility_features && game.accessibility_features.length > 0 && (
         <section className="game-section">
           <h2 className="section-title-accessibility">Accessibility Features</h2>
           <ul className="accessibility-features-list">

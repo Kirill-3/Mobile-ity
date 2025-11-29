@@ -1,6 +1,7 @@
 import '../styles/header.css'
 import micOn from '../assets/micOn.png'
-import { Link } from 'react-router'
+import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 
 export default function Header({
   title = 'Mobile-ity',
@@ -15,6 +16,26 @@ export default function Header({
     { label: 'Sign In', href: '/account' },
   ],
 }) {
+    // 1. Add State to track login
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const location = useLocation();
+
+  // 2. Check LocalStorage whenever the page changes
+  useEffect(() => {
+    const user = localStorage.getItem("user");
+    setIsLoggedIn(!!user);
+  }, [location]);
+
+  // 3. Create a modified list of links based on login state
+  const navigationLinks = links.map(link => {
+    if (link.href === '/account' || link.href === '/profile') {
+      return isLoggedIn 
+        ? { label: 'Profile', href: '/profile' }
+        : { label: 'Sign In', href: '/account' };
+    }
+    return link;
+  });
+
   return (
     <header className="navbar">
       <nav className="navbar-inner">
@@ -29,7 +50,7 @@ export default function Header({
         </div>
 
         <ul className="nav-links">
-          {links.map((l, i) => (
+          {navigationLinks.map((l, i) => (
             <li key={i}>
               <Link to={l.href}>{l.label}</Link>
             </li>
