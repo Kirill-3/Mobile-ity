@@ -17,6 +17,7 @@ export default function Favourites() {
   const [games, setGames] = useState({});
   const [loading, setLoading] = useState(true);
   const [userId, setUserId] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     /**
@@ -25,18 +26,21 @@ export default function Favourites() {
      * 
      * @async
      * @function fetchFavourites
-     */
-    const fetchFavourites = async () => {const storedData = localStorage.getItem("user");
+     */    const fetchFavourites = async () => {
+      const storedData = localStorage.getItem("user");
       
       if (!storedData) {
         setLoading(false);
+        setError('Please log in to view your favourites.');
         return;
       }
       
       const parsedUser = JSON.parse(storedData);
       const currentUserId = parsedUser.user.id;
       setUserId(currentUserId);
-      setUser(parsedUser.user);      try {
+      setUser(parsedUser.user);
+      
+      try {
         const res = await fetch(`/api/favourites/user/${currentUserId}/`);
                 
         const data = await res.json();
@@ -90,12 +94,27 @@ export default function Favourites() {
         });
       }
     } catch (e) {
-    }
-  };
+    }  };
   if (loading) return <div className="loading">Loading favourites...</div>;
+  
+  if (error) {
     return (
+      <main className="favourites-container">
+        <div className="error">
+          <p>{error}</p>
+          <button onClick={() => navigate('/account')} className="browse-button">
+            Go to Login
+          </button>
+        </div>
+      </main>
+    );
+  }
+  
+  if (!user) return null;
+
+  return (
     <main className="favourites-container">
-      <p className="username">{user?.username}'s Favourites</p>
+      <p className="username">{user.username}'s Favourites</p>
       
       {favourites.length === 0 ? (
         <div className="no-favourites">
