@@ -1,12 +1,21 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { Filter, Search } from "lucide-react";
+import { Filter, Search, ArrowUpDown} from "lucide-react";
 import "../styles/BrowseGames.css";
+
+ const sortOptions = [
+    { value: 'accessibility_desc', label: 'Accessibility (Best)' },
+    { value: 'rating_desc', label: 'General Rating (Best)' },
+    { value: 'price_asc', label: 'Price (Low to High)' },
+    { value: 'price_desc', label: 'Price (High to Low)' },
+    { value: 'date_desc', label: 'Release Date (Newest)' },
+    { value: 'date_asc', label: 'Release Date (Oldest)' },
+  ];
+  const ageRatingOptions = [3, 7, 12, 16, 18];
 
 export default function BrowseGames() {
   const [isFilterActive, setIsFilterActive] = useState(false);
   const [accessibilityOptions, setAccessibilityOptions] = useState([]);
   const [genresOptions, setGenresOptions] = useState([]);
-  const ageRatingOptions = [3, 7, 12, 16, 18];
   const [maxPriceLimit, setMaxPriceLimit] = useState(100);
   const [games, setGames] = useState([]);
   const debounceTimeout = useRef(null);
@@ -15,11 +24,12 @@ export default function BrowseGames() {
   accessibility: [],
   genres: [],
   ageRating: '',
-  price: {min: 0, max: maxPriceLimit}
+  price: {min: 0, max: maxPriceLimit},
+  sortBy: 'price_desc',
 });
 
 
-
+  // Toggle Filter Panel
   const toggleFilter = () => setIsFilterActive((prev) => !prev);
 
   // Handle Seacrch Term Change
@@ -119,6 +129,14 @@ const handlePriceChange = (e) => {
     });
   };
 
+  const handleSortChange = (e) => {
+    const value = e.target.value;
+    setSelectedFilters(prev => ({
+      ...prev,
+      sortBy: value
+    }));
+  };
+
   // Fetch games from API (stable reference)
   const fetchGames = useCallback(async () => {
     try {
@@ -148,6 +166,11 @@ const handlePriceChange = (e) => {
       // Add Age Rating
       if (selectedFilters.ageRating) {
         params.append("age_rating", selectedFilters.ageRating);
+      }
+
+      // Add Sorting
+      if (selectedFilters.sortBy) {
+        params.append("sorting_criteria", selectedFilters.sortBy);
       }
 
       console.log("Fetching URL:", `http://127.0.0.1:8000/api/browse-games/?${params.toString()}`);
@@ -269,6 +292,21 @@ const handlePriceChange = (e) => {
             <Filter />
             <span>Filter</span>
           </button>
+
+            
+          <div className="sort-dropdown-container">
+            <ArrowUpDown className="sort-icon"/>
+            <select 
+              className="sort-dropdown"
+              value={selectedFilters.sortBy}
+              onChange={handleSortChange}
+            >
+              {sortOptions.map(opt => (
+                <option key={opt.value} value={opt.value}>{opt.label}</option>
+              ))}
+            </select>
+          </div>
+          
         </div>
       </section>
 

@@ -39,15 +39,10 @@ export default function Header({
   return (
     <header className="navbar">
       <nav className="navbar-inner">
-
-        <Link className="brand" to="/">
-          <img src={logoSrc} alt={logoAlt} width="32" height="32" />
-          <span className="brand-title">{title}</span>
-        </Link>
-
-        <div className="nav-center">
-          <input type="search" placeholder="Search..." aria-label="Search" />
-        </div>
+          <Link className="brand" to="/">
+            <img src={logoSrc} alt={logoAlt} width="32" height="32" />
+            <span className="brand-title">{title}</span>
+          </Link>
 
         <ul className="nav-links">
           {navigationLinks.map((l, i) => (

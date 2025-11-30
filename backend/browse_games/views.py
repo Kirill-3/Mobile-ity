@@ -15,6 +15,7 @@ class GamesList(APIView):
         min_price = request.GET.get('min_price')
         max_price = request.GET.get('max_price')
         age_rating = request.GET.get('age_rating')
+        sorting_criteria = request.GET.get('sorting_criteria')
 
         qs = Game.objects.all()
 
@@ -47,6 +48,24 @@ class GamesList(APIView):
             qs = qs.filter(price__gte=min_price)
         if max_price:
             qs = qs.filter(price__lte=max_price)
+
+
+        # Sorting Logic
+        if sorting_criteria == 'accessibility_desc':
+            qs = qs.order_by('-accessibility_rating') # General Rating High to Low
+        elif sorting_criteria == 'rating_desc':
+            qs = qs.order_by('-general_rating')       # General Rating High to Low
+        elif sorting_criteria == 'price_asc':
+            qs = qs.order_by('price')                 # Price Low to High
+        elif sorting_criteria == 'price_desc':
+            qs = qs.order_by('-price')                # Price High to Low
+        elif sorting_criteria == 'date_desc':
+            qs = qs.order_by('-release_date')         # Newest first
+        elif sorting_criteria == 'date_asc':
+            qs = qs.order_by('release_date')          # Oldest first
+        else:
+            # Default sort (optional, maybe alphabetical or by ID)
+            qs = qs.order_by('title')
 
         serializer = GameSerializer(qs, many=True)
         data = serializer.data
