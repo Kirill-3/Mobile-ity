@@ -274,7 +274,6 @@ const handlePriceChange = (e) => {
         }
       }
         if (command === "search-games") {
-        console.log("[BrowseGames] Search command received:", text);
         const searchText = text.toLowerCase();
         
         if (genresOptions.length > 0) {
@@ -287,7 +286,6 @@ const handlePriceChange = (e) => {
             );
             
             if (matchedGenre) {
-              console.log("[BrowseGames] Filtering by genre:", matchedGenre.genre_name);
               setSelectedFilters(prev => ({
                 ...prev,
                 genres: [matchedGenre.genre_name],
