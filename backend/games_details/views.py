@@ -1,8 +1,9 @@
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
-from .models import Game
-from .serializers import GameSerializer
+from .models import Game, Review
+from .serializers import GameSerializer, ReviewSerializer
+from backend.browse_games.models import Users
 
 @api_view(['GET'])
 def game_detail(request, pk):
@@ -13,3 +14,38 @@ def game_detail(request, pk):
 
     serializer = GameSerializer(game)
     return Response(serializer.data)
+
+# API to save Review
+@api_view(['POST'])
+def add_review(request, pk):
+    try:
+        user_id = request.data.get('user_id')
+        rating = request.data.get('rating')
+        review_text = request.data.get('review_text')
+
+        # Basic Validation
+        if not all([user_id, rating, review_text]):
+             return Response({"error": "Missing fields"}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Get instances
+        user = Users.objects.get(id=user_id)
+        game = Game.objects.get(id=pk)
+
+        # Create Review
+        review = Review.objects.create(
+            user=user,
+            game=game,
+            rating=rating,
+            review_text=review_text
+        )
+
+        # Return the new review data
+        serializer = ReviewSerializer(review)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+    except Users.DoesNotExist:
+        return Response({"error": "User not found"}, status=status.HTTP_404_NOT_FOUND)
+    except Game.DoesNotExist:
+        return Response({"error": "Game not found"}, status=status.HTTP_404_NOT_FOUND)
+    except Exception as e:
+        return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
