@@ -30,7 +30,6 @@ export default function Speech() {
   const navigate = useNavigate();
   const WAKE_WORD = "hey platform";
   const WAKE_THRESHOLD = 0.7;
-
   const COMMAND_THRESHOLD = 0.6;
   const COMMANDS = {
     "browse games": "/browse-games",
@@ -41,6 +40,7 @@ export default function Speech() {
   };
 
   const GAME_PREFIXES = ["open", "play", "launch", "start"];
+  const SEARCH_PREFIXES = ["search for", "search", "find", "look for", "show me"];
 
   useEffect(() => {
     SpeechRecognition.startListening({
@@ -81,9 +81,7 @@ export default function Speech() {
 
     commandTimeoutRef.current = setTimeout(() => {
       const finalText = transcript.toLowerCase().trim();
-      console.log("[Speech] Processing command:", finalText);
-
-      const gameCommandMatch = GAME_PREFIXES.find(prefix => 
+      console.log("[Speech] Processing command:", finalText);      const gameCommandMatch = GAME_PREFIXES.find(prefix => 
         finalText.startsWith(prefix + " ") || finalText === prefix
       );      if (gameCommandMatch) {
         const gameName = finalText.replace(gameCommandMatch, "").trim();
@@ -97,7 +95,24 @@ export default function Speech() {
           setLastCommandTime(Date.now());
           return;
         }
-      }      const matched = fuzzyFindBestCommand(finalText);
+      }
+
+      const searchCommandMatch = SEARCH_PREFIXES.find(prefix => 
+        finalText.startsWith(prefix + " ") || finalText === prefix
+      );
+      if (searchCommandMatch) {
+        const searchQuery = finalText.replace(searchCommandMatch, "").trim();
+        
+        if (searchQuery) {
+          console.log("[Speech] Search command detected:", searchQuery);
+          window.dispatchEvent(new CustomEvent('voice-command', { 
+            detail: { command: "search-games", text: searchQuery } 
+          }));
+          resetTranscript();
+          setLastCommandTime(Date.now());
+          return;
+        }
+      }const matched = fuzzyFindBestCommand(finalText);
       if (matched) {
         console.log("[Speech] Navigating to:", COMMANDS[matched]);
         navigate(COMMANDS[matched]);

@@ -1,7 +1,7 @@
 import '../styles/header.css'
 import micOn from '../assets/micOn.png'
 import micOnListening from '../assets/micOnListening.png'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { useEffect, useState } from "react";
 
 
@@ -50,7 +50,7 @@ export default function Header({
     window.addEventListener('voice-awake', handler)
     return () => window.removeEventListener('voice-awake', handler)
   }, [])
-  
+
     // 1. Add State to track login
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const location = useLocation();

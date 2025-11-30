@@ -250,9 +250,7 @@ const handlePriceChange = (e) => {
       fetchGames(); 
     }, 300); 
     return () => clearTimeout(debounceTimeout.current);
-  }, [selectedFilters, fetchGames]);
-
-  useEffect(() => {
+  }, [selectedFilters, fetchGames]);  useEffect(() => {
     const handleVoiceCommand = (event) => {
       const { command, text } = event.detail;
       
@@ -275,11 +273,19 @@ const handlePriceChange = (e) => {
           console.log("[BrowseGames] No matching game found for:", text);
         }
       }
+      
+      if (command === "search-games") {
+        console.log("[BrowseGames] Search command received:", text);
+        setSelectedFilters(prev => ({
+          ...prev,
+          searchTerm: text
+        }));
+      }
+    };
+    
     window.addEventListener("voice-command", handleVoiceCommand);
     return () => window.removeEventListener("voice-command", handleVoiceCommand);
   }, [games, navigate]);
-
-  // Render stars for accessibility rating
 
   // Render stars for accessibility rating
   const renderStars = (rating) => {

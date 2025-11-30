@@ -8,18 +8,7 @@ import Favourites from './pages/Favourites.jsx'
 import Account from './pages/Account.jsx'
 import Speech from "./components/speech.jsx"
 import MicPermissionChecker from './components/MicPermissionChecker.jsx'
-
-
-
-import Register from './pages/Register.jsx'
-
-// Pages
-import BrowseGames from './pages/BrowseGames.jsx';
-import Forums from './pages/Forums.jsx';
-import Threads from './pages/Threads.jsx';
 import Thread from './pages/Thread.jsx'; 
-import Favourites from './pages/Favourites.jsx';
-import Account from './pages/Account.jsx';
 import Register from './pages/Register.jsx';
 import GameDetails from './pages/GameDetails.jsx';
 import Profile from './pages/Profile.jsx'
@@ -60,7 +49,7 @@ function App() {
         {/* Other pages */}
         <Route path="/browse-games" element={<BrowseGames />} />
         <Route path="/forums" element={<Forums />} /> {/* Forums list */}
-        <Route path="/forums/:categorySlug" element={<Threads />} /> {/* Threads per category */}
+        <Route path="/forums/:categorySlug" element={<Thread />} /> {/* Threads per category */}
         <Route path="/favourites" element={<Favourites />} />
         <Route path="/account" element={<Account />} />
         <Route path="/register" element={<Register />} />
