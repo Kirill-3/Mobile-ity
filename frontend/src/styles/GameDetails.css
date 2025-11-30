@@ -207,6 +207,43 @@
   margin-top: 10px;
 }
 
+.favorite-button {
+  background-color: #fff;
+  border: 2px solid #e0e0e0;
+  color: #666;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.favorite-button:hover:not(:disabled) {
+  border-color: #ff4081;
+  background-color: #fff5f8;
+  transform: translateY(-2px);
+}
+
+.favorite-button.favorited {
+  background-color: #ff4081;
+  border-color: #ff4081;
+  color: white;
+}
+
+.favorite-button.favorited:hover:not(:disabled) {
+  background-color: #e91e63;
+  border-color: #e91e63;
+}
+
+.favorite-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 /* Reviews Section */
 .reviews-section {
   margin-top: 40px;

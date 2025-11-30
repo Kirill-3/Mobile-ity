@@ -1,0 +1,162 @@
+.favourites-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.favourites-title {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: #333;
+  text-align: center;
+}
+
+.loading, .error {
+  text-align: center;
+  padding: 3rem;
+  font-size: 1.2rem;
+}
+
+.error {
+  color: #d32f2f;
+  background-color: #ffebee;
+  border: 2px solid #ef5350;
+  border-radius: 8px;
+  max-width: 600px;
+  margin: 2rem auto;
+  box-shadow: 0 2px 8px rgba(211, 47, 47, 0.15);
+}
+
+.error p {
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.no-favourites {
+  text-align: center;
+  padding: 3rem;
+}
+
+.no-favourites p {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.browse-button {
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.browse-button:hover {
+  background-color: #1565c0;
+}
+
+.favourites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.favourite-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.favourite-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.favourite-game-icon {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.favourite-content {
+  padding: 1.5rem;
+}
+
+.favourite-game-title {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.favourite-game-genre {
+  color: #666;
+  margin-bottom: 0.5rem;
+  font-style: italic;
+}
+
+.favourite-rating {
+  color: #f57c00;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.favourite-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.view-button, .remove-button {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.view-button {
+  background-color: #1976d2;
+  color: white;
+}
+
+.view-button:hover {
+  background-color: #1565c0;
+}
+
+.remove-button {
+  background-color: #f44336;
+  color: white;
+}
+
+.remove-button:hover {
+  background-color: #d32f2f;
+}
+
+@media (max-width: 768px) {
+  .favourites-container {
+    padding: 1rem;
+  }
+  .favourites-title {
+    font-size: 2rem;
+  }
+
+  .favourites-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.username {
+  font-size: 1.5rem;
+  color: #111111;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}

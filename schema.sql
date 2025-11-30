@@ -41,9 +41,10 @@ CREATE TABLE IF NOT EXISTS games ( -- Stores all game information
 );
 
 CREATE TABLE IF NOT EXISTS favourited_games ( -- Joins each user to their favourited games
-    user_id INT,
-    game_id INT,
-    PRIMARY KEY (user_id, game_id), -- Composite PK
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    game_id INT NOT NULL,
+    UNIQUE KEY unique_user_game (user_id, game_id),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE
 );
@@ -67,6 +68,38 @@ CREATE TABLE IF NOT EXISTS reviews ( -- Stores all reviews for games
     FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE ON UPDATE CASCADE
 );
 
+
+CREATE TABLE IF NOT EXISTS forum_categories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    slug VARCHAR(100) NOT NULL UNIQUE,
+    description TEXT
+);
+
+CREATE TABLE IF NOT EXISTS forum_threads (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    category_id INT NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    slug VARCHAR(255) NOT NULL UNIQUE,
+    created_by INT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    last_post_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (category_id) REFERENCES forum_categories(id) ON DELETE CASCADE,
+    FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE CASCADE
+);
+
+
+CREATE TABLE IF NOT EXISTS forum_posts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    thread_id INT NOT NULL,
+    posted_by INT NOT NULL,
+    content TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME,
+    FOREIGN KEY (thread_id) REFERENCES forum_threads(id) ON DELETE CASCADE,
+    FOREIGN KEY (posted_by) REFERENCES users(id) ON DELETE CASCADE
+);
 
 
 CREATE VIEW view_game_accessibility_option AS
@@ -131,6 +164,16 @@ BEGIN
         END
     WHERE id = OLD.game_id;
 END//
+
+CREATE TRIGGER update_last_post
+AFTER INSERT ON forum_posts
+FOR EACH ROW
+BEGIN
+    UPDATE forum_threads
+    SET last_post_at = NEW.created_at
+    WHERE id = NEW.thread_id;
+END//
+
 
 DELIMITER ;
 

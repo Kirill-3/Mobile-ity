@@ -1,3 +1,6 @@
+"""
+API views for game details endpoints.
+"""
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
@@ -7,6 +10,18 @@ from backend.browse_games.models import Users
 
 @api_view(['GET'])
 def game_detail(request, pk):
+    """
+    Retrieves detailed information for a specific game.
+    
+    Args:
+        request: HTTP request object.
+        pk (int): Primary key of the game to retrieve.
+        
+    Returns:
+        Response: JSON response containing game details or error message.
+        - 200: Game found and returned successfully.
+        - 404: Game not found.
+    """
     try:
         game = Game.objects.prefetch_related('accessibility_options').get(pk=pk)
     except Game.DoesNotExist:

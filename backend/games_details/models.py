@@ -1,7 +1,17 @@
+"""
+Models for game details, including games, genres, and accessibility options.
+"""
 from django.db import models
 from backend.browse_games.models import Users
 
 class AccessibilityOption(models.Model):
+    """
+    Represents an accessibility feature that can be associated with games.
+    
+    Attributes:
+        accessibility_id (int): Primary key for the accessibility option.
+        accessibility_name (str): Name of the accessibility feature (max 100 chars).
+    """
     accessibility_id = models.AutoField(primary_key=True)
     accessibility_name = models.CharField(max_length=100, unique=True)
     
@@ -13,6 +23,13 @@ class AccessibilityOption(models.Model):
         return self.accessibility_name
 
 class Genre(models.Model):
+    """
+    Represents a game genre category.
+    
+    Attributes:
+        genre_id (int): Primary key for the genre.
+        genre_name (str): Name of the genre (max 50 chars).
+    """
     genre_id = models.AutoField(primary_key=True)
     genre_name = models.CharField(max_length=50, unique=True)
     
@@ -24,6 +41,26 @@ class Genre(models.Model):
         return self.genre_name
 
 class Game(models.Model):
+    """
+    Represents a game with all its details and metadata.
+    
+    Attributes:
+        id (int): Primary key for the game.
+        title (str): Game title (max 200 chars).
+        genre (Genre): Foreign key to Genre model.
+        description (str): Full text description of the game.
+        icon_url (str): URL to the game's icon/cover image.
+        trailer_url (str): URL to the game's trailer video.
+        release_date (date): Date the game was released.
+        developer (str): Name of the game developer.
+        price (Decimal): Price of the game (6 digits, 2 decimal places).
+        age_rating (int): Age rating for the game.
+        general_rating (Decimal): Average user rating (0.0-5.0).
+        review_count (int): Total number of reviews.
+        accessibility_rating (int): Accessibility rating (0-5).
+        game_url (str): URL to purchase/download the game.
+        accessibility_options (ManyToMany): Related accessibility features.
+    """
     id = models.AutoField(primary_key=True)
     title = models.CharField(max_length=200)
     
@@ -62,6 +99,13 @@ class Game(models.Model):
 
 
 class GameAccessibilityOption(models.Model):
+    """
+    Junction table linking games to their accessibility options.
+    
+    Attributes:
+        game (Game): Foreign key to Game model.
+        accessibility_option (AccessibilityOption): Foreign key to AccessibilityOption model.
+    """
     game = models.ForeignKey(Game, on_delete=models.CASCADE, db_column='game_id')
     accessibility_option = models.ForeignKey(AccessibilityOption, on_delete=models.CASCADE, db_column='accessibility_id')
     
