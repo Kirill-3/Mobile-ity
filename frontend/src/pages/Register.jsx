@@ -4,11 +4,21 @@ import "../styles/Register.css";
 export default function Register() {
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
+
   const [password, setPassword] = useState("");
   const [rePassword, setRePassword] = useState("");
 
+  const [showPassword, setShowPassword] = useState(false);
+  const [showRePassword, setShowRePassword] = useState(false);
+
   const [message, setMessage] = useState("");
-  const [messageType, setMessageType] = useState(""); // "success" or "error"
+  const [messageType, setMessageType] = useState("");
+
+  const triggerError = (msg) => {
+    setMessageType("error");
+    setMessage(msg);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -17,16 +27,14 @@ export default function Register() {
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 
     if (!passwordRegex.test(password)) {
-      setMessageType("error");
-      setMessage(
+      triggerError(
         "Password must be 8+ characters and include upper/lower case, number, and symbol."
       );
       return;
     }
 
     if (password !== rePassword) {
-      setMessageType("error");
-      setMessage("Passwords do not match!");
+      triggerError("Passwords do not match!");
       return;
     }
 
@@ -54,25 +62,20 @@ export default function Register() {
           window.location.href = "/account";
         }, 1000);
       } else {
-        setMessageType("error");
-        setMessage(data.error || "Registration failed.");
+        triggerError(data.error || "Registration failed.");
       }
     } catch (err) {
-      setMessageType("error");
-      setMessage("An error occurred: " + err.message);
+      triggerError("An error occurred: " + err.message);
     }
   };
 
   return (
     <div className="center-page">
       <div className="form-wrapper">
-
         {message && (
           <div
             className={
-              messageType === "success"
-                ? "success-banner"
-                : "error-banner"
+              messageType === "success" ? "success-banner" : "error-banner"
             }
           >
             {message}
@@ -82,37 +85,89 @@ export default function Register() {
         <form onSubmit={handleSubmit} className="register-form">
           <h2>Register</h2>
 
-          <label>Email Address</label>
+          <label htmlFor="email">Email Address</label>
           <input
+            id = 'email'
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
 
-          <label>Username</label>
+          <label htmlFor="username">Username</label>
           <input
-            type="text"
+            id = 'username'
+            type="username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             required
           />
 
-          <label>Password</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+          <label htmlFor="password">Password</label>
+          <div style={{ position: "relative" }}>
+            <input
+              id = 'password'
+              type={showPassword ? "text" : "password"}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              style={{
+                padding: "10px 40px 10px 10px",
+                width: "100%",
+              }}
+            />
 
-          <label>Re-enter Password</label>
-          <input
-            type="password"
-            value={rePassword}
-            onChange={(e) => setRePassword(e.target.value)}
-            required
-          />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              style={{
+                position: "absolute",
+                right: 5,
+                top: "36%",
+                transform: "translateY(-50%)",
+                background: "none",
+                border: "none",
+                cursor: "pointer",
+                color: "#000000",
+                fontWeight: 600,
+              }}
+            >
+              {showPassword ? "Hide" : "Show"}
+            </button>
+          </div>
+
+          <label htmlFor="repassword">Re-enter Password</label>
+          <div style={{ position: "relative" }}>
+            <input
+              id = 'repassword'
+              type={showRePassword ? "text" : "password"}
+              value={rePassword}
+              onChange={(e) => setRePassword(e.target.value)}
+              required
+              style={{
+                padding: "10px 40px 10px 10px",
+                width: "100%",
+              }}
+            />
+
+            <button
+              type="button"
+              onClick={() => setShowRePassword(!showRePassword)}
+              style={{
+                position: "absolute",
+                right: 5,
+                top: "36%",
+                transform: "translateY(-50%)",
+                background: "none",
+                border: "none",
+                cursor: "pointer",
+                color: "#000000",
+                fontWeight: 600,
+              }}
+            >
+              {showRePassword ? "Hide" : "Show"}
+            </button>
+          </div>
 
           <button type="submit">Create!</button>
 
