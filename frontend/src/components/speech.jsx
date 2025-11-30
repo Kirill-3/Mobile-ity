@@ -28,7 +28,7 @@ export default function Speech() {
   const commandTimeoutRef = useRef(null);
   const { transcript, resetTranscript } = useSpeechRecognition();
   const navigate = useNavigate();
-  const WAKE_WORD = "hey platform";
+  const WAKE_WORD = "hey platform";    
   const WAKE_THRESHOLD = 0.7;
   const COMMAND_THRESHOLD = 0.6;
   const COMMANDS = {
@@ -36,7 +36,9 @@ export default function Speech() {
     "forums": "/forums",
     "favourites": "/favourites",
     "account": "/account",
-    "home": "/"
+    "home": "/",
+    "back": "back",
+    "go back": "back"
   };
 
   const GAME_PREFIXES = ["open", "play", "launch", "start"];
@@ -112,10 +114,16 @@ export default function Speech() {
           setLastCommandTime(Date.now());
           return;
         }
-      }const matched = fuzzyFindBestCommand(finalText);
+      }      
+      const matched = fuzzyFindBestCommand(finalText);
       if (matched) {
-        console.log("[Speech] Navigating to:", COMMANDS[matched]);
-        navigate(COMMANDS[matched]);
+        if (COMMANDS[matched] === "back") {
+          console.log("[Speech] Navigating back");
+          navigate(-1);
+        } else {
+          console.log("[Speech] Navigating to:", COMMANDS[matched]);
+          navigate(COMMANDS[matched]);
+        }
         resetTranscript();
         setLastCommandTime(Date.now()); 
         return;
