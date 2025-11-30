@@ -276,16 +276,40 @@ const handlePriceChange = (e) => {
       
       if (command === "search-games") {
         console.log("[BrowseGames] Search command received:", text);
+        const searchText = text.toLowerCase();
+        
+        if (genresOptions.length > 0) {
+          const genreNames = genresOptions.map(g => g.genre_name.toLowerCase());
+          const { bestMatch } = stringSimilarity.findBestMatch(searchText, genreNames);
+          
+          if (bestMatch.rating >= 0.6) {
+            const matchedGenre = genresOptions.find(
+              g => g.genre_name.toLowerCase() === bestMatch.target
+            );
+            
+            if (matchedGenre) {
+              console.log("[BrowseGames] Filtering by genre:", matchedGenre.genre_name);
+              setSelectedFilters(prev => ({
+                ...prev,
+                genres: [matchedGenre.genre_name],
+                searchTerm: ''
+              }));
+              return;
+            }
+          }
+        }
+        
         setSelectedFilters(prev => ({
           ...prev,
-          searchTerm: text
+          searchTerm: text,
+          genres: []
         }));
       }
     };
     
     window.addEventListener("voice-command", handleVoiceCommand);
     return () => window.removeEventListener("voice-command", handleVoiceCommand);
-  }, [games, navigate]);
+  }, [games, navigate, genresOptions]);
 
   // Render stars for accessibility rating
   const renderStars = (rating) => {
