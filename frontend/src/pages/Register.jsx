@@ -10,6 +10,13 @@ export default function Register() {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState(""); // "success" or "error"
 
+  // Scroll + show error
+  const triggerError = (msg) => {
+    setMessageType("error");
+    setMessage(msg);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -17,16 +24,14 @@ export default function Register() {
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 
     if (!passwordRegex.test(password)) {
-      setMessageType("error");
-      setMessage(
+      triggerError(
         "Password must be 8+ characters and include upper/lower case, number, and symbol."
       );
       return;
     }
 
     if (password !== rePassword) {
-      setMessageType("error");
-      setMessage("Passwords do not match!");
+      triggerError("Passwords do not match!");
       return;
     }
 
@@ -54,12 +59,10 @@ export default function Register() {
           window.location.href = "/account";
         }, 1000);
       } else {
-        setMessageType("error");
-        setMessage(data.error || "Registration failed.");
+        triggerError(data.error || "Registration failed.");
       }
     } catch (err) {
-      setMessageType("error");
-      setMessage("An error occurred: " + err.message);
+      triggerError("An error occurred: " + err.message);
     }
   };
 

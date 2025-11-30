@@ -7,7 +7,14 @@ export default function Account() {
   const [loading, setLoading] = useState(false);
 
   const [message, setMessage] = useState("");
-  const [messageType, setMessageType] = useState(""); 
+  const [messageType, setMessageType] = useState(""); // "success" or "error"
+
+  // Scroll to top and show error message
+  const triggerError = (msg) => {
+    setMessageType("error");
+    setMessage(msg);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -17,7 +24,7 @@ export default function Account() {
     try {
       const response = await fetch("http://127.0.0.1:8000/api/login/", {
         method: "POST",
-        headers: { "Content-Type": "application/json"},
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
         credentials: "include",
       });
@@ -32,28 +39,36 @@ export default function Account() {
         setMessageType("success");
         setMessage("Login successful!");
 
-        localStorage.setItem("user", JSON.stringify(data)); 
-        window.location.href = "/profile"; // redirect
+        // Store user data
+        localStorage.setItem("user", JSON.stringify(data));
+
+        // Redirect
+        window.location.href = "/profile";
 
         setTimeout(() => {
           window.location.href = "/browse-games";
         }, 1000);
       } else {
-        setMessageType("error");
-        setMessage(data.error || "Incorrect email or password.");
+        triggerError(data.error || "Incorrect email or password.");
       }
     } catch (err) {
-      setMessageType("error");
-      setMessage("Network error. Please try again.");
+      triggerError("Network error. Please try again.");
     }
 
     setLoading(false);
   };
 
   return (
-    <div className="center-page" style={{ flexDirection: "column", alignItems: "center" }}>
+    <div
+      className="center-page"
+      style={{ flexDirection: "column", alignItems: "center" }}
+    >
       {message && (
-        <div className={`alert ${messageType === "success" ? "alert-success" : "alert-error"}`}>
+        <div
+          className={`alert ${
+            messageType === "success" ? "alert-success" : "alert-error"
+          }`}
+        >
           {message}
         </div>
       )}
@@ -75,24 +90,44 @@ export default function Account() {
       >
         <h2 style={{ marginBottom: 10, textAlign: "center" }}>Sign In</h2>
 
-        <label htmlFor="email" style={{ textAlign: "left", fontWeight: 500 }}>Email Address</label>
+        <label
+          htmlFor="email"
+          style={{ textAlign: "left", fontWeight: 500 }}
+        >
+          Email Address
+        </label>
         <input
           id="email"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
-          style={{ padding: 10, borderRadius: 6, border: "1px solid #ccc", fontSize: 16 }}
+          style={{
+            padding: 10,
+            borderRadius: 6,
+            border: "1px solid #ccc",
+            fontSize: 16,
+          }}
         />
 
-        <label htmlFor="password" style={{ textAlign: "left", fontWeight: 500 }}>Password</label>
+        <label
+          htmlFor="password"
+          style={{ textAlign: "left", fontWeight: 500 }}
+        >
+          Password
+        </label>
         <input
           id="password"
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
-          style={{ padding: 10, borderRadius: 6, border: "1px solid #ccc", fontSize: 16 }}
+          style={{
+            padding: 10,
+            borderRadius: 6,
+            border: "1px solid #ccc",
+            fontSize: 16,
+          }}
         />
 
         <button
@@ -115,7 +150,13 @@ export default function Account() {
         </button>
 
         <div style={{ marginTop: 16, textAlign: "center", fontSize: 15 }}>
-          <span style={{ color: "#d32f2f", cursor: "pointer", textDecoration: "underline" }}>
+          <span
+            style={{
+              color: "#d32f2f",
+              cursor: "pointer",
+              textDecoration: "underline",
+            }}
+          >
             Forgot password?
           </span>
         </div>
@@ -123,7 +164,11 @@ export default function Account() {
         <div style={{ marginTop: 16, textAlign: "center", fontSize: 15 }}>
           Don't have an account?{" "}
           <span
-            style={{ color: "#1976d2", cursor: "pointer", textDecoration: "underline" }}
+            style={{
+              color: "#1976d2",
+              cursor: "pointer",
+              textDecoration: "underline",
+            }}
             onClick={() => (window.location.href = "/register")}
           >
             Register now!
