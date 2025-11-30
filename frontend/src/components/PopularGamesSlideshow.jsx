@@ -3,25 +3,23 @@ import { Slide } from 'react-slideshow-image';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import 'react-slideshow-image/dist/styles.css';
-import './PopularGamesSlideshow.css';
+import '../styles/PopularGamesSlideshow.css';
 
 const PopularGamesSlideshow = () => {
   const [slides, setSlides] = useState([]);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    // Fetch from Django API
-    axios.get('http://127.0.0.1:8000/api/popular-games/')
+const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
+
+useEffect(() => {
+    // Use the dynamic variable for HTTPS
+    axios.get(`${API_URL}/api/popular-games/`) 
       .then(res => {
-        // Map API data to { id, url, caption } objects
        const slideData = res.data.map(game => ({
-         id: game.id ?? game.pk ?? game['id'],
-         url: (game.icon_url && game.icon_url.startsWith('http')) ? game.icon_url : `http://127.0.0.1:8000${game.icon_url || ''}`,
-         caption: game.title || game.name || ''
+        // Ensure image URLs are also secure
+        url: `${API_URL}${game.icon_url}`, 
+        caption: game.title
        }));
-
-        console.log('[PopularGamesSlideshow] fetched slides:', slideData);
-
         setSlides(slideData);
       })
       .catch(err => console.error(err));

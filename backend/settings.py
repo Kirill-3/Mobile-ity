@@ -41,7 +41,9 @@ INSTALLED_APPS = [
     'corsheaders',
     'backend.games_details',
     'backend.api',
-    'backend.browse_games'
+    'backend.browse_games',
+    'backend.favourites',
+    'backend.forums',
 ]
 
 MIDDLEWARE = [
@@ -108,7 +110,6 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
@@ -135,6 +136,36 @@ GAME_DATA_ROOT = GAME_DATA_DIR
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+CORS_ALLOW_ALL_ORIGINS = True
+
+# Ensure we are not in Debug mode when in production
+if not DEBUG:
+    # 1. Redirect all non-HTTPS requests to HTTPS
+    SECURE_SSL_REDIRECT = True
+    
+    # 2. Avoid using cookies via HTTP
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    
+    # 3. HTTP Strict Transport Security (HSTS)
+    SECURE_HSTS_SECONDS = 31536000  # 1 year
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+
+    # 4. X-Content-Type-Options: nosniff
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+
+# Make sessions expire when the browser closes
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+
+SESSION_COOKIE_AGE = 1209600  # 2 weeks 
+
+# CSRF cookie (correct names/flags)
+CSRF_COOKIE_NAME = "csrftoken"
+CSRF_COOKIE_HTTPONLY = False
+CSRF_COOKIE_SAMESITE = "Lax"
+
+
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",  
@@ -144,3 +175,5 @@ CORS_TRUSTED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",  
 ]
+
+CORS_ALLOW_CREDENTIALS = True
