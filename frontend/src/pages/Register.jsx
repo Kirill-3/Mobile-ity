@@ -85,25 +85,28 @@ export default function Register() {
         <form onSubmit={handleSubmit} className="register-form">
           <h2>Register</h2>
 
-          <label>Email Address</label>
+          <label htmlFor="email">Email Address</label>
           <input
+            id = 'email'
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
 
-          <label>Username</label>
+          <label htmlFor="username">Username</label>
           <input
-            type="text"
+            id = 'username'
+            type="username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             required
           />
 
-          <label>Password</label>
+          <label htmlFor="password">Password</label>
           <div style={{ position: "relative" }}>
             <input
+              id = 'password'
               type={showPassword ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -125,7 +128,7 @@ export default function Register() {
                 background: "none",
                 border: "none",
                 cursor: "pointer",
-                color: "#1976d2",
+                color: "#000000",
                 fontWeight: 600,
               }}
             >
@@ -133,9 +136,10 @@ export default function Register() {
             </button>
           </div>
 
-          <label>Re-enter Password</label>
+          <label htmlFor="repassword">Re-enter Password</label>
           <div style={{ position: "relative" }}>
             <input
+              id = 'repassword'
               type={showRePassword ? "text" : "password"}
               value={rePassword}
               onChange={(e) => setRePassword(e.target.value)}
@@ -157,7 +161,7 @@ export default function Register() {
                 background: "none",
                 border: "none",
                 cursor: "pointer",
-                color: "#1976d2",
+                color: "#000000",
                 fontWeight: 600,
               }}
             >

@@ -8,7 +8,7 @@ export default function Account() {
 
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
-  const [messageType, setMessageType] = useState(""); // "success" or "error"
+  const [messageType, setMessageType] = useState(""); 
 
   const triggerError = (msg) => {
     setMessageType("error");
@@ -100,7 +100,6 @@ export default function Account() {
             borderRadius: 6,
             border: "1px solid #ccc",
             fontSize: 16,
-            fontFamily: "Arial, sans-serif", // consistent font
           }}
         />
 
@@ -131,12 +130,13 @@ export default function Account() {
               position: "absolute",
               right: 10,
               top: "60%",
-              transform: "translateY(-50%)", // perfectly centered
+              transform: "translateY(-50%)", 
               background: "none",
               border: "none",
               cursor: "pointer",
-              color: "#1976d2",
+              color: "#000000",
               fontWeight: 600,
+              fontSize: 16,
             }}
           >
             {showPassword ? "Hide" : "Show"}

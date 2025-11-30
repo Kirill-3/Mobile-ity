@@ -154,11 +154,7 @@ if not DEBUG:
 
     # 4. X-Content-Type-Options: nosniff
     SECURE_CONTENT_TYPE_NOSNIFF = True
-
-# Make sessions expire when the browser closes
-SESSION_EXPIRE_AT_BROWSER_CLOSE = True
-
-SESSION_COOKIE_AGE = 1209600  # 2 weeks 
+ 
 
 # CSRF cookie (correct names/flags)
 CSRF_COOKIE_NAME = "csrftoken"
