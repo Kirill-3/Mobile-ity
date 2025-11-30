@@ -4,25 +4,198 @@ import "../styles/BrowseGames.css";
 
 export default function BrowseGames() {
   const [isFilterActive, setIsFilterActive] = useState(false);
+  const [accessibilityOptions, setAccessibilityOptions] = useState([]);
+  const [genresOptions, setGenresOptions] = useState([]);
+  const ageRatingOptions = [3, 7, 12, 16, 18];
+  const [maxPriceLimit, setMaxPriceLimit] = useState(100);
   const [games, setGames] = useState([]);
-  const [searchTerm, setSearchTerm] = useState("");
   const debounceTimeout = useRef(null);
+  const [selectedFilters, setSelectedFilters] = useState({
+  searchTerm: '',
+  accessibility: [],
+  genres: [],
+  ageRating: '',
+  price: {min: 0, max: maxPriceLimit}
+});
+
+
 
   const toggleFilter = () => setIsFilterActive((prev) => !prev);
 
+  // Handle Seacrch Term Change
+  const handleSearchChange = (e) => {
+  const val = e.target.value;
+  setSelectedFilters(prev => ({
+    ...prev,
+    searchTerm: val
+  }));
+};
+
+  // Handle accessibility filter changes
+  const handleAccessibilityChange = (optionName) => {
+  setSelectedFilters(prev => {
+    const currentList = prev.accessibility;
+    
+    if (currentList.includes(optionName)) {
+      // If already there, remove it
+      return { 
+        ...prev, 
+        accessibility: currentList.filter(item => item !== optionName) 
+      };
+    } else {
+      // If not there, add it
+      return { 
+        ...prev, 
+        accessibility: [...currentList, optionName] 
+      };
+    }
+  });
+  };
+
+  // Handle genre filter changes
+  const handleGenreChange = (genreName) => {
+  setSelectedFilters(prev => {
+    const currentList = prev.genres;
+    
+    if (currentList.includes(genreName)) {
+      // If already checked, remove it.
+      return { 
+        ...prev, 
+        genres: currentList.filter(item => item !== genreName) 
+      };
+    } else {
+      // It's empty? Add it.
+      return { 
+        ...prev, 
+        genres: [...currentList, genreName]
+      };
+    }
+  });
+};
+
+// Handle age rating filter changes
+const handleAgeRatingChange = (optionName) => {
+  setSelectedFilters(prev => {
+    // If the user clicks the one that is ALREADY selected, clear it (deselect)
+    if (prev.ageRating === optionName) {
+      return { ...prev, ageRating: '' }; 
+    } 
+    // Otherwise, set it to the new value
+    else {
+      return { ...prev, ageRating: optionName };
+    }
+  });
+};
+
+const handlePriceChange = (e) => {
+    const { name, value } = e.target;
+    
+    // Convert input to number (default to 0 if empty)
+    let val = value === "" ? 0 : parseInt(value);
+
+    // 1. Prevent negative numbers
+    if (val < 0) val = 0;
+
+    // 2. Prevent going above the Global DB Limit
+    if (val > maxPriceLimit) val = maxPriceLimit;
+
+    setSelectedFilters(prev => {
+      const newPrice = { ...prev.price };
+
+      if (name === "min") {
+        // If user sets Min higher than current Max, push Max up
+        newPrice.min = val;
+        if (val > prev.price.max) {
+             newPrice.max = val; 
+        }
+      } else {
+        // If user sets Max lower than current Min, push Min down
+        newPrice.max = val;
+        if (val < prev.price.min) {
+             newPrice.min = val;
+        }
+      }
+      return { ...prev, price: newPrice };
+    });
+  };
+
   // Fetch games from API (stable reference)
-  const fetchGames = useCallback(async (query = "") => {
+  const fetchGames = useCallback(async () => {
     try {
-      const url = query
-        ? `http://127.0.0.1:8000/api/browse-games/?search=${encodeURIComponent(
-            query
-          )}`
-        : "http://127.0.0.1:8000/api/browse-games/";
-      const res = await fetch(url);
+      const params = new URLSearchParams();
+
+      // Add Search Text
+      if (selectedFilters.searchTerm) {
+        params.append("search", selectedFilters.searchTerm);
+      }
+
+      // Add Price Range
+      params.append("min_price", selectedFilters.price.min);
+      params.append("max_price", selectedFilters.price.max);
+
+      // Add Accessibility Options
+      // Turns the array ["Blindness", "Motor"] into "&accessibility=Blindness&accessibility=Motor"
+      selectedFilters.accessibility.forEach(option => {
+        params.append("accessibility", option);
+      });
+
+      // Add Genres
+      // Same array format as accessibility options
+      selectedFilters.genres.forEach(genre => {
+        params.append("genre", genre);
+      });
+
+      // Add Age Rating
+      if (selectedFilters.ageRating) {
+        params.append("age_rating", selectedFilters.ageRating);
+      }
+
+      console.log("Fetching URL:", `http://127.0.0.1:8000/api/browse-games/?${params.toString()}`);
+
+      const res = await fetch(`http://127.0.0.1:8000/api/browse-games/?${params.toString()}`);
       const data = await res.json();
       setGames(data);
     } catch (err) {
       console.error("Error fetching games:", err);
+    }
+  }, [selectedFilters]); // Reruns when filters change
+
+  // Fetch accessibility options from API
+  const fetchAccessibilityOptions = useCallback(async () => {
+    try {
+      const res = await fetch("http://127.0.0.1:8000/api/browse-games/accessibility-options/");
+      const data = await res.json();
+      setAccessibilityOptions(data);
+    } catch (err) {
+      console.error("Error fetching accessibility options:", err);
+    }
+  }, []);
+
+  // Fetch genres options from API
+  const fetchGenresOptions = useCallback(async () => {
+    try {
+      const res = await fetch("http://127.0.0.1:8000/api/browse-games/genres/");
+      const data = await res.json();
+      setGenresOptions(data);
+    } catch (err) {
+      console.error("Error fetching genres options:", err);
+    }
+  }, []);
+
+  // Fetch max price limit from API
+  const fetchMaxPrice = useCallback(async () => {
+    try {
+      const res = await fetch("http://127.0.0.1:8000/api/browse-games/max-price/");
+      const data = await res.json();
+      const globalMax = Math.ceil(data.max_price || 999);
+      setMaxPriceLimit(globalMax);
+
+      setSelectedFilters(prev => ({
+        ...prev,
+        price: { ...prev.price, max: globalMax }
+      }));
+    } catch (err) {
+      console.error("Error fetching max price:", err);
     }
   }, []);
 
@@ -39,16 +212,19 @@ export default function BrowseGames() {
 
   // Initial fetch on mount
   useEffect(() => {
-    fetchGames();
-  }, [fetchGames]);
+    fetchAccessibilityOptions();
+    fetchGenresOptions();
+    fetchMaxPrice();
+  }, [fetchAccessibilityOptions, fetchGenresOptions, fetchMaxPrice]);
 
-  // Fetch whenever searchTerm changes
+  // Fetch games whenever filters change
   useEffect(() => {
-    debounceFetch(searchTerm);
-    return () => {
-      if (debounceTimeout.current) clearTimeout(debounceTimeout.current);
-    };
-  }, [searchTerm, debounceFetch]);
+    if (debounceTimeout.current) clearTimeout(debounceTimeout.current);
+    debounceTimeout.current = setTimeout(() => {
+      fetchGames(); 
+    }, 300); 
+    return () => clearTimeout(debounceTimeout.current);
+  }, [selectedFilters, fetchGames])
 
   // Render stars for accessibility rating
   const renderStars = (rating) => {
@@ -63,6 +239,8 @@ export default function BrowseGames() {
     return stars;
   };
 
+ 
+
   return (
     <div className="app top-layout">
       <section className="browse-games-header">
@@ -75,8 +253,8 @@ export default function BrowseGames() {
               type="text"
               placeholder="Search by title or genre..."
               className="search-input"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              value={selectedFilters.searchTerm}
+              onChange={handleSearchChange}
             />
           </div>
 
@@ -93,6 +271,116 @@ export default function BrowseGames() {
           </button>
         </div>
       </section>
+
+      {isFilterActive && (
+      <div className='filter-panel-container'>
+        <form>
+          <div className="filter-group">
+            
+            {/* Accessibility Options */}
+            <label className="filter-label">Accessibility Needs:</label>
+            <div className="accessibility-checkbox-container">
+              {accessibilityOptions.map((option) => {
+                const isSelected = selectedFilters.accessibility.includes(option.accessibility_name);
+                return (
+                  <label 
+                    key={option.id} 
+                    className={`checkbox-item ${isSelected ? 'selected' : ''}`}
+                  >
+                    <input
+                      type="checkbox"
+                      value={option.accessibility_name}
+                      checked={isSelected}
+                      onChange={() => handleAccessibilityChange(option.accessibility_name)}
+                    />
+                    <span className="checkbox-text">{option.accessibility_name}</span>
+                  </label>
+                );
+              })}
+            </div>
+
+            {/* Genre Options */}
+            <label className="filter-label">Genres:</label>
+            <div className="genres-checkbox-container">
+              {genresOptions.map((option) => {
+                const isSelected = selectedFilters.genres.includes(option.genre_name);
+                return (
+                  <label 
+                    key={option.id} 
+                    className={`checkbox-item ${isSelected ? 'selected' : ''}`}
+                  >
+                    <input
+                      type="checkbox"
+                      value={option.genre_name}
+                      checked={isSelected}
+                      onChange={() => handleGenreChange(option.genre_name)}
+                    />
+                    <span className="checkbox-text">{option.genre_name}</span>
+                  </label>
+                );
+              })}
+            </div>
+
+            {/* Age Rating Options */}
+            <label className="filter-label">Age Rating:</label>
+            <div className="age-checkbox-container">
+              {ageRatingOptions.map((rating) => {
+                const isSelected = selectedFilters.ageRating === rating;
+                return (
+                  <label 
+                    key={rating} 
+                    className={`checkbox-item ${isSelected ? 'selected' : ''}`}
+                  >
+                    <input
+                      type="radio"
+                      name="ageRating"
+                      value={rating}
+                      checked={isSelected}
+                      onChange={() => handleAgeRatingChange(rating)}
+                    />
+                    <span className="checkbox-text">PEGI {rating}+</span>
+                  </label>
+                );
+              })}
+            </div>
+
+            {/* Price Inputs */}
+            <div className="filter-group price-filter-group">
+              <label className="filter-label">Price Range (£)</label>
+              <div className="price-inputs-row">
+                <div className="price-field">
+                  <label className="price-label-small">Min</label>
+                  <input
+                    type="number"
+                    name="min"
+                    value={selectedFilters.price.min}
+                    onChange={handlePriceChange}
+                    className="price-input"
+                    min="0"
+                    max={maxPriceLimit}
+                    placeholder="0"
+                  />
+                </div>
+                <span className="price-separator">—</span>
+                <div className="price-field">
+                  <label className="price-label-small">Max</label>
+                  <input
+                    type="number"
+                    name="max"
+                    value={selectedFilters.price.max}
+                    onChange={handlePriceChange}
+                    className="price-input"
+                    min="0"
+                    max={maxPriceLimit}
+                    placeholder={maxPriceLimit}
+                  />
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+      )}
 
       <section className="games-grid">
         {games.length === 0 ? (
