@@ -30,7 +30,9 @@ export default function GameDetails() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
   const [showLoginModal, setShowLoginModal] = useState(false);
-  const user = JSON.parse(localStorage.getItem("user"))?.user; // Check login
+  const user = JSON.parse(localStorage.getItem("user"))?.user; // Check if login
+  const formatRating = (val) => {const num = parseFloat(val);
+    return isNaN(num) ? 'N/A' : num.toFixed(2);};
 
   // Check for logged in user on mount
   useEffect(() => {
@@ -160,7 +162,7 @@ export default function GameDetails() {
           {game.accessibility_rating ? (
             <>
               {renderStars(game.accessibility_rating)}
-              <span> {game.accessibility_rating}/5 ({game.review_count || 0} reviews)</span>
+              <span> {formatRating(game.accessibility_rating)}/5 ({game.review_count || 0} reviews)</span>
             </>
           ) : (
             'N/A'
@@ -232,7 +234,7 @@ export default function GameDetails() {
             {game.accessibility_rating ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <p style={{ fontWeight: 'bold', fontSize: '1.2rem', margin: 0 }}>
-                  Overall Accessibility Rating: {game.accessibility_rating}/5
+                  Overall Accessibility Rating: {formatRating(game.accessibility_rating)}/5
                 </p>
                 <div className="stars-wrapper">
                     {renderStars(parseFloat(game.accessibility_rating))}
@@ -290,7 +292,9 @@ export default function GameDetails() {
         {/* --- REVIEWS LIST --- */}
         {game.reviews && game.reviews.length > 0 ? (
           <div className="reviews-list">
-            {game.reviews.map((review) => (
+            {[...game.reviews]
+              .sort((a, b) => new Date(b.review_date) - new Date(a.review_date))
+              .map((review) => (
               <div key={review.review_id} className="review-card">
                 
                 <div className="review-header">

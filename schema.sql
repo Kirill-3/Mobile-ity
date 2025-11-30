@@ -33,9 +33,8 @@ CREATE TABLE IF NOT EXISTS games ( -- Stores all game information
     developer VARCHAR(50),
     price DECIMAL(6, 2) UNSIGNED NOT NULL DEFAULT 0.00,
     age_rating TINYINT NOT NULL CHECK (age_rating IN (3, 7, 12, 16, 18)),
-    general_rating DECIMAL(2, 1) DEFAULT 0 CHECK (general_rating >=0 AND general_rating <=5), -- average rating from all reviews (0.0 to 5.0)
+    accessibility_rating DECIMAL(3, 2) DEFAULT 0 CHECK (accessibility_rating >=0 AND accessibility_rating <=5), -- average rating from all reviews (0.0 to 5.0)
     review_count INT DEFAULT 0, -- to allow easy average rating calculation, without having to count all the reiviews each time
-    accessibility_rating TINYINT CHECK (accessibility_rating >= 0 AND accessibility_rating <= 5),
     game_url VARCHAR(255),
     FOREIGN KEY (genre_id) REFERENCES genres(genre_id) ON DELETE SET NULL ON UPDATE CASCADE
 );
@@ -123,7 +122,7 @@ GROUP BY u.id;
 
 
 DELIMITER //
--- When reveiw is added, update the game's general ratings
+-- When reveiw is added, update the game's ratings
 CREATE TRIGGER IF NOT EXISTS add_game_rating
 AFTER INSERT ON reviews
 FOR EACH ROW
@@ -131,7 +130,7 @@ BEGIN
     UPDATE games
     SET 
         review_count = review_count + 1, -- increment review count
-        general_rating = ((general_rating * (review_count - 1)) + NEW.rating) / review_count
+        accessibility_rating = ((accessibility_rating * (review_count - 1)) + NEW.rating) / review_count
         -- Gets total review score by multiplying current average by number of reviews - 1 (to exclude new review)
         -- Then adds new review score and divides by new number of reviews
     WHERE id = NEW.game_id;
@@ -143,7 +142,7 @@ FOR EACH ROW
 BEGIN
     UPDATE games
     SET
-        general_rating = ((general_rating * review_count) - OLD.rating + NEW.rating) / review_count
+        accessibility_rating = ((accessibility_rating * review_count) - OLD.rating + NEW.rating) / review_count
         -- Gets total review score by multiplying current average by number of reviews
         -- Then subtracts old review score and adds new review score, dividing by same number of reviews
     WHERE id = NEW.game_id;
@@ -156,9 +155,9 @@ BEGIN
     UPDATE games
     SET 
         review_count = review_count - 1, -- decrement review count
-        general_rating = CASE 
+        accessibility_rating = CASE 
             WHEN review_count = 0 THEN 0 -- if no reviews left, set rating to 0
-            ELSE ((general_rating * (review_count + 1)) - OLD.rating) / review_count
+            ELSE ((accessibility_rating * (review_count + 1)) - OLD.rating) / review_count
             -- Gets total review score by multiplying current average by number of reviews + 1 (to include deleted review)
             -- Then subtracts deleted review score and divides by new number of reviews
         END

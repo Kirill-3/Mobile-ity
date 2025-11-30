@@ -80,9 +80,8 @@ class Game(models.Model):
     developer = models.CharField(max_length=50, blank=True, null=True)
     price = models.DecimalField(max_digits=6, decimal_places=2, default=0.00)
     age_rating = models.PositiveSmallIntegerField()
-    general_rating = models.DecimalField(max_digits=2, decimal_places=1, default=0.0)
+    accessibility_rating = models.DecimalField(max_digits=3, decimal_places=2, default=0.0)
     review_count = models.IntegerField(default=0)
-    accessibility_rating = models.PositiveSmallIntegerField(blank=True, null=True)
     game_url = models.CharField(max_length=255, blank=True, null=True)
     accessibility_options = models.ManyToManyField(
         AccessibilityOption,
