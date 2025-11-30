@@ -1,3 +1,7 @@
+.top-layout {
+  padding-top: 20px;
+}
+
 .browse-games-header {
 display: flex;
 flex-direction: column;
