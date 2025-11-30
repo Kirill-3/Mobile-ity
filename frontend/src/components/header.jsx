@@ -1,8 +1,27 @@
 import '../styles/header.css'
 import micOn from '../assets/micOn.png'
-import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import micOnListening from '../assets/micOnListening.png'
+import { Link, useLocation } from 'react-router'
+import { useEffect, useState } from "react";
 
+
+/**
+ * Header component for the application.
+ *
+ * @param {Object} props
+ * @param {string} [props.title='Mobile-ity'] - The title text displayed next to the logo.
+ * @param {string} [props.logoSrc='/vite.svg'] - URL for the logo image.
+ * @param {string} [props.micSrc] - URL for the default microphone icon image.
+ * @param {string} [props.micAlt='Microphone Enabled'] - Alt text for the microphone icon.
+ * @param {string} [props.logoAlt='Logo'] - Alt text for the logo image.
+ * @param {{label: string, href: string}[]} [props.links] - Array of navigation links displayed in the header.
+ *
+ * Behaviour:
+ * - Listens for a 'voice-awake' CustomEvent (detail.awake) and toggles the mic icon when the voice assistant becomes active.
+ * - Reads document.body.classList.contains('voice-awake') on mount to pick up existing awake state.
+ *
+ * @returns {JSX.Element} The header element containing branding, search, navigation links and mic icon.
+ */
 export default function Header({
   title = 'Mobile-ity',
   logoSrc = '/vite.svg',
@@ -16,6 +35,22 @@ export default function Header({
     { label: 'Sign In', href: '/account' },
   ],
 }) {
+  const [voiceAwake, setVoiceAwake] = useState(false);
+
+  useEffect(() => {
+    const handler = (e) => {
+      try {
+        setVoiceAwake(Boolean(e?.detail?.awake));
+      } catch (err) {
+        setVoiceAwake(document.body.classList.contains('voice-awake'))
+      }
+    }
+
+    setVoiceAwake(document.body.classList.contains('voice-awake'))
+    window.addEventListener('voice-awake', handler)
+    return () => window.removeEventListener('voice-awake', handler)
+  }, [])
+
     // 1. Add State to track login
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const location = useLocation();
@@ -52,7 +87,7 @@ export default function Header({
           ))}
           <li>
             <Link to="#">
-              <img src={micSrc} alt={micAlt} width="50" height="30" />
+              <img src={voiceAwake ? micOnListening : micSrc} alt={voiceAwake ? 'Listening' : micAlt} width="32" height="32" />
             </Link>
           </li>
         </ul>

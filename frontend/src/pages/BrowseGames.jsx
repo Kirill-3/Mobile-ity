@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { Filter, Search, ArrowUpDown} from "lucide-react";
+import { Filter, Search, ArrowUpDown } from "lucide-react";
+import { useNavigate } from "react-router";
+import stringSimilarity from "string-similarity";
 import "../styles/BrowseGames.css";
 
  const sortOptions = [
@@ -19,6 +21,7 @@ export default function BrowseGames() {
   const [maxPriceLimit, setMaxPriceLimit] = useState(100);
   const [games, setGames] = useState([]);
   const debounceTimeout = useRef(null);
+  const navigate = useNavigate();
   const [selectedFilters, setSelectedFilters] = useState({
   searchTerm: '',
   accessibility: [],
@@ -247,7 +250,72 @@ const handlePriceChange = (e) => {
       fetchGames(); 
     }, 300); 
     return () => clearTimeout(debounceTimeout.current);
-  }, [selectedFilters, fetchGames])
+  }, [selectedFilters, fetchGames]);  useEffect(() => {
+    const handleVoiceCommand = (event) => {
+      const { command, text } = event.detail;
+      
+      if (command === "open-game" && games.length > 0) {
+        const gameTitles = games.map(g => g.title.toLowerCase());
+        const searchText = text.toLowerCase();
+        
+        const { bestMatch } = stringSimilarity.findBestMatch(searchText, gameTitles);
+        
+        if (bestMatch.rating >= 0.5) {
+          const matchedGame = games.find(
+            g => g.title.toLowerCase() === bestMatch.target
+          );
+          
+          if (matchedGame) {
+            console.log("[BrowseGames] Opening game via voice:", matchedGame.title);
+            navigate(`/games/${matchedGame.id}`);
+          }
+        } else {
+          console.log("[BrowseGames] No matching game found for:", text);
+        }
+      }
+        if (command === "search-games") {
+        const searchText = text.toLowerCase();
+        
+        if (genresOptions.length > 0) {
+          const genreNames = genresOptions.map(g => g.genre_name.toLowerCase());
+          const { bestMatch } = stringSimilarity.findBestMatch(searchText, genreNames);
+          
+          if (bestMatch.rating >= 0.6) {
+            const matchedGenre = genresOptions.find(
+              g => g.genre_name.toLowerCase() === bestMatch.target
+            );
+            
+            if (matchedGenre) {
+              setSelectedFilters(prev => ({
+                ...prev,
+                genres: [matchedGenre.genre_name],
+                searchTerm: ''
+              }));
+              return;
+            }
+          }
+        }
+        
+        setSelectedFilters(prev => ({
+          ...prev,
+          searchTerm: text,
+          genres: []
+        }));
+      }
+
+      if (command === "show-all-games") {
+        console.log("[BrowseGames] Show all games command received");
+        setSelectedFilters(prev => ({
+          ...prev,
+          searchTerm: '',
+          genres: []
+        }));
+      }
+    };
+    
+    window.addEventListener("voice-command", handleVoiceCommand);
+    return () => window.removeEventListener("voice-command", handleVoiceCommand);
+  }, [games, navigate, genresOptions]);
 
   // Render stars for accessibility rating
   const renderStars = (rating) => {
