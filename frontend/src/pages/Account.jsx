@@ -4,12 +4,12 @@ import "../styles/Account.css";
 export default function Account() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
+  const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState(""); // "success" or "error"
 
-  // Scroll to top and show error message
   const triggerError = (msg) => {
     setMessageType("error");
     setMessage(msg);
@@ -38,11 +38,7 @@ export default function Account() {
       if (response.ok) {
         setMessageType("success");
         setMessage("Login successful!");
-
-        // Store user data
         localStorage.setItem("user", JSON.stringify(data));
-
-        // Redirect
         window.location.href = "/profile";
 
         setTimeout(() => {
@@ -90,10 +86,7 @@ export default function Account() {
       >
         <h2 style={{ marginBottom: 10, textAlign: "center" }}>Sign In</h2>
 
-        <label
-          htmlFor="email"
-          style={{ textAlign: "left", fontWeight: 500 }}
-        >
+        <label htmlFor="email" style={{ textAlign: "left", fontWeight: 500 }}>
           Email Address
         </label>
         <input
@@ -107,28 +100,48 @@ export default function Account() {
             borderRadius: 6,
             border: "1px solid #ccc",
             fontSize: 16,
+            fontFamily: "Arial, sans-serif", // consistent font
           }}
         />
 
-        <label
-          htmlFor="password"
-          style={{ textAlign: "left", fontWeight: 500 }}
-        >
+        <label htmlFor="password" style={{ textAlign: "left", fontWeight: 500 }}>
           Password
         </label>
-        <input
-          id="password"
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          style={{
-            padding: 10,
-            borderRadius: 6,
-            border: "1px solid #ccc",
-            fontSize: 16,
-          }}
-        />
+
+        <div style={{ position: "relative" }}>
+          <input
+            id="password"
+            type={showPassword ? "text" : "password"}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            style={{
+              padding: "10px 40px 10px 10px",
+              borderRadius: 6,
+              border: "1px solid #ccc",
+              fontSize: 16,
+              fontFamily: "Arial, sans-serif",
+              width: "100%",
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            style={{
+              position: "absolute",
+              right: 10,
+              top: "60%",
+              transform: "translateY(-50%)", // perfectly centered
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              color: "#1976d2",
+              fontWeight: 600,
+            }}
+          >
+            {showPassword ? "Hide" : "Show"}
+          </button>
+        </div>
 
         <button
           type="submit"

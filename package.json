@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "string-similarity": "^4.0.4",
+    "axios": "^1.13.2",
+    "lucide-react": "^0.554.0"
+  }
+}
