@@ -40,9 +40,9 @@ export default function Speech() {
     "back": "back",
     "go back": "back"
   };
-
   const GAME_PREFIXES = ["open", "play", "launch", "start"];
   const SEARCH_PREFIXES = ["search for", "search", "find", "look for", "show me"];
+  const SHOW_ALL_COMMANDS = ["show all games", "all games", "show all", "clear search"];
 
   useEffect(() => {
     SpeechRecognition.startListening({
@@ -97,8 +97,7 @@ export default function Speech() {
           setLastCommandTime(Date.now());
           return;
         }
-      }
-
+      }      
       const searchCommandMatch = SEARCH_PREFIXES.find(prefix => 
         finalText.startsWith(prefix + " ") || finalText === prefix
       );
@@ -114,7 +113,21 @@ export default function Speech() {
           setLastCommandTime(Date.now());
           return;
         }
-      }      
+      }
+
+      const showAllMatch = SHOW_ALL_COMMANDS.some(cmd => 
+        finalText === cmd || stringSimilarity.compareTwoStrings(finalText, cmd) >= 0.7
+      );
+      if (showAllMatch) {
+        console.log("[Speech] Show all games command detected");
+        window.dispatchEvent(new CustomEvent('voice-command', { 
+          detail: { command: "show-all-games" } 
+        }));
+        resetTranscript();
+        setLastCommandTime(Date.now());
+        return;
+      }
+      
       const matched = fuzzyFindBestCommand(finalText);
       if (matched) {
         if (COMMANDS[matched] === "back") {

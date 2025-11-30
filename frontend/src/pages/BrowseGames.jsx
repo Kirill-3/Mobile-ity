@@ -273,8 +273,7 @@ const handlePriceChange = (e) => {
           console.log("[BrowseGames] No matching game found for:", text);
         }
       }
-      
-      if (command === "search-games") {
+        if (command === "search-games") {
         console.log("[BrowseGames] Search command received:", text);
         const searchText = text.toLowerCase();
         
@@ -302,6 +301,15 @@ const handlePriceChange = (e) => {
         setSelectedFilters(prev => ({
           ...prev,
           searchTerm: text,
+          genres: []
+        }));
+      }
+
+      if (command === "show-all-games") {
+        console.log("[BrowseGames] Show all games command received");
+        setSelectedFilters(prev => ({
+          ...prev,
+          searchTerm: '',
           genres: []
         }));
       }
