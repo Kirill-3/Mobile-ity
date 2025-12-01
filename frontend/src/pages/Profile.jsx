@@ -331,14 +331,14 @@ export default function Account() {
                   <div className="action-buttons">
                     <button
                       onClick={handleSaveProfile}
-                      className="btn btn-primary"
+                      className="btn btn-save"
                     >
                       <Save className="w-5 h-5" />
                       Save Changes
                     </button>
                     <button
                       onClick={handleCancelEdit}
-                      className="btn btn-secondary"
+                      className="btn btn-edit"
                     >
                       <X className="w-5 h-5" />
                       Cancel
