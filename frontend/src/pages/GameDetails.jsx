@@ -56,6 +56,16 @@ export default function GameDetails() {
   if (loading) return <div className="loading">Loading game...</div>;
   if (!game) return <div className="no-game">No game found.</div>;
 
+  // Track popularity on download link click
+const handleDownloadClick = async (e) => {
+    fetch(`/api/games/${id}/track-popularity/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    }).catch(err => console.error("Tracking error:", err));
+  };
+
   return (
     <main className="game-details-container">
         <button 
@@ -141,6 +151,7 @@ export default function GameDetails() {
             target="_blank" 
             rel="noreferrer"
             className="game-link"
+            onClick={handleDownloadClick}
           >
             <img src={googlePlayIcon} alt="Get it on Google Play" className="play-icon" />
             Get it on Google Play!

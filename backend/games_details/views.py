@@ -60,7 +60,7 @@ def track_game_popularity(request, game_id):
         if not already_clicked:
             GameClickTracker.objects.create(game=game, session_key=visitor_key)
             
-            game.popularity_score += 1
+            game.popularity += 1
             game.save()
             
             return Response({'status': 'success', 'new_score': game.popularity})

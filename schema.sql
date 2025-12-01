@@ -102,6 +102,14 @@ CREATE TABLE IF NOT EXISTS forum_posts (
     FOREIGN KEY (posted_by) REFERENCES users(id) ON DELETE CASCADE
 );
 
+-- Table to track game clicks for popularity - logs session id so no duplicate counts
+CREATE TABLE games_details_gameclicktracker (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    session_key VARCHAR(40),
+    game_id INT NOT NULL,
+    FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE
+);
+
 
 CREATE VIEW view_game_accessibility_option AS
 SELECT 
