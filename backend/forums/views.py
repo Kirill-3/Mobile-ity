@@ -85,11 +85,16 @@ class ForumPostListCreate(APIView):
         if not content:
             return Response({"error": "Content cannot be empty"}, status=400)
 
-        dummy_user = Users.objects.get(id=1)
+        posted_by_id = request.data.get("posted_by")
+        if not posted_by_id:
+            return Response({"error": "posted_by is required"}, status=400)
+
+        posted_by = Users.objects.get(pk=posted_by_id)
+
 
         post = ForumPost.objects.create(
             thread=thread,
-            posted_by=dummy_user,
+            posted_by=posted_by,
             content=content,
             created_at=timezone.now(),
             updated_at=None

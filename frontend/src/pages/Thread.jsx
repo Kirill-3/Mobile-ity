@@ -12,6 +12,10 @@ export default function Thread() {
   const [error, setError] = useState(null);
   const [newPostContent, setNewPostContent] = useState("");
 
+  const stored = localStorage.getItem("user");
+  const parsedUser = stored ? JSON.parse(stored) : null;
+  const userId = parsedUser?.user?.id;
+
   useEffect(() => {
     setLoading(true);
     setError(null);
@@ -57,7 +61,9 @@ export default function Thread() {
     fetch(`http://127.0.0.1:8000/api/forums/threads/${threadSlug}/posts/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content: newPostContent }),
+      body: JSON.stringify({
+         content: newPostContent,
+         posted_by: userId, }),
     })
       .then((res) => res.json())
       .then((post) => {
