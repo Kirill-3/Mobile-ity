@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router';
 import { normalizeIconUrl } from '../utils/iconUtils';
 import { normalizeTrailerUrl } from '../utils/trailerUtils';
 import { useAuth } from '../hooks/useAuth';
