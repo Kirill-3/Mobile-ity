@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS games ( -- Stores all game information
     review_count INT DEFAULT 0, -- to allow easy average rating calculation, without having to count all the reiviews each time
     accessibility_rating TINYINT CHECK (accessibility_rating >= 0 AND accessibility_rating <= 5),
     game_url VARCHAR(255),
+    popularity INT DEFAULT 0,
     FOREIGN KEY (genre_id) REFERENCES genres(genre_id) ON DELETE SET NULL ON UPDATE CASCADE
 );
 
