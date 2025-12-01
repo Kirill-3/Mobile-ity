@@ -41,10 +41,18 @@
 .game-meta p {
   margin: 10px 0;
   font-size: 1.1rem;
+  
 }
 
 .game-section {
-  margin: 30px 0;
+  /* margin: 30px 0; */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center horizontally */
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e5e7eb; /* Subtle separator line */
+  width: 100%;
 }
 
 .trailer-wrapper {
@@ -242,4 +250,22 @@
 .favorite-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.popularity-score {
+  font-size: 1rem;
+  color: #555;
+  font-weight: 600;
+  background-color: #f3f4f6;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+}
+
+.download-section {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }

@@ -58,14 +58,24 @@ export default function GameDetails() {
 
   // Track popularity on download link click
 const handleDownloadClick = async (e) => {
-    fetch(`/api/games/${id}/track-popularity/`, {
+ try {
+      const res = await fetch(`/api/games/${id}/track-popularity/`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
         }
-    }).catch(err => console.error("Tracking error:", err));
-  };
+      });
 
+      if (res.ok) { // if successful retrieve score
+        const data = await res.json();
+        if (data.new_score !== undefined) { // get new score
+            setGame(prev => ({ ...prev, popularity: data.new_score }));
+        }
+      }
+    } catch (err) {
+      console.error("Tracking error:", err);
+    }
+  };
   return (
     <main className="game-details-container">
         <button 
@@ -144,8 +154,7 @@ const handleDownloadClick = async (e) => {
       </section>
   
       {game.game_url && (
-        <section className="game-section">
-          <h2 className="section-title"></h2>
+        <section className="game-section download-section">
           <a 
             href={game.game_url} 
             target="_blank" 
@@ -156,6 +165,7 @@ const handleDownloadClick = async (e) => {
             <img src={googlePlayIcon} alt="Get it on Google Play" className="play-icon" />
             Get it on Google Play!
           </a>
+          <p className="popularity-score">Popularity: {game.popularity}</p>
         </section>
       )}
 
