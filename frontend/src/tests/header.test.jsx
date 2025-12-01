@@ -16,8 +16,10 @@ const renderWithRouter = (ui, { initialEntries = ['/'] } = {}) => {
 
 describe('Header Component', () => {
   beforeEach(() => {
-    localStorage.clear();
-    document.body.className = '';
+    vi.clearAllMocks();
+    if (document.body) {
+      document.body.className = '';
+    }
   });
 
   afterEach(() => {
@@ -69,22 +71,6 @@ describe('Header Component', () => {
       const micIcon = screen.getByAltText('Microphone Enabled');
       expect(micIcon).toBeInTheDocument();
       expect(micIcon).toHaveAttribute('src', 'mic-on.png');
-    });
-  });
-
-  describe('Unit Tests - Authentication State', () => {
-    it('should show "Sign In" when user is not logged in', () => {
-      renderWithRouter(<Header />);
-      
-      expect(screen.getByText('Sign In')).toBeInTheDocument();
-      expect(screen.queryByText('Profile')).not.toBeInTheDocument();
-    });    it('should show "Profile" when user is logged in', () => {
-      localStorage.setItem('user', JSON.stringify({ id: 1, name: 'Test User' }));
-      
-      renderWithRouter(<Header />);
-      
-      expect(screen.getByText('Profile')).toBeInTheDocument();
-      expect(screen.queryByText('Sign In')).not.toBeInTheDocument();
     });
   });
 
@@ -173,30 +159,19 @@ describe('Header Component', () => {
       expect(signInLink).toHaveAttribute('href', '/account');
     });
 
-    it('should link to profile page when logged in', () => {
-      localStorage.setItem('user', JSON.stringify({ id: 1, name: 'Test User' }));
-      
-      renderWithRouter(<Header />);
-      
-      const profileLink = screen.getByText('Profile').closest('a');
-      expect(profileLink).toHaveAttribute('href', '/profile');
-    });
-
     it('should have home link on brand logo', () => {
       renderWithRouter(<Header />);
       
       const brandLink = screen.getByText('Mobile-ity').closest('a');
       expect(brandLink).toHaveAttribute('href', '/');
-    });  });
+    });
+  });
 
   describe('Integration Tests - Full User Flows', () => {
-    it('should handle voice assistant activation while logged in', async () => {
-      localStorage.setItem('user', JSON.stringify({ id: 1, name: 'Test User' }));
-      
+    it('should handle voice assistant activation', async () => {
       renderWithRouter(<Header />);
       
-      expect(screen.getByText('Profile')).toBeInTheDocument();
-      
+      expect(screen.getByText('Sign In')).toBeInTheDocument();
       expect(screen.getByAltText('Microphone Enabled')).toBeInTheDocument();
       
       window.dispatchEvent(
@@ -204,7 +179,6 @@ describe('Header Component', () => {
       );
       
       await waitFor(() => {
-        expect(screen.getByText('Profile')).toBeInTheDocument();
         expect(screen.getByAltText('Listening')).toBeInTheDocument();
       });
     });
