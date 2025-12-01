@@ -2,6 +2,7 @@
 Models for game details, including games, genres, and accessibility options.
 """
 from django.db import models
+from backend.browse_games.models import Users
 
 class AccessibilityOption(models.Model):
     """
@@ -79,9 +80,8 @@ class Game(models.Model):
     developer = models.CharField(max_length=50, blank=True, null=True)
     price = models.DecimalField(max_digits=6, decimal_places=2, default=0.00)
     age_rating = models.PositiveSmallIntegerField()
-    general_rating = models.DecimalField(max_digits=2, decimal_places=1, default=0.0)
+    accessibility_rating = models.DecimalField(max_digits=3, decimal_places=2, default=0.0)
     review_count = models.IntegerField(default=0)
-    accessibility_rating = models.PositiveSmallIntegerField(blank=True, null=True)
     game_url = models.CharField(max_length=255, blank=True, null=True)
     accessibility_options = models.ManyToManyField(
         AccessibilityOption,
@@ -112,3 +112,16 @@ class GameAccessibilityOption(models.Model):
         db_table = 'game_accessibility_options'
         managed = False
         unique_together = ('game', 'accessibility_option')
+
+# Reviews
+class Review(models.Model):
+    review_id = models.AutoField(primary_key=True)
+    user = models.ForeignKey(Users, on_delete=models.CASCADE, db_column='user_id')
+    game = models.ForeignKey(Game, on_delete=models.CASCADE, db_column='game_id', related_name='reviews')
+    rating = models.PositiveSmallIntegerField()
+    review_text = models.TextField()
+    review_date = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'reviews'
+        managed = False
