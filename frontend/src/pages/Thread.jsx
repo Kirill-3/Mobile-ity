@@ -11,6 +11,7 @@ export default function Thread() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [newPostContent, setNewPostContent] = useState("");
+  const [showLoginRequired, setShowLoginRequired] = useState(false);
 
   const stored = localStorage.getItem("user");
   const parsedUser = stored ? JSON.parse(stored) : null;
@@ -35,15 +36,14 @@ export default function Thread() {
         setLoading(false);
       });
 
-     // Fetch category info
+    // Fetch category info
     fetch(`http://127.0.0.1:8000/api/forums/categories/${categorySlug}/`)
-      .then(res => {
+      .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch category");
         return res.json();
       })
-      .then(data => setCategory(data))
-      .catch(err => setError(err.message));
-
+      .then((data) => setCategory(data))
+      .catch((err) => setError(err.message));
 
     // Fetch posts
     fetch(`http://127.0.0.1:8000/api/forums/threads/${threadSlug}/posts/`)
@@ -56,14 +56,19 @@ export default function Thread() {
   }, [categorySlug, threadSlug]);
 
   const handleAddPost = () => {
+    if (!userId) {
+      setShowLoginRequired(true);
+      return;
+    }
     if (!newPostContent.trim()) return alert("Post cannot be empty");
 
     fetch(`http://127.0.0.1:8000/api/forums/threads/${threadSlug}/posts/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-         content: newPostContent,
-         posted_by: userId, }),
+        content: newPostContent,
+        posted_by: userId,
+      }),
     })
       .then((res) => res.json())
       .then((post) => {
@@ -78,43 +83,65 @@ export default function Thread() {
   if (!thread) return <div className="center-page">Thread not found</div>;
 
   return (
-    <div className="center-page">
-      {/* Breadcrumb */}
-      <p className="breadcrumb">
-        <Link to="/forums">Categories</Link> &gt;{" "}
-        <Link to={`/forums/${category.slug}`}>{category.name}</Link> &gt;{" "}
-        {thread.title}
-      </p>
+    <>
+      <div className="center-page">
+        {/* Breadcrumb */}
+        <p className="breadcrumb">
+          <Link to="/forums">Categories</Link> &gt;{" "}
+          <Link to={`/forums/${category.slug}`}>{category.name}</Link> &gt;{" "}
+          {thread.title}
+        </p>
 
-      {/* Thread header */}
-      <h1 className="thread-title">{thread.title}</h1>
-      {thread.description && <p className="thread-description">{thread.description}</p>}
-
-      {/* Posts */}
-      <div className="posts-container">
-        {posts.length === 0 ? (
-          <p>No posts yet. Be the first to post!</p>
-        ) : (
-          posts.map((post) => (
-            <div key={post.id} className="post-card">
-              <p className="post-meta">
-                <strong>{post.posted_by}</strong> - {new Date(post.created_at).toLocaleString()}
-              </p>
-              <p className="post-content">{post.content}</p>
-            </div>
-          ))
+        {/* Thread header */}
+        <h1 className="thread-title">{thread.title}</h1>
+        {thread.description && (
+          <p className="thread-description">{thread.description}</p>
         )}
+
+        {/* Posts */}
+        <div className="posts-container">
+          {posts.length === 0 ? (
+            <p>No posts yet. Be the first to post!</p>
+          ) : (
+            posts.map((post) => (
+              <div key={post.id} className="post-card">
+                <p className="post-meta">
+                  <strong>{post.posted_by}</strong> -{" "}
+                  {new Date(post.created_at).toLocaleString()}
+                </p>
+                <p className="post-content">{post.content}</p>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Add post */}
+        <div className="add-post-container">
+          <textarea
+            placeholder="Type your message here..."
+            value={newPostContent}
+            onChange={(e) => setNewPostContent(e.target.value)}
+          />
+          <button onClick={handleAddPost}>Add Post</button>
+        </div>
       </div>
 
-      {/* Add post */}
-      <div className="add-post-container">
-        <textarea
-          placeholder="Type your message here..."
-          value={newPostContent}
-          onChange={(e) => setNewPostContent(e.target.value)}
-        />
-        <button onClick={handleAddPost}>Add Post</button>
-      </div>
-    </div>
+      {/* Login-required modal */}
+      {showLoginRequired && (
+        <div className="modal-overlay">
+          <div className="modal login-required-modal">
+            <h2>Sign In Required</h2>
+            <p>You must be signed in to add a post.</p>
+
+            <div className="login-required-buttons">
+              <Link to="/account">
+                <button>Go to Sign In</button>
+              </Link>
+              <button onClick={() => setShowLoginRequired(false)}>Cancel</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
