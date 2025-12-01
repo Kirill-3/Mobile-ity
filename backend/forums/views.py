@@ -44,7 +44,9 @@ class ForumThreadList(APIView):
         if not title or not slug_field:
             return Response({"error": "Title and slug are required"}, status=400)
 
-        created_by = Users.objects.get(pk=1)  
+        user_id = request.data.get("created_by")
+        created_by = Users.objects.get(pk=user_id)
+
 
         now = timezone.now()
 

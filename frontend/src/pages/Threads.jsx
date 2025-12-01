@@ -10,10 +10,14 @@ export default function Threads() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Modal state
   const [showModal, setShowModal] = useState(false);
   const [newThreadTitle, setNewThreadTitle] = useState("");
   const [newThreadDescription, setNewThreadDescription] = useState("");
+
+  const stored = localStorage.getItem("user");
+  const parsedUser = stored ? JSON.parse(stored) : null;
+  const userId = parsedUser?.user?.id;
+
 
   useEffect(() => {
     setLoading(true);
@@ -56,6 +60,7 @@ export default function Threads() {
         title: newThreadTitle,
         slug,
         description: newThreadDescription, 
+        created_by: userId
       }),
     })
       .then((res) => res.json())
