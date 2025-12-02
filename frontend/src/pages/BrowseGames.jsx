@@ -11,6 +11,8 @@ import "../styles/BrowseGames.css";
     { value: 'price_desc', label: 'Price (High to Low)' },
     { value: 'date_desc', label: 'Release Date (Newest)' },
     { value: 'date_asc', label: 'Release Date (Oldest)' },
+    { value: 'popularity_desc', label: 'Popularity (Most)' },
+    { value: 'popularity_asc', label: 'Popularity (Least)' }
   ];
   const ageRatingOptions = [3, 7, 12, 16, 18];
 
@@ -329,8 +331,6 @@ const handlePriceChange = (e) => {
     }
     return stars;
   };
-
- 
 
   return (
     <div className="app top-layout">
