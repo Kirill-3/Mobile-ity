@@ -109,6 +109,13 @@ CREATE TABLE games_details_gameclicktracker (
     FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS user_accessibility_options (
+    user_id INT,
+    accessibility_id INT,
+    PRIMARY KEY (user_id, accessibility_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (accessibility_id) REFERENCES accessibility_options(accessibility_id) ON DELETE CASCADE
+);
 
 CREATE VIEW view_game_accessibility_option AS
 SELECT 

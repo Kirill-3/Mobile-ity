@@ -1,36 +1,34 @@
 import React, { useState, useEffect } from 'react';
-import { User, Mail, Shield, Lock, Save, Edit2, X, LogOut, Heart, Check, Star, Trash2, AlertCircle, Accessibility, Loader } from 'lucide-react';
+import { User, Mail, Shield, Lock, Save, Edit2, X, LogOut, Heart, Check, AlertCircle, Accessibility, Loader } from 'lucide-react';
 import '../styles/Profile.css';
 
 export default function Account() {
   const [activeTab, setActiveTab] = useState('profile');
-  
   const [user, setUser] = useState(null);
-  const [favourites, setFavourites] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
-  
+  const [allOptions, setAllOptions] = useState([]);
+  const [selectedOptions, setSelectedOptions] = useState([]);
+  const [isSavingAccess, setIsSavingAccess] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [tempUser, setTempUser] = useState(null);
   const [notification, setNotification] = useState(null);
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const handleLogout = () => {
-    // 1. Show built-in browser confirmation
-    const confirmLogout = window.confirm("Are you sure you want to log out?");
-
-    if (confirmLogout) {
-      // 2. Clear the saved user data
-      localStorage.removeItem("user");
-
-      // 3. Redirect to the Login page (Account route)
-      window.location.href = "/account";
-    }
+    setShowLogoutModal(true);
+  };
+  
+  const confirmLogout = () => {
+    localStorage.removeItem("user");
+    window.location.href = "/account";
   };
 
   // Security for HTTPS
   const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
-  // --- FETCH DATA ---
+  // Fetch Data
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
@@ -50,16 +48,22 @@ export default function Account() {
       try {
         // 2. Send the ID to the backend
         const userRes = await fetch(`${API_BASE_URL}/api/user/profile/?user_id=${userId}`);
-        
         if (!userRes.ok) throw new Error(`Server responded with ${userRes.status}`);
         const userData = await userRes.json();
-        
-        const favRes = await fetch(`${API_BASE_URL}/api/user/favourites/`);
-        const favData = await favRes.ok ? await favRes.json() : [];
-
+      
         setUser(userData);
         setTempUser(userData);
-        setFavourites(favData);
+
+        // 3. Get Accessibility Options
+        const allOptsRes = await fetch(`${API_BASE_URL}/api/browse-games/accessibility-options/`);
+        const allOptsData = await allOptsRes.json();
+        setAllOptions(allOptsData);
+
+        // 4. Get User's Selected Options
+        const userOptsRes = await fetch(`${API_BASE_URL}/api/user/accessibility/?user_id=${userId}`);
+        const userOptsData = await userOptsRes.json();
+        setSelectedOptions(userOptsData.selected_ids || []);
+
         setError(null);
       } catch (err) {
         console.error("Database Connection Error:", err);
@@ -70,11 +74,11 @@ export default function Account() {
     };
 
     fetchData();
-  }, []);
+  }, [activeTab]);
 
   const handleSaveProfile = async () => {
     try {
-      // 1. Prepare the payload with the current user ID
+      // 1. Prepare to save the current user ID
       const payload = { 
         username: tempUser.username,
         email: tempUser.email,
@@ -115,21 +119,50 @@ export default function Account() {
     }
   };
 
+  // Toggle selection of accessibility option
+  const toggleAccessibilityOption = (id) => {
+    if (selectedOptions.includes(id)) {
+      setSelectedOptions(selectedOptions.filter(item => item !== id));
+    } else {
+      setSelectedOptions([...selectedOptions, id]);
+    }
+  };
+
+  const handleSaveAccessibility = async () => {
+    setIsSavingAccess(true);
+    try {
+        const res = await fetch(`${API_BASE_URL}/api/user/accessibility/`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                user_id: user.id,
+                accessibility_ids: selectedOptions
+            })
+        });
+
+        if (res.ok) {
+            showNotification("Accessibility needs saved successfully!");
+        } else {
+            showNotification("Failed to save settings.");
+        }
+    } catch (e) {
+        showNotification("Network error while saving.");
+    } finally {
+        setIsSavingAccess(false);
+    }
+  };
+
   const handleCancelEdit = () => {
     setTempUser(user);
     setIsEditing(false);
   };
 
-  const handleDeleteAccount = async () => {
-    // 1. Confirmation Dialog
-    const isConfirmed = window.confirm(
-      "Are you sure you want to delete your account?\n\nThis action cannot be undone. All your details and favourites will be lost permanently."
-    );
+  const handleDeleteAccount = () => {
+    setShowDeleteModal(true);
+  };
 
-    if (!isConfirmed) return;
-
+  const confirmDeleteAccount = async () => {
     try {
-      // 2. Send DELETE request to backend
       const res = await fetch(`${API_BASE_URL}/api/user/profile/`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
@@ -137,17 +170,17 @@ export default function Account() {
       });
 
       if (res.ok) {
-        // 3. Clear storage and redirect
-        alert("Your account has been deleted.");
         localStorage.removeItem("user");
         window.location.href = "/account";
       } else {
         const data = await res.json();
         showNotification(data.error || "Failed to delete account");
+        setShowDeleteModal(false);
       }
     } catch (err) {
       console.error(err);
       showNotification("Connection error occurred.");
+      setShowDeleteModal(false);
     }
   };
 
@@ -219,11 +252,11 @@ export default function Account() {
                 Account Details
               </button>
               <button
-                onClick={() => setActiveTab('favourites')}
-                className={`nav-btn ${activeTab === 'favourites' ? 'active' : ''}`}
+                onClick={() => setActiveTab('accessibility')}
+                className={`nav-btn ${activeTab === 'accessibility' ? 'active' : ''}`}
               >
                 <Heart className="w-5 h-5" />
-                Favourites
+                Accessibility Needs
               </button>
               <button
                 onClick={() => setActiveTab('security')}
@@ -253,8 +286,9 @@ export default function Account() {
           
           {/* Notification Toast */}
           {notification && (
-            <div className="fixed top-24 right-8 bg-gray-900 text-white px-6 py-4 rounded-xl shadow-2xl z-50 flex items-center gap-3 animate-bounce-in">
-              <div className="bg-green-500 rounded-full p-1">
+            <div className="notification"
+              style={{ position: 'fixed', bottom: '2rem', right: '2rem', zIndex: 1000, backgroundColor: '#111827', color: 'white', padding: '1rem 1.5rem', borderRadius: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.75rem', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)'}}>
+              <div style={{ backgroundColor: '#22c55e', borderRadius: '9999px', padding: '0.25rem', display: 'flex' }}>
                 <Check className="w-3 h-3 text-white" />
               </div>
               <span className="font-medium">{notification}</span>
@@ -349,32 +383,48 @@ export default function Account() {
             </div>
           )}
 
-          {/* FAVOURITES TAB */}
-          {activeTab === 'favourites' && (
-            <div className="content-card" style={{ minHeight: '400px' }}>
+          {/* ACCESSIBILITY TAB */}
+          {activeTab === 'accessibility' && (
+            <div className="content-card">
               <div className="card-header">
-                <h2>Favourite Games</h2>
-                <p className="text-gray-500 mt-1">Your personal collection of accessible games.</p>
+                <div>
+                  <h2>Accessibility Needs</h2>
+                  <p className="text-gray-500 mt-1">Select the options that apply to you. We'll save these to help personalise your experience.</p>
+                </div>
               </div>
               
-              {favourites.length === 0 ? (
-                <div className="empty-state">
-                  <div className="empty-icon">
-                    <Heart className="w-10 h-10 text-gray-300" />
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">No favourites yet</h3>
-                  <p className="text-gray-500 max-w-sm mx-auto">
-                    Explore our game library and click the heart icon to save games you love.
-                  </p>
-                  <a href="/browse-games" className="btn btn-primary" style={{ marginTop: '2rem', textDecoration: 'none' }}>
-                    Browse Games
-                  </a>
+              <div className="card-body">
+                {allOptions.length === 0 ? (
+                    <p>No options available to select.</p>
+                ) : (
+                    <div className="form-grid" style={{ gridTemplateColumns: '1fr' }}> 
+                        {allOptions.map(option => {
+                            const isSelected = selectedOptions.includes(option.accessibility_id);
+                            return (
+                                <button
+                                    key={option.accessibility_id}
+                                    onClick={() => toggleAccessibilityOption(option.accessibility_id)}
+                                    className={`btn ${isSelected ? 'btn-save' : 'btn-edit'}`}
+                                    style={{ justifyContent: 'space-between', padding: '1rem' }}
+                                >
+                                    <span>{option.accessibility_name}</span>
+                                    {isSelected && <Check className="w-5 h-5" />}
+                                </button>
+                            )
+                        })}
+                    </div>
+                )}
+
+                <div className="action-buttons">
+                    <button 
+                        onClick={handleSaveAccessibility} 
+                        className="btn btn-save"
+                        disabled={isSavingAccess}
+                    >
+                        {isSavingAccess ? 'Saving...' : 'Save Preferences'}
+                    </button>
                 </div>
-              ) : (
-                <ul className="divide-y divide-gray-100">
-                  {/* Map through favourites here if they existed */}
-                </ul>
-              )}
+              </div>
             </div>
           )}
 
@@ -403,7 +453,7 @@ export default function Account() {
                       <h3 className="font-bold text-red-700">Warning</h3>
                     </div>
                     <p className="text-sm text-red-600/80 mb-6">
-                      Deleting your account is permanent. All your details, favourites, and settings will be wiped immediately.
+                      Deleting your account is permanent. All your details and settings will be wiped immediately.
                     </p>
                     <button onClick={handleDeleteAccount} className="btn btn-warning-outline">
                       Delete Account
@@ -416,6 +466,58 @@ export default function Account() {
 
         </main>
       </div>
+      {/* Logout Modal */}
+      {showLogoutModal && (
+        <div className="logout-modal">
+          <div className="logout-modal-content">
+            <h3>Log Out</h3>
+            <p>Are you sure you want to log out?</p>
+            <div className="logout-modal-actions">
+              <button 
+                className="modal-btn cancel-btn" 
+                onClick={() => setShowLogoutModal(false)}
+              >
+                Cancel
+              </button>
+              <button 
+                className="modal-btn confirm-btn" 
+                onClick={confirmLogout}
+              >
+                Log Off
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Delete Modal */}
+      {showDeleteModal && (
+        <div className="logout-modal">
+          <div className="logout-modal-content">
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', marginBottom: '15px' }}>
+              <AlertCircle className="w-12 h-12 text-red-600" />
+              <h3>Delete Account?</h3>
+            </div>
+            <p>
+              Are you sure you want to delete your account? <br/>
+              <strong>This action cannot be undone.</strong> All your details and settings will be lost permanently.
+            </p>
+            <div className="logout-modal-actions">
+              <button 
+                className="modal-btn cancel-btn" 
+                onClick={() => setShowDeleteModal(false)}
+              >
+                Cancel
+              </button>
+              <button 
+                className="modal-btn delete-btn"
+                onClick={confirmDeleteAccount}
+              >
+                Delete Account
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

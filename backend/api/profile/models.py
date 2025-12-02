@@ -1,4 +1,5 @@
 from django.db import models
+from backend.browse_games.models import Users, AccessibilityOptions
 
 class Game(models.Model):
     id = models.AutoField(primary_key=True)
@@ -19,3 +20,12 @@ class Game(models.Model):
     class Meta:
         db_table = 'games'  # matches your existing table name
         managed = False     # Django won’t create or modify this table
+
+class UserAccessibilityOption(models.Model):
+    user = models.ForeignKey(Users, on_delete=models.CASCADE, db_column='user_id')
+    accessibility = models.ForeignKey(AccessibilityOptions, on_delete=models.CASCADE, db_column='accessibility_id')
+
+    class Meta:
+        db_table = 'user_accessibility_options'
+        managed = False
+        unique_together = (('user', 'accessibility'),)

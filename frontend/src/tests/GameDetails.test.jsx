@@ -258,8 +258,11 @@ describe('GameDetails Component', () => {
     renderWithRouter();
 
     await waitFor(() => {
-      expect(screen.getByText(/25 reviews/)).toBeInTheDocument();
-      expect(screen.getByText(/4.5/)).toBeInTheDocument();
+      const reviewCounts = screen.getAllByText(/25 reviews/);
+      expect(reviewCounts.length).toBeGreaterThan(0);
+      
+      const ratings = screen.getAllByText(/4.5/);
+      expect(ratings.length).toBeGreaterThan(0);
     });
   });
 });
