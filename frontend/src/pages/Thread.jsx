@@ -88,7 +88,7 @@ export default function Thread() {
         {/* Breadcrumb */}
         <p className="breadcrumb">
           <Link to="/forums">Categories</Link> &gt;{" "}
-          <Link to={`/forums/${category.slug}`}>{category.name}</Link> &gt;{" "}
+          <Link to={`/forums/${category?.slug}`}>{category?.name || "Loading..."}</Link> &gt;{" "}
           {thread.title}
         </p>
 
