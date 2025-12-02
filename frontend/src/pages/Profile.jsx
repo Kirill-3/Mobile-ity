@@ -4,30 +4,25 @@ import '../styles/Profile.css';
 
 export default function Account() {
   const [activeTab, setActiveTab] = useState('profile');
-  
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
-
   const [allOptions, setAllOptions] = useState([]);
   const [selectedOptions, setSelectedOptions] = useState([]);
   const [isSavingAccess, setIsSavingAccess] = useState(false);
-  
   const [isEditing, setIsEditing] = useState(false);
   const [tempUser, setTempUser] = useState(null);
   const [notification, setNotification] = useState(null);
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const handleLogout = () => {
-    // 1. Show logout confirmation
-    const confirmLogout = window.confirm("Are you sure you want to log out?");
-
-    if (confirmLogout) {
-      // 2. Clear the saved user data
-      localStorage.removeItem("user");
-
-      // 3. Redirect to the Login page (Account route)
-      window.location.href = "/account";
-    }
+    setShowLogoutModal(true);
+  };
+  
+  const confirmLogout = () => {
+    localStorage.removeItem("user");
+    window.location.href = "/account";
   };
 
   // Security for HTTPS
@@ -79,7 +74,7 @@ export default function Account() {
     };
 
     fetchData();
-  }, []);
+  }, [activeTab]);
 
   const handleSaveProfile = async () => {
     try {
@@ -162,16 +157,12 @@ export default function Account() {
     setIsEditing(false);
   };
 
-  const handleDeleteAccount = async () => {
-    // 1. Confirmation for delete account
-    const isConfirmed = window.confirm(
-      "Are you sure you want to delete your account?\n\nThis action cannot be undone. All your details and settings will be lost permanently."
-    );
+  const handleDeleteAccount = () => {
+    setShowDeleteModal(true);
+  };
 
-    if (!isConfirmed) return;
-
+  const confirmDeleteAccount = async () => {
     try {
-      // 2. Send Delete request to backend
       const res = await fetch(`${API_BASE_URL}/api/user/profile/`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
@@ -179,17 +170,17 @@ export default function Account() {
       });
 
       if (res.ok) {
-        // 3. Clear storage and redirect
-        alert("Your account has been deleted.");
         localStorage.removeItem("user");
         window.location.href = "/account";
       } else {
         const data = await res.json();
         showNotification(data.error || "Failed to delete account");
+        setShowDeleteModal(false);
       }
     } catch (err) {
       console.error(err);
       showNotification("Connection error occurred.");
+      setShowDeleteModal(false);
     }
   };
 
@@ -295,8 +286,9 @@ export default function Account() {
           
           {/* Notification Toast */}
           {notification && (
-            <div className="fixed top-24 right-8 bg-gray-900 text-white px-6 py-4 rounded-xl shadow-2xl z-50 flex items-center gap-3 animate-bounce-in">
-              <div className="bg-green-500 rounded-full p-1">
+            <div className="notification"
+              style={{ position: 'fixed', bottom: '2rem', right: '2rem', zIndex: 1000, backgroundColor: '#111827', color: 'white', padding: '1rem 1.5rem', borderRadius: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.75rem', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)'}}>
+              <div style={{ backgroundColor: '#22c55e', borderRadius: '9999px', padding: '0.25rem', display: 'flex' }}>
                 <Check className="w-3 h-3 text-white" />
               </div>
               <span className="font-medium">{notification}</span>
@@ -474,6 +466,58 @@ export default function Account() {
 
         </main>
       </div>
+      {/* Logout Modal */}
+      {showLogoutModal && (
+        <div className="logout-modal">
+          <div className="logout-modal-content">
+            <h3>Log Out</h3>
+            <p>Are you sure you want to log out?</p>
+            <div className="logout-modal-actions">
+              <button 
+                className="modal-btn cancel-btn" 
+                onClick={() => setShowLogoutModal(false)}
+              >
+                Cancel
+              </button>
+              <button 
+                className="modal-btn confirm-btn" 
+                onClick={confirmLogout}
+              >
+                Log Off
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Delete Modal */}
+      {showDeleteModal && (
+        <div className="logout-modal">
+          <div className="logout-modal-content">
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', marginBottom: '15px' }}>
+              <AlertCircle className="w-12 h-12 text-red-600" />
+              <h3>Delete Account?</h3>
+            </div>
+            <p>
+              Are you sure you want to delete your account? <br/>
+              <strong>This action cannot be undone.</strong> All your details and settings will be lost permanently.
+            </p>
+            <div className="logout-modal-actions">
+              <button 
+                className="modal-btn cancel-btn" 
+                onClick={() => setShowDeleteModal(false)}
+              >
+                Cancel
+              </button>
+              <button 
+                className="modal-btn delete-btn"
+                onClick={confirmDeleteAccount}
+              >
+                Delete Account
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
