@@ -63,6 +63,10 @@ class GamesList(APIView):
             qs = qs.order_by('-release_date')         # Newest first
         elif sorting_criteria == 'date_asc':
             qs = qs.order_by('release_date')          # Oldest first
+        elif sorting_criteria == 'popularity_desc':
+            qs = qs.order_by('-popularity')           # Most popular first
+        elif sorting_criteria == 'popularity_asc':
+            qs = qs.order_by('popularity')            # Least popular first
         else:
             # Default sort (optional, maybe alphabetical or by ID)
             qs = qs.order_by('title')

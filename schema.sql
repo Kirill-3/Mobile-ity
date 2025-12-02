@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS games ( -- Stores all game information
     accessibility_rating DECIMAL(3, 2) DEFAULT 0 CHECK (accessibility_rating >=0 AND accessibility_rating <=5), -- average rating from all reviews (0.0 to 5.0)
     review_count INT DEFAULT 0, -- to allow easy average rating calculation, without having to count all the reiviews each time
     game_url VARCHAR(255),
+    popularity INT DEFAULT 0,
     FOREIGN KEY (genre_id) REFERENCES genres(genre_id) ON DELETE SET NULL ON UPDATE CASCADE
 );
 
@@ -98,6 +99,14 @@ CREATE TABLE IF NOT EXISTS forum_posts (
     updated_at DATETIME,
     FOREIGN KEY (thread_id) REFERENCES forum_threads(id) ON DELETE CASCADE,
     FOREIGN KEY (posted_by) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- Table to track game clicks for popularity - logs session id so no duplicate counts
+CREATE TABLE games_details_gameclicktracker (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    session_key VARCHAR(40),
+    game_id INT NOT NULL,
+    FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE
 );
 
 

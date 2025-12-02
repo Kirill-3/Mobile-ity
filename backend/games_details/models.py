@@ -60,6 +60,7 @@ class Game(models.Model):
         accessibility_rating (int): Accessibility rating (0-5).
         game_url (str): URL to purchase/download the game.
         accessibility_options (ManyToMany): Related accessibility features.
+        popularity (int): Popularity score for the game, based on user interactions.
     """
     id = models.AutoField(primary_key=True)
     title = models.CharField(max_length=200)
@@ -88,6 +89,7 @@ class Game(models.Model):
         through='GameAccessibilityOption',
         related_name='games'
     )
+    popularity = models.IntegerField(default=0)
 
     class Meta:
         db_table = 'games'
@@ -113,6 +115,21 @@ class GameAccessibilityOption(models.Model):
         managed = False
         unique_together = ('game', 'accessibility_option')
 
+class GameClickTracker(models.Model):
+    """
+    Tracks clicks on games to measure popularity.
+    
+    Attributes:
+        id (int): Primary key for the click record.
+        user (Users): Foreign key to Users model.
+        game (Game): Foreign key to Game model.
+    """
+    game = models.ForeignKey(Game, on_delete=models.CASCADE)
+    session_key = models.CharField(max_length=40, null=True, blank=True)
+
+    class Meta:
+        # Ensures one session cannot spam the same game
+        unique_together = ('game', 'session_key')
 # Reviews
 class Review(models.Model):
     review_id = models.AutoField(primary_key=True)
