@@ -203,3 +203,41 @@
   align-self: center;          /* center inside flex column */
   line-height: 1.4;
 }
+
+/* ------- Login-required modal button tweaks ------- */
+.login-required-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem; /* more space between buttons */
+  margin-top: 1rem;
+}
+
+/* Go to Sign In button (green) */
+.login-required-buttons a button {
+  background-color: #00796b; /* primary green */
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem; /* bigger button */
+  border-radius: 5px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.login-required-buttons a button:hover {
+  background-color: #004d40; /* darker green on hover */
+}
+
+/* Cancel button (bigger) */
+.login-required-buttons button:not(:first-child) {
+  background-color: #ccc;
+  color: #333;
+  border: none;
+  padding: 0.75rem 1.5rem; /* bigger button */
+  border-radius: 5px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.login-required-buttons button:not(:first-child):hover {
+  background-color: #999;
+}
