@@ -27,5 +27,5 @@ class UserAccessibilityOption(models.Model):
 
     class Meta:
         db_table = 'user_accessibility_options'
-        managed = False # Table already exists in schema.sql
+        managed = False
         unique_together = (('user', 'accessibility'),)
