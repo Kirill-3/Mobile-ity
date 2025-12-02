@@ -10,10 +10,16 @@ export default function Threads() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Modal state
   const [showModal, setShowModal] = useState(false);
   const [newThreadTitle, setNewThreadTitle] = useState("");
   const [newThreadDescription, setNewThreadDescription] = useState("");
+
+  const [showLoginRequired, setShowLoginRequired] = useState(false);
+
+  const stored = localStorage.getItem("user");
+  const parsedUser = stored ? JSON.parse(stored) : null;
+  const userId = parsedUser?.user?.id;
+
 
   useEffect(() => {
     setLoading(true);
@@ -56,6 +62,7 @@ export default function Threads() {
         title: newThreadTitle,
         slug,
         description: newThreadDescription, 
+        created_by: userId
       }),
     })
       .then((res) => res.json())
@@ -87,7 +94,13 @@ export default function Threads() {
         <button
           className="new-thread-button"
           aria-label="Create a new thread"
-          onClick={() => setShowModal(true)}
+           onClick={() => {
+            if (!userId) {
+              setShowLoginRequired(true);
+            return;
+    }
+    setShowModal(true);
+  }}
         >
           ➕ New Thread
         </button>
@@ -159,6 +172,25 @@ export default function Threads() {
                   setNewThreadDescription("");
                 }}
               >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showLoginRequired && (
+        <div className="modal-overlay">
+          <div className="modal login-required-modal">
+            <h2>Sign In Required</h2>
+            <p>You must be signed in to create a new thread.</p>
+
+            <div className="login-required-buttons">
+              <Link to="/account">
+                <button>Go to Sign In</button>
+              </Link>
+
+              <button onClick={() => setShowLoginRequired(false)}>
                 Cancel
               </button>
             </div>
