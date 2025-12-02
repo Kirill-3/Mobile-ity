@@ -253,3 +253,10 @@ INSERT INTO forum_posts (thread_id, posted_by, content, created_at) VALUES
 (5, 6, 'Use capture moves strategically to beat the hardest levels.', '2025-11-23 14:20:00'),
 (6, 7, 'Anyone tried the new VR games recently?', '2025-11-22 18:00:00'),
 (6, 8, 'Looking forward to some community events next week!', '2025-11-22 18:30:00');
+
+INSERT INTO user_accessibility_options (user_id, accessibility_id) VALUES 
+(2, 1),
+(2, 5);
+
+INSERT INTO user_accessibility_options (user_id, accessibility_id) VALUES 
+(3, 4);

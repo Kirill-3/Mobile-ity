@@ -8,7 +8,6 @@ from django.contrib.auth.hashers import check_password
 from .serializers import UserSerializer
 from django.contrib.auth import get_user_model, login
 from django.http import JsonResponse
-
 from backend.browse_games.models import Users
 from .serializers import UserSerializer
 
@@ -66,9 +65,7 @@ class LoginView(APIView):
             }
         }, status=status.HTTP_200_OK)
 
-# ------------------------------
 # Protected Profile View
-# ------------------------------
 def profile_view(request):
     user_id = request.session.get('user_id')
     username = request.session.get('username')
