@@ -107,7 +107,7 @@ export default function GameDetails() {
             await fetchGame(); 
         } else {
             const err = await response.json();
-            alert(err.error || "Failed to submit review");
+            alert(err.error || "Failed to submit review"); 
         }
     } catch (err) {
         console.error(err);
@@ -269,7 +269,7 @@ const handleDownloadClick = async (e) => {
             )}
         </div>
         
-        {/* --- REVIEW SUBMISSION FORM --- */}
+
         {showForm && (
             <div className="review-form-container">
                 <h3>Write a Review</h3>
@@ -310,7 +310,6 @@ const handleDownloadClick = async (e) => {
             </div>
         )}
 
-        {/* --- REVIEWS LIST --- */}
         {game.reviews && game.reviews.length > 0 ? (
           <div className="reviews-list">
             {[...game.reviews]
@@ -342,7 +341,7 @@ const handleDownloadClick = async (e) => {
           <p className="no-reviews">No reviews yet for this game.</p>
         )}
       </section>
-      {/* Login in to leave a review */}
+
       {showLoginModal && (
         <div className="login-modal">
           <div className="login-modal-content">
