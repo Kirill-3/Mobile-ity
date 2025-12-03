@@ -70,6 +70,8 @@
 ## Backend
 
 **Django**
+
+
 What is Django?
 
 
@@ -95,6 +97,8 @@ Wikipedia Contributors (2025) Django (web framework) - Wikipedia. Available at: 
 ## Frontend
 
 **React**
+
+
 What is React?
 
 
@@ -118,6 +122,7 @@ BPP Learning Media (2014). ACCA Essentials P3 Business Analysis Passcards 2014. 
 ## Database
 
 **MariaDB**
+
 
 What is MariaDB?
 
