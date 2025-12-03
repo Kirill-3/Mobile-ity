@@ -3,6 +3,13 @@ import { MemoryRouter, Route, Routes } from 'react-router';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import GameDetails from '../pages/GameDetails';
 
+/**
+ * @file Reviews.test.jsx
+ * @description Integration tests specifically for the "User Reviews" section of the GameDetails page.
+ * Covers listing reviews, handling empty states, authentication barriers, and the review submission form flow.
+ */
+
+// Mock navigation to test redirects (though mostly unused in this specific suite, it prevents errors)
 const mockNavigate = vi.fn();
 vi.mock('react-router', async () => {
   const actual = await vi.importActual('react-router');
@@ -11,15 +18,28 @@ vi.mock('react-router', async () => {
     useNavigate: () => mockNavigate,
   };
 });
+
+// Mock utility functions to avoid testing their logic here
 vi.mock('../utils/iconUtils', () => ({
   normalizeIconUrl: (url) => url || '/default-icon.png',
 }));
 vi.mock('../utils/trailerUtils', () => ({
   normalizeTrailerUrl: (url) => url || '',
 }));
+
+/**
+ * Mocks the custom Auth hook.
+ * default: returns a valid userId to simulate a logged-in state for component rendering checks.
+ * Specific tests (like the Login Modal test) may override this behavior via localStorage or internal logic if the hook reads from it.
+ */
 vi.mock('../hooks/useAuth', () => ({
   useAuth: () => ({ userId: 1 }),
 }));
+
+/**
+ * Mocks the Favourites hook to isolate Review testing.
+ * Prevents the GameDetails component from firing unrelated API calls for the favourites feature.
+ */
 vi.mock('../hooks/useFavourite', () => ({
   useFavourite: () => ({
     isFavourited: false,
@@ -29,6 +49,12 @@ vi.mock('../hooks/useFavourite', () => ({
 }));
 
 global.fetch = vi.fn();
+
+/**
+ * Helper to render the GameDetails component within a MemoryRouter.
+ * Simulates visiting the URL `/games/:id`.
+ * @param {string} gameId - The ID of the game to render.
+ */
 const renderWithRouter = (gameId = '1') => {
   return render(
     <MemoryRouter initialEntries={[`/games/${gameId}`]}>
@@ -112,18 +138,31 @@ describe('GameDetails - Reviews Section', () => {
     });
   });
 
+  /**
+   * @test Validates the full review submission flow.
+   * This requires a sequence of 3 fetch mocks:
+   * 1. Initial page load (Game data with 0 reviews).
+   * 2. POST request (Submitting the new review).
+   * 3. Refetch (Reloading the game data to show the new review in the list).
+   */
   it('should allow a logged-in user to submit a review', async () => {
     const user = { user: { id: 99, username: 'TestUser' } };
     localStorage.setItem('user', JSON.stringify(user));
+    
+    // 1. Initial Load
     const mockGame = { id: 1, title: 'Game', reviews: [] };
     global.fetch.mockResolvedValueOnce({
       ok: true,
       json: async () => mockGame,
     });
+
+    // 2. Submit Review POST response
     global.fetch.mockResolvedValueOnce({
       ok: true,
       json: async () => ({ message: 'Review added' }),
     });
+
+    // 3. Re-fetch Game Data (includes the new review)
     global.fetch.mockResolvedValueOnce({
       ok: true,
       json: async () => ({ 
@@ -136,16 +175,25 @@ describe('GameDetails - Reviews Section', () => {
         }] 
       }),
     });
+
     renderWithRouter();
+    
+    // Open Modal
     await waitFor(() => screen.getByText('Add a Review'));
     fireEvent.click(screen.getByText('Add a Review'));
+    
+    // Fill Form
     expect(screen.getByText('Review Description:')).toBeInTheDocument();
     const textArea = screen.getByPlaceholderText('Share your thoughts on the accessibility...');
     fireEvent.change(textArea, { target: { value: 'Great game' } });
     const select = screen.getByRole('combobox');
     fireEvent.change(select, { target: { value: '5' } });
+    
+    // Submit
     const submitBtn = screen.getByText('Post Review');
     fireEvent.click(submitBtn);
+
+    // Verify API Call
     await waitFor(() => {
       expect(global.fetch).toHaveBeenCalledWith(
         expect.stringContaining('/api/games/1/reviews/'),
