@@ -130,8 +130,27 @@ class GameClickTracker(models.Model):
     class Meta:
         # Ensures one session cannot spam the same game
         unique_together = ('game', 'session_key')
-# Reviews
+
 class Review(models.Model):
+    """
+    Represents a user-submitted review for a game.
+
+    This model stores the quantitative rating and qualitative feedback provided 
+    by a user for a specific game title.
+
+    Attributes:
+        review_id (AutoField): The unique primary key for the review.
+        user (ForeignKey): Reference to the Users model (the author).
+        game (ForeignKey): Reference to the Game model (the subject). 
+                           Accessible from Game via 'reviews'.
+        rating (PositiveSmallIntegerField): The numerical score given to the game.
+        review_text (TextField): The written body/comment of the review.
+        review_date (DateTimeField): Timestamp automatically set when the review is created.
+
+    Meta:
+        db_table (str): Maps to the existing 'reviews' table.
+        managed (bool): False, indicating Django does not handle table creation/migrations.
+    """
     review_id = models.AutoField(primary_key=True)
     user = models.ForeignKey(Users, on_delete=models.CASCADE, db_column='user_id')
     game = models.ForeignKey(Game, on_delete=models.CASCADE, db_column='game_id', related_name='reviews')

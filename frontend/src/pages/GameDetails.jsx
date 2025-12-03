@@ -11,7 +11,7 @@ import "../styles/GameDetails.css";
  * GameDetails page component that displays detailed information about a specific game.
  * Shows game trailer, cover image, description, accessibility features, ratings, and purchase link.
  * Allows users to add/remove the game from their favourites.
- * Allows users to add reviews and ratings to games.
+ * Allows users to add accessibility reviews and ratings to games.
  * 
  * @component
  * @returns {JSX.Element} The game details page with comprehensive game information

@@ -73,6 +73,29 @@ def track_game_popularity(request, game_id):
 
 @api_view(['POST'])
 def add_review(request, pk):
+    """
+    Creates a new review for a specific game.
+
+    This endpoint allows a registered user to submit a rating and text review 
+    for a game identified by its primary key (pk).
+
+    Args:
+        request (Request): The DRF request object containing data (user_id, rating, review_text).
+        pk (int): The primary key (ID) of the game being reviewed.
+
+    Expected JSON Payload:
+        {
+            "user_id": int,
+            "rating": int,
+            "review_text": str
+        }
+
+    Returns:
+        Response: 
+            - 201 CREATED: With the serialized review data on success.
+            - 400 BAD REQUEST: If fields are missing or an invalid operation occurs.
+            - 404 NOT FOUND: If the specified User or Game does not exist.
+    """
     try:
         user_id = request.data.get('user_id')
         rating = request.data.get('rating')
