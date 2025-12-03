@@ -36,35 +36,22 @@
     
     h. Right click on the create connection, and click 'import SQL', selecting both 'schema.sql' and 'data.sql', or just run the code in each file individually
 
-# Group 15 Accessible Games Platform
 
-## Running the application:
+## Assumptions During Design and Development
 
-1. Clone into a new directory (not OneDrive) "_git clone https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform_"
-    
-    a. Run "_git pull_"
-    
-2. Open folder in VSCode (or equivalent)
+1. Game data, including icons, is stored on the local file system within our repository, assuming local storage is sufficient.
 
-3. To Install Dependancies run 'npm install'. This should automatically install all needed dependencies
+2. _RegisterView_ in _views.py_ does not include email verification, allowing use of invalid emails and assuming users can register without confirming their email.
 
-4. To run the backend Django server for API calls, open a new terminal (Ctrl+Shift+` in VSCode), run "_pip install django djangorest framework django-cors-headers_", then run "_python manage.py runserver_"
-    
-    a. Runs by default on _http://127.0.0.1:8000/_
+3. The _Speech_ component assumes users have browsers that support the Web Speech API and have granted constant microphone permissions.
 
-5. To run the frontend React server, open a **NEW** terminal (Ctrl+Shift+` in VSCode), run "_cd frontend_", then run "_npm install @latest_", then run "_npm install react-router@latest_",  then run "_npm run dev_"
-   
-    a. Runs by default on _http://localhost:5173/_
+4. Endpoints such as backend/api/user/profile/?user_id=X pass user ID's in URLs/POST requests, assuming no security risk from exposes user IDs or threat of XSS.
 
-6. To setup the database:
-    a. First install the Database Client extension by Database Client
-    b. Install Maria DB from https://mariadb.com/get-started-with-mariadb/
-    c. Open in command line and run 'CREATE DATABASE accessible_games_platform;', then 'SHOW DATABASES;' to verify
-    d. To connect the IDE open the Database Client on the left-hand tool bar, clicking add connection, naming it anything appropriate (e.g server or project)
-    e. Select MariaDB for server type
-    f. Host: 127.0.0.1  -- Port: 3306  -- Username: root  -- Password: comsc
-    g. Click 'connect'
-    h. Right click on the create connection, and click 'import SQL', selecting both 'schema.sql' and 'data.sql', or just run the code in each file individually
+5. Our web application contains no rate limiting, assuming no security risk from DDoS attacks.
+
+6. We assume React's default rendering is accessible enough for screen readers without the addition of ARIA attributes or specialised accessibility libraries.
+
+7. No CI/CD Pipeline assuming manual testing and deployment.
 
 
 ## Backend
