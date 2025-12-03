@@ -45,7 +45,7 @@
 
 3. The _Speech_ component assumes users have browsers that support the Web Speech API and have granted constant microphone permissions.
 
-4. Endpoints such as backend/api/user/profile/?user_id=X pass user ID's in URLs/POST requests, assuming no security risk from exposes user IDs or threat of XSS.
+4. Endpoints such as _backend/api/user/profile/?user_id=X_ pass user ID's in URLs/POST requests, assuming no security risk from exposes user IDs or threat of XSS.
 
 5. Our web application contains no rate limiting, assuming no security risk from DDoS attacks.
 
