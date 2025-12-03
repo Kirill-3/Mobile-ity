@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'backend.browse_games',
     'backend.favourites',
     'backend.forums',
+    'backend.profile',
 ]
 
 MIDDLEWARE = [

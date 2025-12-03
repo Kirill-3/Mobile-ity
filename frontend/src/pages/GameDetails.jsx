@@ -11,6 +11,7 @@ import "../styles/GameDetails.css";
  * GameDetails page component that displays detailed information about a specific game.
  * Shows game trailer, cover image, description, accessibility features, ratings, and purchase link.
  * Allows users to add/remove the game from their favourites.
+ * Allows users to add reviews and ratings to games.
  * 
  * @component
  * @returns {JSX.Element} The game details page with comprehensive game information
@@ -23,7 +24,6 @@ export default function GameDetails() {
   const { userId } = useAuth();
   const { isFavourited, favouriteLoading, toggleFavourite } = useFavourite(userId, id);
   const [error, setError] = useState(null);
-  // --- New Review State ---
   const [showForm, setShowForm] = useState(false);
   const [rating, setRating] = useState(5);
   const [text, setText] = useState("");
@@ -34,7 +34,6 @@ export default function GameDetails() {
   const formatRating = (val) => {const num = parseFloat(val);
     return isNaN(num) ? 'N/A' : num.toFixed(2);};
 
-  // Check for logged in user on mount
   useEffect(() => {
     const userStr = localStorage.getItem("user");
     if (userStr) {
@@ -57,7 +56,6 @@ export default function GameDetails() {
     return stars;
   };
 
-  // changed for review section to allow page to refresh after a review is submitted
   const fetchGame = async () => {
     setLoading(true);
     try {
@@ -80,7 +78,6 @@ export default function GameDetails() {
     fetchGame();
   }, [id]);
 
-  // Handle Review Submission
   const handleSubmitReview = async (e) => {
     e.preventDefault();
     if (!currentUser) {
@@ -99,11 +96,9 @@ export default function GameDetails() {
             })
         });
         if (response.ok) {
-            // Clear form and hide it
             setText("");
             setRating(5);
             setShowForm(false);
-            // Refresh game data to show new review and updated average
             await fetchGame(); 
         } else {
             const err = await response.json();
@@ -234,7 +229,6 @@ const handleDownloadClick = async (e) => {
         </section>
       )}
 
-      {/* --- Reviews Section ---*/}
       <section className="game-section reviews-section">
         <div className="reviews-header-row">
             <h2 className="review-title" style={{margin: 0}}>User Reviews</h2>
