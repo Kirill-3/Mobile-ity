@@ -37,6 +37,19 @@
     h. Right click on the create connection, and click 'import SQL', selecting both 'schema.sql' and 'data.sql', or just run the code in each file individually
 
 
+7. Running tests:
+
+    a. Run command 'npm install -D vitest @testing-library/react @testing-library/jest-dom @testing-library/user-event jsdom'
+
+    b. For frontend React tests, change directory into frontend, and run 'npm run test'.
+
+    c. For backend Django tests, in the project root, run 'python manage.py test'.
+
+
+## Additional Resources
+
+- Additional resources and onboarding information are located on our group's wiki.
+
 ## Assumptions During Design and Development
 
 1. Game data, including icons, is stored on the local file system within our repository, assuming local storage is sufficient.
