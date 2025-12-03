@@ -2,14 +2,31 @@ import React from 'react';
 // import './Footer.css'; // Removed this line to fix the error
 
 /**
+ * @file footer.jsx
+ * @description The site-wide footer component containing branding, navigation links, and contact information.
+ * This component uses internal CSS injection to ensure styling consistency without external dependencies.
+ */
+
+/**
  * Footer Component
- * This component will be displayed at the bottom of every page.
- * It contains copyright information and important site links.
+ * @description Displays the persistent page footer including the mission statement,
+ * quick navigation links, contact details, and a dynamic copyright year.
+ * * @component
+ * @returns {JSX.Element} The rendered footer DOM element containing styles and layout.
  */
 function Footer() {
-  // Get the current year automatically
+  /**
+   * Calculates the current year for the copyright notice.
+   * Ensures the footer date is always up-to-date without manual intervention.
+   * @type {number}
+   */
   const currentYear = new Date().getFullYear();
 
+  /**
+   * Internal CSS styles defined as a template string.
+   * Injected via a <style> tag to keep the component self-contained.
+   * @type {string}
+   */
   const styles = `
     .site-footer {
       background-color: #000000;
@@ -83,9 +100,11 @@ function Footer() {
 
   return (
     <>
+      {/* Inject styles directly into the DOM for this component */}
       <style>{styles}</style>
       <footer className="site-footer">
         <div className="footer-content">
+          {/* Section 1: Brand & Mission */}
           <div className="footer-section about">
             <h3 className="footer-title">Mobile-ity Game Platform</h3>
             <p>
@@ -94,6 +113,7 @@ function Footer() {
             </p>
           </div>
 
+          {/* Section 2: Navigation Links */}
           <div className="footer-section links">
             <h3 className="footer-title">Quick Links</h3>
             <ul>
@@ -104,12 +124,14 @@ function Footer() {
             </ul>
           </div>
 
+          {/* Section 3: Contact Info */}
           <div className="footer-section contact">
             <h3 className="footer-title">Contact Us</h3>
             <p>Email: inquiries@mobile-ity.com</p>
           </div>
         </div>
 
+        {/* Bottom Bar: Copyright */}
         <div className="footer-bottom">
           &copy; {currentYear} Mobile-ity | All Rights Reserved
         </div>

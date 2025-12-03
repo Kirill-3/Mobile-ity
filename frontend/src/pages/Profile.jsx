@@ -2,29 +2,66 @@ import React, { useState, useEffect } from 'react';
 import { User, Mail, Shield, Lock, Save, Edit2, X, LogOut, Heart, Check, AlertCircle, Accessibility, Loader } from 'lucide-react';
 import '../styles/Profile.css';
 
+/**
+ * @file Profile.jsx
+ * @description The user dashboard component allowing management of account details, 
+ * accessibility preferences, and security settings.
+ */
+
+/**
+ * Account Component (Default Export)
+ * * Renders the main user settings page with a tabbed interface.
+ * * Features:
+ * - Profile: View and edit username/email.
+ * - Accessibility: Toggle and save specific accessibility needs (visual/audio aids).
+ * - Security: Information on password management and account deletion.
+ * * @component
+ * @returns {JSX.Element} The rendered Account page.
+ */
 export default function Account() {
+  // --- State Management ---
   const [activeTab, setActiveTab] = useState('profile');
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(null); // The source of truth from DB
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [allOptions, setAllOptions] = useState([]);
-  const [selectedOptions, setSelectedOptions] = useState([]);
+  
+  // Accessibility Data
+  const [allOptions, setAllOptions] = useState([]); // List of available options from API
+  const [selectedOptions, setSelectedOptions] = useState([]); // User's specific selections
   const [isSavingAccess, setIsSavingAccess] = useState(false);
+
+  // Edit Mode States
   const [isEditing, setIsEditing] = useState(false);
-  const [tempUser, setTempUser] = useState(null);
+  const [tempUser, setTempUser] = useState(null); // Temporary state for form inputs
+  
+  // UI Feedback States
   const [notification, setNotification] = useState(null);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
+  /**
+   * Triggers the logout confirmation modal.
+   */
   const handleLogout = () => {
     setShowLogoutModal(true);
   };
   
+  /**
+   * Finalizes the logout process.
+   * Clears localStorage and redirects the user to the login landing page.
+   */
   const confirmLogout = () => {
     localStorage.removeItem("user");
     window.location.href = "/account";
   };
+
   const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
+  /**
+   * Effect Hook: Data Fetching
+   * Fetches user profile, available accessibility options, and user preferences on mount.
+   * Redirects or sets error if no user is found in localStorage.
+   */
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
@@ -40,17 +77,23 @@ export default function Account() {
       const userId = parsedUser.user.id;
 
       try {
+        // 1. Fetch User Profile
         const userRes = await fetch(`${API_BASE_URL}/api/user/profile/?user_id=${userId}`);
         if (!userRes.ok) throw new Error(`Server responded with ${userRes.status}`);
         const userData = await userRes.json();
         setUser(userData);
         setTempUser(userData);
+
+        // 2. Fetch System Accessibility Options
         const allOptsRes = await fetch(`${API_BASE_URL}/api/browse-games/accessibility-options/`);
         const allOptsData = await allOptsRes.json();
         setAllOptions(allOptsData);
+
+        // 3. Fetch User's Selected Accessibility Options
         const userOptsRes = await fetch(`${API_BASE_URL}/api/user/accessibility/?user_id=${userId}`);
         const userOptsData = await userOptsRes.json();
         setSelectedOptions(userOptsData.selected_ids || []);
+        
         setError(null);
       } catch (err) {
         console.error("Database Connection Error:", err);
@@ -63,6 +106,10 @@ export default function Account() {
     fetchData();
   }, [activeTab]);
 
+  /**
+   * Submits updated user profile data (username/email) to the backend.
+   * Updates localStorage on success to persist changes across reloads.
+   */
   const handleSaveProfile = async () => {
     try {
       const payload = { 
@@ -80,6 +127,8 @@ export default function Account() {
         setUser(tempUser);
         setIsEditing(false);
         showNotification('Profile updated successfully!');
+        
+        // Update LocalStorage to match new DB state
         const storedData = localStorage.getItem("user");
         if (storedData) {
             const parsedData = JSON.parse(storedData);
@@ -96,6 +145,10 @@ export default function Account() {
     }
   };
 
+  /**
+   * Toggles the selection state of a specific accessibility option ID.
+   * @param {number} id - The accessibility_id to toggle.
+   */
   const toggleAccessibilityOption = (id) => {
     if (selectedOptions.includes(id)) {
       setSelectedOptions(selectedOptions.filter(item => item !== id));
@@ -104,6 +157,9 @@ export default function Account() {
     }
   };
 
+  /**
+   * Saves the current list of selected accessibility options to the backend.
+   */
   const handleSaveAccessibility = async () => {
     setIsSavingAccess(true);
     try {
@@ -127,6 +183,9 @@ export default function Account() {
     }
   };
 
+  /**
+   * Cancels profile editing mode and reverts input fields to the original user data.
+   */
   const handleCancelEdit = () => {
     setTempUser(user);
     setIsEditing(false);
@@ -136,6 +195,10 @@ export default function Account() {
     setShowDeleteModal(true);
   };
 
+  /**
+   * Permanently deletes the user's account via API.
+   * On success, clears session storage and redirects to the account page.
+   */
   const confirmDeleteAccount = async () => {
     try {
       const res = await fetch(`${API_BASE_URL}/api/user/profile/`, {
@@ -158,10 +221,16 @@ export default function Account() {
     }
   };
 
+  /**
+   * Displays a temporary notification toast message.
+   * @param {string} msg - The message to display.
+   */
   const showNotification = (msg) => {
     setNotification(msg);
     setTimeout(() => setNotification(null), 3000);
   };
+
+  // --- Render Logic: Loading & Error States ---
 
   if (isLoading) {
     return (
@@ -192,6 +261,7 @@ export default function Account() {
     );
   }
 
+  // --- Render Logic: Main Content ---
   return (
     <div className="account">
       
@@ -210,6 +280,7 @@ export default function Account() {
 
       <div className="account-container">
         
+        {/* Sidebar Navigation */}
         <aside className="account-sidebar">
           <nav className="sidebar-nav" aria-label="Account sections">
             <div className="nav-group">
@@ -249,8 +320,10 @@ export default function Account() {
           </nav>
         </aside>
 
+        {/* Main Content Area */}
         <main className="account-main">
           
+          {/* Toast Notification */}
           {notification && (
             <div className="notification"
               style={{ position: 'fixed', bottom: '2rem', right: '2rem', zIndex: 1000, backgroundColor: '#111827', color: 'white', padding: '1rem 1.5rem', borderRadius: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.75rem', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)'}}>
@@ -261,6 +334,7 @@ export default function Account() {
             </div>
           )}
 
+          {/* TAB: Profile Information */}
           {activeTab === 'profile' && user && (
             <div className="content-card">
               <div className="card-header">
@@ -348,6 +422,7 @@ export default function Account() {
             </div>
           )}
 
+          {/* TAB: Accessibility Options */}
           {activeTab === 'accessibility' && (
             <div className="content-card">
               <div className="card-header">
@@ -392,6 +467,7 @@ export default function Account() {
             </div>
           )}
 
+          {/* TAB: Security Settings */}
           {activeTab === 'security' && (
             <div className="content-card">
               <div className="card-header">
@@ -430,6 +506,7 @@ export default function Account() {
         </main>
       </div>
 
+      {/* Logout Confirmation Modal */}
       {showLogoutModal && (
         <div className="logout-modal">
           <div className="logout-modal-content">
@@ -453,6 +530,7 @@ export default function Account() {
         </div>
       )}
 
+      {/* Delete Account Confirmation Modal */}
       {showDeleteModal && (
         <div className="logout-modal">
           <div className="logout-modal-content">
