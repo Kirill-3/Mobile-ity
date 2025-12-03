@@ -19,13 +19,21 @@
     a. Runs by default on _http://localhost:5173/_
 
 6. To setup the database:
+
     a. First install the Database Client extension by Database Client
+
     b. Install Maria DB from https://mariadb.com/get-started-with-mariadb/
+
     c. Open in command line and run 'CREATE DATABASE accessible_games_platform;', then 'SHOW DATABASES;' to verify
+
     d. To connect the IDE open the Database Client on the left-hand tool bar, clicking add connection, naming it anything appropriate (e.g server or project)
+
     e. Select MariaDB for server type
+
     f. Host: 127.0.0.1  -- Port: 3306  -- Username: root  -- Password: comsc
+
     g. Click 'connect'
+    
     h. Right click on the create connection, and click 'import SQL', selecting both 'schema.sql' and 'data.sql', or just run the code in each file individually
 
 
