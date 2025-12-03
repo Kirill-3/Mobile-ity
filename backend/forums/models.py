@@ -35,7 +35,7 @@ class ForumThread(models.Model):
 
     class Meta:
         db_table = 'forum_threads'
-        managed = False  # keep False if you don't want Django to manage migrations
+        managed = False  
 
     def __str__(self):
         return self.title
