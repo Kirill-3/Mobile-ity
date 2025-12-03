@@ -227,6 +227,20 @@ const handlePriceChange = (e) => {
     }
   }, []);
 
+const handleGameClick = async (gameId) => {
+  try {
+    await fetch(`http://127.0.0.1:8000/api/games/${gameId}/track-popularity/`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    });
+  } catch (err) {
+    console.error("Tracking error:", err);
+  }
+  navigate(`/games/${gameId}`);
+};
+
   // Debounced fetch (stable reference)
   const debounceFetch = useCallback(
     (query) => {
@@ -496,7 +510,7 @@ const handlePriceChange = (e) => {
             <div
               className="game-card"
               key={game.id}
-              onClick={() => (window.location.href = `/games/${game.id}`)}
+              onClick={() => handleGameClick(game.id)}
               style={{ cursor: "pointer" }}
             >
               <img
