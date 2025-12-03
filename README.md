@@ -8,7 +8,13 @@
     
 2. Open folder in VSCode (or equivalent)
 
-3. To Install Dependancies run 'npm install'. This should automatically install all needed dependencies
+3. To Install Dependancies run 'npm install'. You will also need the following dependencies:
+
+    a. npm install axios
+    b. npm install react-slideshow-image
+    c. npm install lucide-react
+    d. npm install react-speech-recognition
+    e. If you get an error asking if you have installed mysql client, run 'pip install mysqlclient' to install.
 
 4. To run the backend Django server for API calls, open a new terminal (Ctrl+Shift+` in VSCode), run "_pip install django djangorest framework django-cors-headers_", then run "_python manage.py runserver_"
     
@@ -151,10 +157,3 @@ Why MariaDB?
 - Secure by design with user roles and permission controls
 - Works seamlessly with Django ORM, reducing SQL injection risks
 - Familiar technology, allowing faster development with fewer setup issues
-
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
