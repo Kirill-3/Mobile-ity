@@ -1,7 +1,7 @@
 """
 API views for game details endpoints.
 """
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view 
 from rest_framework.response import Response
 from rest_framework import status
 from .models import Game, GameClickTracker, Review
