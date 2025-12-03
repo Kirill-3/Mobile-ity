@@ -89,9 +89,17 @@ The Django backend and React app can handle data very efficiently through APIs, 
 References:
 
 Dijkstra, E.W. (1974) E.W. Dijkstra Archive: On the role of scientific thought . Available at: https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD447.html (Accessed: November 4, 2025).
+
+
 Hunt, A. and Thomas, D. (2019) “The Pragmatic Programmer: your journey to mastery, 20th Anniversary Edition, 2nd Edition,” in The Pragmatic Programmer. 2nd edn. Available at: https://learning.oreilly.com/library/view/the-pragmatic-programmer/9780135956977/f_0027.xhtml#dry (Accessed: November 4, 2025).
+
+
 Letusheva, V. (2024) The State of Django 2024 | The PyCharm Blog. Available at: https://blog.jetbrains.com/pycharm/2024/06/the-state-of-django/ (Accessed: November 4, 2025).
+
+
 Marketing Agency Cardiff (2025) Why Django and React Are a Perfect Match for Web Development. Available at: https://marketingagencycardiff.co.uk/2025/07/22/why-use-django-and-react-together-for-web-development/ (Accessed: November 4, 2025).
+
+
 Wikipedia Contributors (2025) Django (web framework) - Wikipedia. Available at: https://en.wikipedia.org/wiki/Django_(web_framework) (Accessed: November 4, 2025)
 
 ## Frontend
@@ -115,8 +123,14 @@ References:
 
 
 GeeksforGeeks (2024). What is React? [online] GeeksforGeeks. Available at: https://www.geeksforgeeks.org/reactjs/what-is-react/.
+
+
 Wieruch, R. (n.d.). React Router 6: Private Routes (alias Protected Routes). [online] www.robinwieruch.de. Available at: https://www.robinwieruch.de/react-router-private-routes/.
+
+
 Anon, (2024). Why Use React for Web Development: The Benefits of the React Framework. [online] Available at: https://fullscale.io/blog/why-use-react-for-web-development/.
+
+
 BPP Learning Media (2014). ACCA Essentials P3 Business Analysis Passcards 2014. BPP Learning Media.
 
 ## Database
