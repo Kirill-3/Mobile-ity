@@ -70,6 +70,7 @@ def track_game_popularity(request, game_id):
 
     except Game.DoesNotExist:
         return Response({'error': 'Game not found'}, status=404)
+    
 # API to save Review
 @api_view(['POST'])
 def add_review(request, pk):
