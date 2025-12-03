@@ -22,7 +22,7 @@ export default function BrowseGames() {
   const [genresOptions, setGenresOptions] = useState([]);
   const [maxPriceLimit, setMaxPriceLimit] = useState(100);
   const [games, setGames] = useState([]);
-  const debounceTimeout = useRef(null);
+  const debounceTimeout = useRef(null); 
   const navigate = useNavigate();
   const [selectedFilters, setSelectedFilters] = useState({
   searchTerm: '',
