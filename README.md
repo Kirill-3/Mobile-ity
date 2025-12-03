@@ -56,6 +56,19 @@
 
 - Additional resources and onboarding information are located on our group's wiki.
 
+Wiki links
+- [Accessibility Checklist](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Accessibility-Checklist)
+- [C4 Model Architecture Diagrams](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/C4-Model-Architecture-Diagrams)
+- [Code Of Conduct](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Code-Of-Conduct)
+- [Compile Instructions](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Compile-Instructions)
+- [Database Setup Details](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Database-Setup-Details)
+- [Problem Definition](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Problem-Definition)
+    -[Requirements](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Problem-Definition/Requirements)
+- Tech stack
+    -[Backend](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Tech-Stack/Backend)
+    -[Frontend](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Tech-Stack/Frontend)
+    -[Learning Resources](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Tech-Stack/Learning-Resources)
+[Working Agreement](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Working-Agreement)
 ## Assumptions During Design and Development
 
 1. Game data, including icons, is stored on the local file system within our repository, assuming local storage is sufficient.
