@@ -174,3 +174,5 @@ CORS_TRUSTED_ORIGINS = [
 ]
 
 CORS_ALLOW_CREDENTIALS = True
+
+TEST_RUNNER = 'backend.test_runner.ManagedModelTestRunner'

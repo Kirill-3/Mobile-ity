@@ -128,6 +128,8 @@ class GameClickTracker(models.Model):
     session_key = models.CharField(max_length=40, null=True, blank=True)
 
     class Meta:
+        db_table = 'games_details_gameclicktracker'
+        managed = False
         # Ensures one session cannot spam the same game
         unique_together = ('game', 'session_key')
 
