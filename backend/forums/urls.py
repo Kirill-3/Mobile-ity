@@ -1,3 +1,11 @@
+"""
+URL configuration for the Forums module.
+
+This module defines all API routes related to forum categories,
+threads, and posts, including listing, detail views, and creation
+of new threads and posts.
+"""
+
 from django.urls import path
 from .views import ForumCategoryList, ForumThreadList, ForumCategoryDetail, ForumThreadList, ForumThreadDetail, ForumPostListCreate
 
