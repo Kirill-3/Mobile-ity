@@ -8,7 +8,7 @@ export default function Account() {
 
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
-  const [messageType, setMessageType] = useState(""); 
+  const [messageType, setMessageType] = useState("");
 
   const triggerError = (msg) => {
     setMessageType("error");
@@ -31,14 +31,19 @@ export default function Account() {
 
       const text = await response.text();
       let data = {};
+
       try {
         data = text ? JSON.parse(text) : {};
-      } catch {}
+      } catch {
+        data = {};
+      }
 
       if (response.ok) {
         setMessageType("success");
         setMessage("Login successful!");
         localStorage.setItem("user", JSON.stringify(data));
+
+        // Redirect to profile then browse-games
         window.location.href = "/profile";
 
         setTimeout(() => {
@@ -47,7 +52,7 @@ export default function Account() {
       } else {
         triggerError(data.error || "Incorrect email or password.");
       }
-    } catch (err) {
+    } catch {
       triggerError("Network error. Please try again.");
     }
 
@@ -55,10 +60,7 @@ export default function Account() {
   };
 
   return (
-    <div
-      className="center-page"
-      style={{ flexDirection: "column", alignItems: "center" }}
-    >
+    <div className="center-page" style={{ flexDirection: "column", alignItems: "center" }}>
       {message && (
         <div
           className={`alert ${
@@ -86,6 +88,7 @@ export default function Account() {
       >
         <h2 style={{ marginBottom: 10, textAlign: "center" }}>Sign In</h2>
 
+        {/* Email */}
         <label htmlFor="email" style={{ textAlign: "left", fontWeight: 500 }}>
           Email Address
         </label>
@@ -93,8 +96,8 @@ export default function Account() {
           id="email"
           type="email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
           required
+          onChange={(e) => setEmail(e.target.value)}
           style={{
             padding: 10,
             borderRadius: 6,
@@ -103,6 +106,7 @@ export default function Account() {
           }}
         />
 
+        {/* Password */}
         <label htmlFor="password" style={{ textAlign: "left", fontWeight: 500 }}>
           Password
         </label>
@@ -112,17 +116,18 @@ export default function Account() {
             id="password"
             type={showPassword ? "text" : "password"}
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
             required
+            onChange={(e) => setPassword(e.target.value)}
             style={{
               padding: "10px 40px 10px 10px",
               borderRadius: 6,
               border: "1px solid #ccc",
               fontSize: 16,
-              fontFamily: "Arial, sans-serif",
               width: "100%",
             }}
           />
+
+          {/* Show/Hide Password Button */}
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
@@ -130,11 +135,11 @@ export default function Account() {
               position: "absolute",
               right: 10,
               top: "60%",
-              transform: "translateY(-50%)", 
+              transform: "translateY(-50%)",
               background: "none",
               border: "none",
               cursor: "pointer",
-              color: "#000000",
+              color: "#000",
               fontWeight: 600,
               fontSize: 16,
             }}
@@ -143,6 +148,7 @@ export default function Account() {
           </button>
         </div>
 
+        {/* Submit */}
         <button
           type="submit"
           disabled={loading}
@@ -162,6 +168,7 @@ export default function Account() {
           {loading ? "Signing in..." : "Sign In"}
         </button>
 
+        {/* Forgot Password */}
         <div style={{ marginTop: 16, textAlign: "center", fontSize: 15 }}>
           <span
             style={{
@@ -174,15 +181,16 @@ export default function Account() {
           </span>
         </div>
 
+        {/* Redirect to Register */}
         <div style={{ marginTop: 16, textAlign: "center", fontSize: 15 }}>
-          Don't have an account?{" "}
+          Don’t have an account?{" "}
           <span
+            onClick={() => (window.location.href = "/register")}
             style={{
               color: "#1976d2",
               cursor: "pointer",
               textDecoration: "underline",
             }}
-            onClick={() => (window.location.href = "/register")}
           >
             Register now!
           </span>

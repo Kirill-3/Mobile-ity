@@ -8,7 +8,13 @@
     
 2. Open folder in VSCode (or equivalent)
 
-3. To Install Dependancies run 'npm install'. This should automatically install all needed dependencies
+3. To Install Dependancies run 'npm install'. You will also need the following dependencies:
+
+    a. npm install axios
+    b. npm install react-slideshow-image
+    c. npm install lucide-react
+    d. npm install react-speech-recognition
+    e. If you get an error asking if you have installed mysql client, run 'pip install mysqlclient' to install.
 
 4. To run the backend Django server for API calls, open a new terminal (Ctrl+Shift+` in VSCode), run "_pip install django djangorest framework django-cors-headers_", then run "_python manage.py runserver_"
     
@@ -37,6 +43,32 @@
     h. Right click on the create connection, and click 'import SQL', selecting both 'schema.sql' and 'data.sql', or just run the code in each file individually
 
 
+7. Running tests:
+
+    a. Run command 'npm install -D vitest @testing-library/react @testing-library/jest-dom @testing-library/user-event jsdom'
+
+    b. For frontend React tests, change directory into frontend, and run 'npm run test'.
+
+    c. For backend Django tests, in the project root, run 'python manage.py test'.
+
+
+## Additional Resources
+
+- Additional resources and onboarding information are located on our group's wiki.
+
+Wiki links
+- [Accessibility Checklist](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Accessibility-Checklist)
+- [C4 Model Architecture Diagrams](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/C4-Model-Architecture-Diagrams)
+- [Code Of Conduct](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Code-Of-Conduct)
+- [Compile Instructions](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Compile-Instructions)
+- [Database Setup Details](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Database-Setup-Details)
+- [Problem Definition](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Problem-Definition)
+    -[Requirements](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Problem-Definition/Requirements)
+- Tech stack
+    -[Backend](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Tech-Stack/Backend)
+    -[Frontend](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Tech-Stack/Frontend)
+    -[Learning Resources](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Tech-Stack/Learning-Resources)
+- [Working Agreement](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Working-Agreement)
 ## Assumptions During Design and Development
 
 1. Game data, including icons, is stored on the local file system within our repository, assuming local storage is sufficient.
@@ -138,10 +170,3 @@ Why MariaDB?
 - Secure by design with user roles and permission controls
 - Works seamlessly with Django ORM, reducing SQL injection risks
 - Familiar technology, allowing faster development with fewer setup issues
-
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
