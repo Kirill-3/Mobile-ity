@@ -54,6 +54,7 @@ export default function Register() {
         data = {};
       }
 
+      {/* Handle Response */}
       if (response.ok) {
         setMessageType("success");
         setMessage("Registration successful! Redirecting...");
@@ -85,28 +86,31 @@ export default function Register() {
         <form onSubmit={handleSubmit} className="register-form">
           <h2>Register</h2>
 
+          {/* Email Input */}
           <label htmlFor="email">Email Address</label>
           <input
-            id = 'email'
+            id="email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
 
+          {/* Username Input */}
           <label htmlFor="username">Username</label>
           <input
-            id = 'username'
+            id="username"
             type="username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             required
           />
 
+          {/* Password Input */}
           <label htmlFor="password">Password</label>
           <div style={{ position: "relative" }}>
             <input
-              id = 'password'
+              id="password"
               type={showPassword ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -117,6 +121,7 @@ export default function Register() {
               }}
             />
 
+            {/* Show/Hide Password Button */}
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
@@ -136,10 +141,11 @@ export default function Register() {
             </button>
           </div>
 
+          {/* Re-enter Password Input */}
           <label htmlFor="repassword">Re-enter Password</label>
           <div style={{ position: "relative" }}>
             <input
-              id = 'repassword'
+              id="repassword"
               type={showRePassword ? "text" : "password"}
               value={rePassword}
               onChange={(e) => setRePassword(e.target.value)}
@@ -150,6 +156,7 @@ export default function Register() {
               }}
             />
 
+            {/* Show/Hide Re-enter Password Button */}
             <button
               type="button"
               onClick={() => setShowRePassword(!showRePassword)}
@@ -169,6 +176,7 @@ export default function Register() {
             </button>
           </div>
 
+          {/* Submit Button */}
           <button type="submit">Create!</button>
 
           <div className="login-redirect">

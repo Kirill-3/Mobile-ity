@@ -24,16 +24,10 @@ export default function Account() {
     localStorage.removeItem("user");
     window.location.href = "/account";
   };
-
-  // Security for HTTPS
   const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
-
-  // Fetch Data
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
-      
-      // 1. Get the logged-in user
       const storedData = localStorage.getItem("user");
       
       if (!storedData) {
@@ -46,24 +40,17 @@ export default function Account() {
       const userId = parsedUser.user.id;
 
       try {
-        // 2. Send the ID to the backend
         const userRes = await fetch(`${API_BASE_URL}/api/user/profile/?user_id=${userId}`);
         if (!userRes.ok) throw new Error(`Server responded with ${userRes.status}`);
         const userData = await userRes.json();
-      
         setUser(userData);
         setTempUser(userData);
-
-        // 3. Get Accessibility Options
         const allOptsRes = await fetch(`${API_BASE_URL}/api/browse-games/accessibility-options/`);
         const allOptsData = await allOptsRes.json();
         setAllOptions(allOptsData);
-
-        // 4. Get User's Selected Options
         const userOptsRes = await fetch(`${API_BASE_URL}/api/user/accessibility/?user_id=${userId}`);
         const userOptsData = await userOptsRes.json();
         setSelectedOptions(userOptsData.selected_ids || []);
-
         setError(null);
       } catch (err) {
         console.error("Database Connection Error:", err);
@@ -78,39 +65,29 @@ export default function Account() {
 
   const handleSaveProfile = async () => {
     try {
-      // 1. Prepare to save the current user ID
       const payload = { 
         username: tempUser.username,
         email: tempUser.email,
         user_id: user.id 
       };
-      
       const res = await fetch(`${API_BASE_URL}/api/user/profile/`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      
       const data = await res.json();
-
       if (res.ok) {
-        // 2. Update the UI state
         setUser(tempUser);
         setIsEditing(false);
         showNotification('Profile updated successfully!');
-
-        // 3. Update LocalStorage so the change persists on refresh
         const storedData = localStorage.getItem("user");
         if (storedData) {
             const parsedData = JSON.parse(storedData);
-            // Update the stored details
             parsedData.user.username = tempUser.username;
             parsedData.user.email = tempUser.email;
             localStorage.setItem("user", JSON.stringify(parsedData));
         }
-
       } else {
-        // Show the specific error from the backend
         showNotification(data.error || 'Failed to update profile');
       }
     } catch (err) {
@@ -119,7 +96,6 @@ export default function Account() {
     }
   };
 
-  // Toggle selection of accessibility option
   const toggleAccessibilityOption = (id) => {
     if (selectedOptions.includes(id)) {
       setSelectedOptions(selectedOptions.filter(item => item !== id));
@@ -139,7 +115,6 @@ export default function Account() {
                 accessibility_ids: selectedOptions
             })
         });
-
         if (res.ok) {
             showNotification("Accessibility needs saved successfully!");
         } else {
@@ -168,7 +143,6 @@ export default function Account() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ user_id: user.id })
       });
-
       if (res.ok) {
         localStorage.removeItem("user");
         window.location.href = "/account";
@@ -189,7 +163,6 @@ export default function Account() {
     setTimeout(() => setNotification(null), 3000);
   };
 
-  // Loading State
   if (isLoading) {
     return (
       <div className="loading-container">
@@ -199,7 +172,6 @@ export default function Account() {
     );
   }
 
-  // Error State
   if (error) {
     return (
       <div className="error-container">
@@ -223,7 +195,6 @@ export default function Account() {
   return (
     <div className="account">
       
-      {/* Top Header */}
       <div className="account-header">
         <div className="header-content">
           <div className="header-title">
@@ -237,10 +208,8 @@ export default function Account() {
         </div>
       </div>
 
-      {/* Main Layout Container */}
       <div className="account-container">
         
-        {/* Sidebar Navigation */}
         <aside className="account-sidebar">
           <nav className="sidebar-nav" aria-label="Account sections">
             <div className="nav-group">
@@ -266,7 +235,6 @@ export default function Account() {
                 Security
               </button>
 
-              {/* LOG OUT BUTTON */}
               <div className="logout-section">
                 <button
                   onClick={handleLogout}
@@ -281,10 +249,8 @@ export default function Account() {
           </nav>
         </aside>
 
-        {/* Main Content Area */}
         <main className="account-main">
           
-          {/* Notification Toast */}
           {notification && (
             <div className="notification"
               style={{ position: 'fixed', bottom: '2rem', right: '2rem', zIndex: 1000, backgroundColor: '#111827', color: 'white', padding: '1rem 1.5rem', borderRadius: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.75rem', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)'}}>
@@ -295,7 +261,6 @@ export default function Account() {
             </div>
           )}
 
-          {/* PROFILE TAB */}
           {activeTab === 'profile' && user && (
             <div className="content-card">
               <div className="card-header">
@@ -383,7 +348,6 @@ export default function Account() {
             </div>
           )}
 
-          {/* ACCESSIBILITY TAB */}
           {activeTab === 'accessibility' && (
             <div className="content-card">
               <div className="card-header">
@@ -428,7 +392,6 @@ export default function Account() {
             </div>
           )}
 
-          {/* SECURITY TAB */}
           {activeTab === 'security' && (
             <div className="content-card">
               <div className="card-header">
@@ -466,7 +429,7 @@ export default function Account() {
 
         </main>
       </div>
-      {/* Logout Modal */}
+
       {showLogoutModal && (
         <div className="logout-modal">
           <div className="logout-modal-content">
@@ -489,7 +452,7 @@ export default function Account() {
           </div>
         </div>
       )}
-      {/* Delete Modal */}
+
       {showDeleteModal && (
         <div className="logout-modal">
           <div className="logout-modal-content">

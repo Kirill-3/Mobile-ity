@@ -1,7 +1,7 @@
 """
 API views for game details endpoints.
 """
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view 
 from rest_framework.response import Response
 from rest_framework import status
 from .models import Game, GameClickTracker, Review
@@ -70,7 +70,7 @@ def track_game_popularity(request, game_id):
 
     except Game.DoesNotExist:
         return Response({'error': 'Game not found'}, status=404)
-# API to save Review
+
 @api_view(['POST'])
 def add_review(request, pk):
     try:
@@ -78,23 +78,16 @@ def add_review(request, pk):
         rating = request.data.get('rating')
         review_text = request.data.get('review_text')
 
-        # Basic Validation
         if not all([user_id, rating, review_text]):
              return Response({"error": "Missing fields"}, status=status.HTTP_400_BAD_REQUEST)
-
-        # Get instances
         user = Users.objects.get(id=user_id)
         game = Game.objects.get(id=pk)
-
-        # Create Review
         review = Review.objects.create(
             user=user,
             game=game,
             rating=rating,
             review_text=review_text
         )
-
-        # Return the new review data
         serializer = ReviewSerializer(review)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
 
