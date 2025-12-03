@@ -68,7 +68,7 @@ Wiki links
     -[Backend](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Tech-Stack/Backend)
     -[Frontend](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Tech-Stack/Frontend)
     -[Learning Resources](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Tech-Stack/Learning-Resources)
-[Working Agreement](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Working-Agreement)
+- [Working Agreement](https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform/-/wikis/Working-Agreement)
 ## Assumptions During Design and Development
 
 1. Game data, including icons, is stored on the local file system within our repository, assuming local storage is sufficient.
