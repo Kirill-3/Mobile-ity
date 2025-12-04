@@ -4,8 +4,17 @@ Serializers for game details API endpoints.
 from rest_framework import serializers
 from .models import Game, Genre, Review
 
-# Reviews
 class ReviewSerializer(serializers.ModelSerializer):
+    """
+    Serializer for the Review model.
+
+    This serializer handles the validation and serialization of review data.
+    It includes a custom read-only field to flatten the related User object,
+    exposing just the username for frontend display purposes.
+
+    Attributes:
+        username (CharField): Read-only field that fetches the 'username' from the related User model.
+    """
     username = serializers.CharField(source='user.username', read_only=True)
 
     class Meta:

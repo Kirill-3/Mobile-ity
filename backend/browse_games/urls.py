@@ -1,3 +1,10 @@
+"""
+URL patterns for the Browse Games API.
+
+Provides endpoints to list games, accessibility options, genres,
+and the maximum price filter.
+"""
+
 from django.urls import path
 from .views import GamesList, AccessibilityOptionsList, GenresList, MaxPrice
 from backend.games_details.views import track_game_popularity

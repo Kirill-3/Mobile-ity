@@ -1,22 +1,35 @@
 from django.test import TestCase, Client
 from django.urls import reverse
 from datetime import date
-from backend.games_details.models import (Game, Genre, GameClickTracker, Review, AccessibilityOption, GameAccessibilityOption)
-from backend.browse_games.models import Users # Needed for reviews
 
-# Make test tables managed
+# 1. IMPORT FROM GAMES_DETAILS (Plural Names)
+from backend.games_details.models import (
+    Game, 
+    Genre, 
+    GameClickTracker, 
+    Review, 
+    AccessibilityOptions,      # Plural
+    GameAccessibilityOptions   # Plural
+)
+
+# 2. IMPORT USERS FROM BROWSE_GAMES
+from backend.browse_games.models import Users
+
+# --- MANAGED HACK ---
+# Force Django to create test tables for ALL models
 Game._meta.managed = True
 Genre._meta.managed = True
 GameClickTracker._meta.managed = True
 Review._meta.managed = True
-AccessibilityOption._meta.managed = True
-GameAccessibilityOption._meta.managed = True
+AccessibilityOptions._meta.managed = True
+GameAccessibilityOptions._meta.managed = True
 Users._meta.managed = True
 
 class PopularityTrackingTest(TestCase):
     def setUp(self):
         self.client = Client()
         self.genre = Genre.objects.create(genre_name="Test Strategy")
+        
         self.game = Game.objects.create(
             title="Clash Royal",
             genre=self.genre,
@@ -57,9 +70,9 @@ class GameListFilterSortTest(TestCase):
         self.action = Genre.objects.create(genre_name="Action")
         self.rpg = Genre.objects.create(genre_name="RPG")
 
-        # Create Options (Using Singular Class)
-        self.blind_support = AccessibilityOption.objects.create(accessibility_name="Blindness Support")
-        self.deaf_support = AccessibilityOption.objects.create(accessibility_name="Deafness Support")
+        # Create Options (Using Plural Class)
+        self.blind_support = AccessibilityOptions.objects.create(accessibility_name="Blindness Support")
+        self.deaf_support = AccessibilityOptions.objects.create(accessibility_name="Deafness Support")
 
         # Create Games
         self.game_a = Game.objects.create(
@@ -74,8 +87,8 @@ class GameListFilterSortTest(TestCase):
             review_count=10
         )
         
-        # Link using Singular Junction Table
-        GameAccessibilityOption.objects.create(game=self.game_a, accessibility_option=self.blind_support)
+        # Link using Plural Junction Table
+        GameAccessibilityOptions.objects.create(game=self.game_a, accessibility_option=self.blind_support)
 
         self.game_b = Game.objects.create(
             title="Retro RPG",
@@ -88,7 +101,7 @@ class GameListFilterSortTest(TestCase):
             description="Classic fun",
             review_count=5
         )
-        GameAccessibilityOption.objects.create(game=self.game_b, accessibility_option=self.deaf_support)
+        GameAccessibilityOptions.objects.create(game=self.game_b, accessibility_option=self.deaf_support)
 
         self.game_c = Game.objects.create(
             title="Action Hero 2",
@@ -118,6 +131,7 @@ class GameListFilterSortTest(TestCase):
         self.assertEqual(len(data), 2)
 
     def test_filter_by_accessibility(self):
+        # NOTE: Ensure your View logic handles 'accessibility' vs 'accessibility_options'
         response = self.client.get(self.list_url, {'accessibility': 'Blindness Support'})
         self.assertEqual(response.status_code, 200)
         data = response.json()

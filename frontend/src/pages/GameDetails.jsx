@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import { normalizeIconUrl } from '../utils/iconUtils';
@@ -11,6 +12,7 @@ import "../styles/GameDetails.css";
  * GameDetails page component that displays detailed information about a specific game.
  * Shows game trailer, cover image, description, accessibility features, ratings, and purchase link.
  * Allows users to add/remove the game from their favourites.
+ * Allows users to add accessibility reviews and ratings to games.
  * 
  * @component
  * @returns {JSX.Element} The game details page with comprehensive game information
@@ -23,7 +25,6 @@ export default function GameDetails() {
   const { userId } = useAuth();
   const { isFavourited, favouriteLoading, toggleFavourite } = useFavourite(userId, id);
   const [error, setError] = useState(null);
-  // --- New Review State ---
   const [showForm, setShowForm] = useState(false);
   const [rating, setRating] = useState(5);
   const [text, setText] = useState("");
@@ -34,7 +35,6 @@ export default function GameDetails() {
   const formatRating = (val) => {const num = parseFloat(val);
     return isNaN(num) ? 'N/A' : num.toFixed(2);};
 
-  // Check for logged in user on mount
   useEffect(() => {
     const userStr = localStorage.getItem("user");
     if (userStr) {
@@ -57,7 +57,6 @@ export default function GameDetails() {
     return stars;
   };
 
-  // changed for review section to allow page to refresh after a review is submitted
   const fetchGame = async () => {
     setLoading(true);
     try {
@@ -80,7 +79,6 @@ export default function GameDetails() {
     fetchGame();
   }, [id]);
 
-  // Handle Review Submission
   const handleSubmitReview = async (e) => {
     e.preventDefault();
     if (!currentUser) {
@@ -99,15 +97,13 @@ export default function GameDetails() {
             })
         });
         if (response.ok) {
-            // Clear form and hide it
             setText("");
             setRating(5);
             setShowForm(false);
-            // Refresh game data to show new review and updated average
             await fetchGame(); 
         } else {
             const err = await response.json();
-            alert(err.error || "Failed to submit review");
+            alert(err.error || "Failed to submit review"); 
         }
     } catch (err) {
         console.error(err);
@@ -235,7 +231,6 @@ const handleDownloadClick = async (e) => {
         </section>
       )}
 
-      {/* --- Reviews Section ---*/}
       <section className="game-section reviews-section">
         <div className="reviews-header-row">
             <h2 className="review-title" style={{margin: 0}}>User Reviews</h2>
@@ -270,7 +265,7 @@ const handleDownloadClick = async (e) => {
             )}
         </div>
         
-        {/* --- REVIEW SUBMISSION FORM --- */}
+
         {showForm && (
             <div className="review-form-container">
                 <h3>Write a Review</h3>
@@ -311,7 +306,6 @@ const handleDownloadClick = async (e) => {
             </div>
         )}
 
-        {/* --- REVIEWS LIST --- */}
         {game.reviews && game.reviews.length > 0 ? (
           <div className="reviews-list">
             {[...game.reviews]
@@ -343,7 +337,7 @@ const handleDownloadClick = async (e) => {
           <p className="no-reviews">No reviews yet for this game.</p>
         )}
       </section>
-      {/* Login in to leave a review */}
+
       {showLoginModal && (
         <div className="login-modal">
           <div className="login-modal-content">

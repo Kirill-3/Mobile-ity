@@ -3,8 +3,17 @@ import "../styles/Threads.css";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 
+/**
+ * Threads page component.
+ * Displays all threads under a forum category.
+ * Allows logged-in users to create new threads.
+ *
+ * @component
+ * @returns {JSX.Element} The threads page with category info and thread list
+ */
 export default function Threads() {
   const { categorySlug } = useParams();
+
   const [threads, setThreads] = useState([]);
   const [category, setCategory] = useState({ name: "", description: "" });
   const [loading, setLoading] = useState(true);
@@ -13,14 +22,16 @@ export default function Threads() {
   const [showModal, setShowModal] = useState(false);
   const [newThreadTitle, setNewThreadTitle] = useState("");
   const [newThreadDescription, setNewThreadDescription] = useState("");
-
   const [showLoginRequired, setShowLoginRequired] = useState(false);
 
-  const stored = localStorage.getItem("user");
-  const parsedUser = stored ? JSON.parse(stored) : null;
+  // Retrieve user ID from localStorage
+  const storedUser = localStorage.getItem("user");
+  const parsedUser = storedUser ? JSON.parse(storedUser) : null;
   const userId = parsedUser?.user?.id;
 
-
+  /**
+   * Fetch category info and threads from the API.
+   */
   useEffect(() => {
     setLoading(true);
     setError(null);
@@ -50,8 +61,11 @@ export default function Threads() {
       });
   }, [categorySlug]);
 
+  /**
+   * Handle creating a new thread.
+   */
   const handleSaveThread = () => {
-    if (!newThreadTitle) return alert("Please enter a title");
+    if (!newThreadTitle.trim()) return alert("Please enter a title");
 
     const slug = newThreadTitle.toLowerCase().replace(/\s+/g, "-");
 
@@ -61,11 +75,14 @@ export default function Threads() {
       body: JSON.stringify({
         title: newThreadTitle,
         slug,
-        description: newThreadDescription, 
-        created_by: userId
+        description: newThreadDescription,
+        created_by: userId,
       }),
     })
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to create thread");
+        return res.json();
+      })
       .then((thread) => {
         setThreads([thread, ...threads]);
         setShowModal(false);
@@ -75,12 +92,13 @@ export default function Threads() {
       .catch((err) => alert(err.message));
   };
 
+  // Render loading or error states
   if (loading) return <div className="center-page">Loading threads...</div>;
   if (error) return <div className="center-page">Error: {error}</div>;
 
   return (
     <div className="center-page">
-      {/* Category info */}
+      {/* Category Info */}
       <h1 className="threads-title">{category.name}</h1>
       <p className="threads-description">{category.description}</p>
 
@@ -89,65 +107,65 @@ export default function Threads() {
         <Link to="/forums">Categories</Link> &gt; {category.name}
       </p>
 
-      {/* New thread button */}
+      {/* New Thread Button */}
       <div className="new-thread-container">
         <button
           className="new-thread-button"
           aria-label="Create a new thread"
-           onClick={() => {
+          onClick={() => {
             if (!userId) {
               setShowLoginRequired(true);
-            return;
-    }
-    setShowModal(true);
-  }}
+              return;
+            }
+            setShowModal(true);
+          }}
         >
           ➕ New Thread
         </button>
       </div>
-{/* Threads list */}
-<div className="threads-container">
-  {threads.length === 0 ? (
-    <p>No threads yet. Be the first to create one!</p>
-  ) : (
-    threads.map((thread) => (
-      <Link
-        to={`/forums/${categorySlug}/${thread.slug}`}
-        key={thread.id}
-        className="thread-card"
-        tabIndex="0"
-        aria-label={`Thread titled ${thread.title}, created by ${thread.created_by}, last updated ${new Date(thread.last_post_at).toLocaleString()}`}
-      >
-        <h2>
-          <span role="img" aria-label="Thread">
-            📝
-          </span>{" "}
-          {thread.title}
-        </h2>
 
-        {thread.description && (
-          <p className="thread-description">{thread.description}</p>
+      {/* Threads List */}
+      <div className="threads-container">
+        {threads.length === 0 ? (
+          <p>No threads yet. Be the first to create one!</p>
+        ) : (
+          threads.map((thread) => (
+            <Link
+              to={`/forums/${categorySlug}/${thread.slug}`}
+              key={thread.id}
+              className="thread-card"
+              tabIndex="0"
+              aria-label={`Thread titled ${thread.title}, created by ${thread.created_by}, last updated ${new Date(
+                thread.last_post_at
+              ).toLocaleString()}`}
+            >
+              <h2>
+                <span role="img" aria-label="Thread">
+                  📝
+                </span>{" "}
+                {thread.title}
+              </h2>
+              {thread.description && (
+                <p className="thread-description">{thread.description}</p>
+              )}
+              <p className="thread-meta">
+                <span role="img" aria-label="Creator">
+                  👤
+                </span>{" "}
+                {thread.created_by}
+              </p>
+              <p className="thread-meta">
+                <span role="img" aria-label="Last updated">
+                  ⏱️
+                </span>{" "}
+                Last updated: {new Date(thread.last_post_at).toLocaleString()}
+              </p>
+            </Link>
+          ))
         )}
+      </div>
 
-        <p className="thread-meta">
-          <span role="img" aria-label="Creator">
-            👤
-          </span>{" "}
-          {thread.created_by}
-        </p>
-        <p className="thread-meta">
-          <span role="img" aria-label="Last updated">
-            ⏱️
-          </span>{" "}
-          Last updated: {new Date(thread.last_post_at).toLocaleString()}
-        </p>
-      </Link>
-    ))
-  )}
-</div>
-
-
-      {/* Modal */}
+      {/* Create Thread Modal */}
       {showModal && (
         <div className="modal-overlay">
           <div className="modal">
@@ -179,20 +197,17 @@ export default function Threads() {
         </div>
       )}
 
+      {/* Login-required Modal */}
       {showLoginRequired && (
         <div className="modal-overlay">
           <div className="modal login-required-modal">
             <h2>Sign In Required</h2>
             <p>You must be signed in to create a new thread.</p>
-
             <div className="login-required-buttons">
               <Link to="/account">
                 <button>Go to Sign In</button>
               </Link>
-
-              <button onClick={() => setShowLoginRequired(false)}>
-                Cancel
-              </button>
+              <button onClick={() => setShowLoginRequired(false)}>Cancel</button>
             </div>
           </div>
         </div>

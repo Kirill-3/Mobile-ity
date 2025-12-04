@@ -1,7 +1,7 @@
 """
 API views for game details endpoints.
 """
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view 
 from rest_framework.response import Response
 from rest_framework import status
 from .models import Game, GameClickTracker, Review
@@ -74,28 +74,44 @@ def track_game_popularity(request, game_id):
 # API to save Review
 @api_view(['POST'])
 def add_review(request, pk):
+    """
+    Creates a new review for a specific game.
+
+    This endpoint allows a registered user to submit a rating and text review 
+    for a game identified by its primary key (pk).
+
+    Args:
+        request (Request): The DRF request object containing data (user_id, rating, review_text).
+        pk (int): The primary key (ID) of the game being reviewed.
+
+    Expected JSON Payload:
+        {
+            "user_id": int,
+            "rating": int,
+            "review_text": str
+        }
+
+    Returns:
+        Response: 
+            - 201 CREATED: With the serialized review data on success.
+            - 400 BAD REQUEST: If fields are missing or an invalid operation occurs.
+            - 404 NOT FOUND: If the specified User or Game does not exist.
+    """
     try:
         user_id = request.data.get('user_id')
         rating = request.data.get('rating')
         review_text = request.data.get('review_text')
 
-        # Basic Validation
         if not all([user_id, rating, review_text]):
              return Response({"error": "Missing fields"}, status=status.HTTP_400_BAD_REQUEST)
-
-        # Get instances
         user = Users.objects.get(id=user_id)
         game = Game.objects.get(id=pk)
-
-        # Create Review
         review = Review.objects.create(
             user=user,
             game=game,
             rating=rating,
             review_text=review_text
         )
-
-        # Return the new review data
         serializer = ReviewSerializer(review)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
 
