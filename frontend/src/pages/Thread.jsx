@@ -3,8 +3,17 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import "../styles/Thread.css";
 
+/**
+ * Thread page component.
+ * Displays a forum thread with its posts.
+ * Allows logged-in users to add new posts.
+ *
+ * @component
+ * @returns {JSX.Element} The thread page with posts and add-post functionality
+ */
 export default function Thread() {
   const { categorySlug, threadSlug } = useParams();
+
   const [thread, setThread] = useState(null);
   const [category, setCategory] = useState(null);
   const [posts, setPosts] = useState([]);
@@ -13,10 +22,14 @@ export default function Thread() {
   const [newPostContent, setNewPostContent] = useState("");
   const [showLoginRequired, setShowLoginRequired] = useState(false);
 
-  const stored = localStorage.getItem("user");
-  const parsedUser = stored ? JSON.parse(stored) : null;
+  // Retrieve user ID from localStorage
+  const storedUser = localStorage.getItem("user");
+  const parsedUser = storedUser ? JSON.parse(storedUser) : null;
   const userId = parsedUser?.user?.id;
 
+  /**
+   * Fetch thread details, category info, and posts from API.
+   */
   useEffect(() => {
     setLoading(true);
     setError(null);
@@ -55,12 +68,19 @@ export default function Thread() {
       .catch((err) => setError(err.message));
   }, [categorySlug, threadSlug]);
 
+  /**
+   * Handle adding a new post to the thread.
+   */
   const handleAddPost = () => {
     if (!userId) {
       setShowLoginRequired(true);
       return;
     }
-    if (!newPostContent.trim()) return alert("Post cannot be empty");
+
+    if (!newPostContent.trim()) {
+      alert("Post cannot be empty");
+      return;
+    }
 
     fetch(`http://127.0.0.1:8000/api/forums/threads/${threadSlug}/posts/`, {
       method: "POST",
@@ -70,7 +90,10 @@ export default function Thread() {
         posted_by: userId,
       }),
     })
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to add post");
+        return res.json();
+      })
       .then((post) => {
         setPosts([...posts, post]);
         setNewPostContent("");
@@ -78,6 +101,7 @@ export default function Thread() {
       .catch((err) => alert(err.message));
   };
 
+  // Render loading, error, or thread not found states
   if (loading) return <div className="center-page">Loading thread...</div>;
   if (error) return <div className="center-page">Error: {error}</div>;
   if (!thread) return <div className="center-page">Thread not found</div>;
@@ -94,9 +118,7 @@ export default function Thread() {
 
         {/* Thread header */}
         <h1 className="thread-title">{thread.title}</h1>
-        {thread.description && (
-          <p className="thread-description">{thread.description}</p>
-        )}
+        {thread.description && <p className="thread-description">{thread.description}</p>}
 
         {/* Posts */}
         <div className="posts-container">
@@ -106,8 +128,7 @@ export default function Thread() {
             posts.map((post) => (
               <div key={post.id} className="post-card">
                 <p className="post-meta">
-                  <strong>{post.posted_by}</strong> -{" "}
-                  {new Date(post.created_at).toLocaleString()}
+                  <strong>{post.posted_by}</strong> - {new Date(post.created_at).toLocaleString()}
                 </p>
                 <p className="post-content">{post.content}</p>
               </div>
@@ -132,7 +153,6 @@ export default function Thread() {
           <div className="modal login-required-modal">
             <h2>Sign In Required</h2>
             <p>You must be signed in to add a post.</p>
-
             <div className="login-required-buttons">
               <Link to="/account">
                 <button>Go to Sign In</button>

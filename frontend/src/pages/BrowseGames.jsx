@@ -4,6 +4,18 @@ import { useNavigate } from "react-router";
 import stringSimilarity from "string-similarity";
 import "../styles/BrowseGames.css";
 
+/**
+ * BrowseGames.jsx
+ * 
+ * This component allows users to browse games with filtering and sorting options.
+ * Features include:
+ * - Searching by game title or genre
+ * - Filtering by accessibility options, genres, age rating, and price
+ * - Sorting by different criteria
+ * - Voice commands for search and navigation
+ * - Debounced API calls to reduce load
+ */
+
  const sortOptions = [
     { value: 'accessibility_desc', label: 'Accessibility (Best)' },
     { value: 'rating_desc', label: 'General Rating (Best)' },
