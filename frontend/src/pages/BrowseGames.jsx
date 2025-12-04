@@ -239,6 +239,21 @@ const handlePriceChange = (e) => {
     }
   }, []);
 
+// const handleGameClick = async (gameId) => {
+//   try {
+//     await fetch(`http://localhost:8000/api/games/${gameId}/track-popularity/`, {
+//       method: 'POST',
+//       headers: {
+//         'Content-Type': 'application/json',
+//       },
+//       credentials: 'include',
+//     });
+//   } catch (err) {
+//     console.error("Tracking error:", err);
+//   }
+//   navigate(`/games/${gameId}`);
+// };
+
   // Debounced fetch (stable reference)
   const debounceFetch = useCallback(
     (query) => {

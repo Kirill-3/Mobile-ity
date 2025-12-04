@@ -1,5 +1,6 @@
 from django.db import models
 
+
 class Users(models.Model):
     """
     Represents a user of the platform.

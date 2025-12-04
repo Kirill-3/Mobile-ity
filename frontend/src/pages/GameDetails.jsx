@@ -119,7 +119,7 @@ export default function GameDetails() {
   // Track popularity on download link click
 const handleDownloadClick = async (e) => {
  try {
-      const res = await fetch(`/api/games/${id}/track-popularity/`, {
+      const res = await fetch(`/api/games/${game.id}/track-popularity/`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -136,6 +136,7 @@ const handleDownloadClick = async (e) => {
       console.error("Tracking error:", err);
     }
   };
+
   return (
     <main className="game-details-container">
         <button 
@@ -215,7 +216,7 @@ const handleDownloadClick = async (e) => {
       </section>
   
       {game.game_url && (
-        <section className="game-section download-section">
+        <section className="game-section download-section download-row-container">
           <a 
             href={game.game_url} 
             target="_blank" 

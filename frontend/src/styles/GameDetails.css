@@ -554,3 +554,16 @@
   from { transform: scale(0.9); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
+
+.download-row-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.download-row-container .popularity-score {
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
