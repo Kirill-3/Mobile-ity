@@ -10,6 +10,7 @@ import { Link } from "react-router-dom";
  * @component
  * @returns {JSX.Element} The forums homepage with category links
  */
+
 export default function Forums() {
   const [categories, setCategories] = useState([]);
 
