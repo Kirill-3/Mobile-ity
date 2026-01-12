@@ -2,48 +2,43 @@
 
 ## Running the application:
 
-1. Clone into a new directory (not OneDrive) "_git clone https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform_"
-    
-    a. Run "_git pull_"
-    
-2. Open folder in VSCode (or equivalent)
+1. Prerequisites:
+    Ensure you have the following installed:
+    a. Node.js (for the frontend)
+    b. Python (for the backend)
+    c. MariaDB (for the database)
+ 
+2. How to run application:
+    a. Clone the project (Not on one drive) using this link: https://git.cardiff.ac.uk/c23024404/group-15-accessible-games-platform.git
+    b. Run a 'git pull'
+    c. Open folder in VS Code (or equivalent)
+ 
+3. Database instructions:
+    a. Go to schema.sql and select all (ctrl a) then run it.
+    b. Go to data.sql and select all (ctrl a) then run it.
+ 
+4. Backend instructions:
+    a. Open terminal
+    b. Run 'pip install -r requirements.txt'
+    c. Run 'python manage.py runserver'
+    (Keep this terminal running)
+    Runs by default on _http://127.0.0.1:8000/_
 
-3. To Install Dependancies run 'npm install'. You will also need the following dependencies:
+    * If you get an error like this asking if you have installed mysql client which looks like this:
+    Then press 'ctrl c', then run 'pip install mysqlclient' to install it. Then run 'python manage.py runserver' again.
+ 
+5. Frontend instructions:
+    a. Open a new terminal
+    b. 'cd frontend'
+    c. Run 'npm install'
+    d. Run 'npm run dev'
+ 
+    The frontend will run at: http://localhost:5173/
+    Should look like this:
+ 
+    e. Then go to the link http://localhost:5173/ in a new tab and this is the homepage:
 
-    a. npm install axios
-    b. npm install react-slideshow-image
-    c. npm install lucide-react
-    d. npm install react-speech-recognition
-    e. If you get an error asking if you have installed mysql client, run 'pip install mysqlclient' to install.
-
-4. To run the backend Django server for API calls, open a new terminal (Ctrl+Shift+` in VSCode), run "_pip install django djangorest framework django-cors-headers_", then run "_python manage.py runserver_"
-    
-    a. Runs by default on _http://127.0.0.1:8000/_
-
-5. To run the frontend React server, open a **NEW** terminal (Ctrl+Shift+` in VSCode), run "_cd frontend_", then run "_npm install @latest_", then run "_npm install react-router@latest_",  then run "_npm run dev_"
-   
-    a. Runs by default on _http://localhost:5173/_
-
-6. To setup the database:
-
-    a. First install the Database Client extension by Database Client
-
-    b. Install Maria DB from https://mariadb.com/get-started-with-mariadb/
-
-    c. Open in command line and run 'CREATE DATABASE accessible_games_platform;', then 'SHOW DATABASES;' to verify
-
-    d. To connect the IDE open the Database Client on the left-hand tool bar, clicking add connection, naming it anything appropriate (e.g server or project)
-
-    e. Select MariaDB for server type
-
-    f. Host: 127.0.0.1  -- Port: 3306  -- Username: root  -- Password: comsc
-
-    g. Click 'connect'
-    
-    h. Right click on the create connection, and click 'import SQL', selecting both 'schema.sql' and 'data.sql', or just run the code in each file individually
-
-
-7. Running tests:
+6. Running tests:
 
     a. Run command 'npm install -D vitest @testing-library/react @testing-library/jest-dom @testing-library/user-event jsdom'
 
